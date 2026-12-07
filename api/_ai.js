@@ -65,11 +65,21 @@ export async function aiCheck(rec, district, opts = {}) {
       headers: { authorization: 'Bearer ' + String(process.env.CF_AI_TOKEN).trim(), 'content-type': 'application/json' },
       body: JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 80, messages: [{ role: 'system', content: RULES }, { role: 'user', content }] })
     });
-    if (!r.ok) return { decision: 'hold', reason: 'AI error ' + r.status };
+    if (!r.ok) {
+      const res = { decision: 'hold', reason: 'AI error ' + r.status };
+      if (opts.debug) { try { const j = await r.json(); res.debug = JSON.stringify(j.errors || j).slice(0, 300); } catch (e2) { res.debug = 'no body'; } }
+      return res;
+    }
     const j = await r.json();
     const out = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : (j && j.result && j.result.response);
     return parseVerdict(typeof out === 'string' ? out : JSON.stringify(out));
   } catch (e) {
-    return { decision: 'hold', reason: e.name === 'AbortError' ? 'AI took too long' : 'AI not reachable' };
+    const res = { decision: 'hold', reason: e.name === 'AbortError' ? 'AI took too long' : 'AI not reachable' };
+    if (opts.debug) {
+      let msg = String((e && e.message) || '') + ' | ' + String((e && e.cause && (e.cause.code || e.cause.message)) || '');
+      for (const k of ['CF_AI_TOKEN', 'CF_ACCOUNT_ID']) { const v = String(process.env[k] || '').trim(); if (v) msg = msg.split(v).join('[' + k + ']'); }
+      res.debug = (e && e.name) + ': ' + msg.replace(/Bearer\s+\S+/g, 'Bearer [hidden]').slice(0, 200);
+    }
+    return res;
   } finally { clearTimeout(timer); }
 }
