@@ -17,9 +17,10 @@
 <meta property="og:image" content="https://saveuttarakhand.org/img/joshimath.jpg">
 <meta name="theme-color" content="#0E2620">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&amp;family=Martel:wght@700;800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/mukta-400-devanagari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martel-800-devanagari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/joshimath.webp" fetchpriority="high">
+<style>@font-face {font-family: 'Martel';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/martel-700-devanagari.woff2) format('woff2');unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;}@font-face {font-family: 'Martel';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/martel-700-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Martel';font-style: normal;font-weight: 800;font-display: swap;src: url(fonts/martel-800-devanagari.woff2) format('woff2');unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;}@font-face {font-family: 'Martel';font-style: normal;font-weight: 800;font-display: swap;src: url(fonts/martel-800-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/mukta-400-devanagari.woff2) format('woff2');unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/mukta-400-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 500;font-display: swap;src: url(fonts/mukta-500-devanagari.woff2) format('woff2');unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 500;font-display: swap;src: url(fonts/mukta-500-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/mukta-700-devanagari.woff2) format('woff2');unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;}@font-face {font-family: 'Mukta';font-style: normal;font-weight: 700;font-display: swap;src: url(fonts/mukta-700-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}img{height:auto}#su-root{display:contents}</style>
 <style>
 /* VOICE: warm, proud and tender, like a letter home to the village
    IDEA: a pahadi courtyard: Aipan drawn in rice paste on geru-red earth, slate, morning mist
@@ -97,7 +98,7 @@ body{margin:0;background:#FAF5EC}
 .bar{height:10px;border-radius:999px;background:#EFE5D3;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#9C2F1F,#E3A73B)}
 .split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
 .split .photo{min-height:460px}
-.figcap{font-size:13px;color:#7A6E62;margin-top:8px}
+.figcap{font-size:13px;color:#62574C;margin-top:8px}
 .night .figcap{color:#9FB2A8}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
 .su a.chip{color:#fff}
@@ -134,7 +135,6 @@ body{margin:0;background:#FAF5EC}
 @media (prefers-reduced-motion:reduce){.su *,.su *::before,.su *::after{animation:none!important;transition:none!important}.count{--n:var(--to)} }
 @media (max-width:600px){.door{min-height:300px}.split .photo{min-height:300px}.hero .in{padding-top:90px} }
 </style>
-<style>#su-root{display:contents}</style>
 </head>
 <body>
 <div id="su-root">
@@ -177,7 +177,7 @@ Save Uttarakhand</a>
 </header>
 
 <header class="hero short">
-<div class="bg"><img src="img/joshimath.jpg" alt="खड़ी ढलान पर परत-दर-परत बसा जोशीमठ शहर, पीछे नंगी पहाड़ियाँ और बर्फ़ीली चोटियाँ"/></div>
+<div class="bg"><img src="img/joshimath.webp" alt="खड़ी ढलान पर परत-दर-परत बसा जोशीमठ शहर, पीछे नंगी पहाड़ियाँ और बर्फ़ीली चोटियाँ" width="744" height="992" loading="eager" fetchpriority="high" decoding="async"/></div>
 <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="in"><div class="wrap">
 <p class="kicker">चुनौतियाँ</p>
@@ -189,7 +189,7 @@ Save Uttarakhand</a>
 <div class="aipan" aria-hidden="true"></div>
 <section class="band night" aria-labelledby="pal-h">
 <div class="wrap split">
-<div class="reveal"><p class="count c734" role="img" aria-label="734"></p><p class="lede" style="margin-top: 8px">गाँव, जहाँ 2011 के बाद कोई नहीं बचा</p><figure class="photo" style="margin: 26px 0 0; min-height: 340px; border-radius: 20px"><img src="img/p-toughlife.jpg" alt="ढलते सूरज में पीठ पर सूखी घास का बड़ा गट्ठर ढोती पहाड़ी महिला"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">जो रुक गए, उन पर काम का बोझ और बढ़ गया।</figcaption></figure></div>
+<div class="reveal"><p class="count c734" role="img" aria-label="734"></p><p class="lede" style="margin-top: 8px">गाँव, जहाँ 2011 के बाद कोई नहीं बचा</p><figure class="photo" style="margin: 26px 0 0; min-height: 340px; border-radius: 20px"><img src="img/p-toughlife.webp" alt="ढलते सूरज में पीठ पर सूखी घास का बड़ा गट्ठर ढोती पहाड़ी महिला" srcset="img/p-toughlife-800.webp 800w, img/p-toughlife.webp 1280w" sizes="(max-width: 800px) 100vw, 60vw" width="1280" height="832" loading="lazy" decoding="async"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">जो रुक गए, उन पर काम का बोझ और बढ़ गया।</figcaption></figure></div>
 <div class="stack reveal">
 <p class="kicker">Palayan</p>
 <h2 id="pal-h" class="h2">पलायन: धीरे-धीरे खाली होते गाँव</h2>
@@ -203,7 +203,7 @@ Save Uttarakhand</a>
 <p class="kicker">पहाड़ किन मुश्किलों से जूझ रहे हैं</p>
 <h2 id="six-h" class="h2">पाँच और मुश्किलें, और हम क्या कर सकते हैं</h2>
 <div class="grid" style="margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))">
-<figure class="photo reveal" style="margin: 0; min-height: 360px"><img src="img/naula.jpg" alt="खोला गाँव में नीले रंग से पुता पत्थर का पुराना नौला"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">खोला गाँव, पौड़ी गढ़वाल का एक नौला। ऐसे जल-स्रोतों ने सदियों तक गाँवों को पानी दिया।</figcaption></figure>
+<figure class="photo reveal" style="margin: 0; min-height: 360px"><img src="img/naula.webp" alt="खोला गाँव में नीले रंग से पुता पत्थर का पुराना नौला" srcset="img/naula-800.webp 800w, img/naula.webp 1280w" sizes="(max-width: 800px) 100vw, 60vw" width="1280" height="580" loading="lazy" decoding="async"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">खोला गाँव, पौड़ी गढ़वाल का एक नौला। ऐसे जल-स्रोतों ने सदियों तक गाँवों को पानी दिया।</figcaption></figure>
 
 <article class="card reveal">
 <p class="tag">हर गर्मी</p>
@@ -260,7 +260,7 @@ Save Uttarakhand</a>
 </section>
 <section class="band" style="background: #F2E9DA" aria-labelledby="mem-h">
 <div class="wrap split">
-<figure style="margin: 0" class="reveal"><div class="photo slow" style="min-height: 480px"><img src="img/kedarnath.jpg" alt="2014 में केदारनाथ मंदिर, चारों ओर बाढ़ के पत्थर और मलबा, पीछे बर्फ़ से ढकी चोटियाँ"/></div><figcaption class="figcap">2014 में केदारनाथ, आपदा के एक साल बाद। पत्थर अब भी वहीं पड़े थे।</figcaption></figure>
+<figure style="margin: 0" class="reveal"><div class="photo slow" style="min-height: 480px"><img src="img/kedarnath.webp" alt="2014 में केदारनाथ मंदिर, चारों ओर बाढ़ के पत्थर और मलबा, पीछे बर्फ़ से ढकी चोटियाँ" srcset="img/kedarnath-800.webp 800w, img/kedarnath.webp 1267w" sizes="(max-width: 800px) 100vw, 60vw" width="1267" height="950" loading="lazy" decoding="async"/></div><figcaption class="figcap">2014 में केदारनाथ, आपदा के एक साल बाद। पत्थर अब भी वहीं पड़े थे।</figcaption></figure>
 <div class="stack reveal">
 <p class="kicker">We remember</p>
 <h2 id="mem-h" class="h2">हम याद रखते हैं</h2>
@@ -342,9 +342,12 @@ issues: [
 }
 
   ;return Component; })(SU.DCLogic);
+  SU.imgs = {"aipan":[744,992],"chholiya":[1267,950],"harela":[736,842],"hero-bedini":[1568,623],"isoti":[965,923],"joshimath":[744,992],"kedarnath":[1267,950],"naula":[1280,580],"p-elder":[948,991],"p-fodder":[1267,950],"p-melon":[661,991],"p-munsyari":[1280,853],"p-rope":[1280,803],"p-sumitra":[1280,853],"p-toughlife":[1280,832],"p-winnow":[744,924],"pl-bhimtal":[1280,850],"pl-chaukhamba":[1280,843],"pl-karmi":[1280,749],"pl-nandadevi":[1280,853],"pl-valley":[1280,853],"thali":[1267,950]};
   var tree = JSON.parse(document.getElementById('su-tree').textContent);
   var navTree = JSON.parse(document.getElementById('su-nav').textContent);
-  SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } });
+  // Let the browser show the ready-made page first, then make it interactive.
+  var go = function () { SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } }); };
+  (window.requestAnimationFrame || setTimeout)(function () { setTimeout(go, 0); });
 })();
 </script>
 </body>

@@ -77,7 +77,28 @@
         p[name] = val;
       }
     }
+    if (tag === 'img') fixImg(p);
     return h(tag, p, renderList(kids, scope, comps));
+  }
+
+  // Photos: serve the small WebP copies made at build time, give their size so the page doesn't jump,
+  // load the first one straight away and the rest only when they come near the screen.
+  var imgN = 0;
+  function fixImg(p) {
+    var m = typeof p.src === 'string' && /^img\/([\w-]+)\.jpg$/.exec(p.src);
+    var info = m && SU.imgs && SU.imgs[m[1]];
+    if (info) {
+      p.src = 'img/' + m[1] + '.webp';
+      if (info[0] > 800) {
+        p.srcset = 'img/' + m[1] + '-800.webp 800w, img/' + m[1] + '.webp ' + info[0] + 'w';
+        if (!p.sizes) p.sizes = '(max-width: 800px) 100vw, 60vw';
+      }
+      if (p.width == null && p.height == null) { p.width = info[0]; p.height = info[1]; }
+    }
+    var first = imgN++ === 0;
+    if (!p.loading) p.loading = first ? 'eager' : 'lazy';
+    if (first) p.fetchpriority = 'high';
+    if (!p.decoding) p.decoding = 'async';
   }
 
   function DCHost(props) {
@@ -89,6 +110,7 @@
   DCHost.prototype = Object.create(P.Component.prototype);
   DCHost.prototype.constructor = DCHost;
   DCHost.prototype.render = function () {
+    if (this.props.root) imgN = 0;
     var vals = {};
     if (this.logic) {
       this.logic.props = this.props.props || {};
@@ -108,11 +130,11 @@
     if (this.logic && this.logic.componentWillUnmount) this.logic.componentWillUnmount();
   };
 
-  function app(def, comps) { return h(DCHost, { def: def, props: {}, comps: comps }); }
+  function app(def, comps) { imgN = 0; return h(DCHost, { def: def, props: {}, comps: comps, root: true }); }
   function boot(def, comps) {
     var el = document.getElementById('su-root');
     P.render(app(def, comps), el);
   }
 
-  root.SU = { DCLogic: DCLogic, app: app, boot: boot };
+  var SU = root.SU = { DCLogic: DCLogic, app: app, boot: boot, imgs: (root.SU && root.SU.imgs) || null };
 })(typeof window !== 'undefined' ? window : globalThis);
