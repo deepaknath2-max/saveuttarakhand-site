@@ -40,9 +40,14 @@ export async function writeWall(items) {
   });
 }
 
+// The admin password as saved in Vercel, without stray spaces or line breaks around it.
+export const adminWant = () => String(process.env.YAAD_ADMIN_KEY || '').trim();
+
 export function adminOk(request) {
-  const want = process.env.YAAD_ADMIN_KEY || '';
-  const got = request.headers.get('x-yaad-key') || '';
+  const want = adminWant();
+  let got = request.headers.get('x-yaad-key') || '';
+  try { got = decodeURIComponent(got); } catch (e) { /* keep as sent */ }
+  got = got.trim();
   if (want.length < 8 || !got) return false;
   const a = createHash('sha256').update(want).digest();
   const b = createHash('sha256').update(got).digest();

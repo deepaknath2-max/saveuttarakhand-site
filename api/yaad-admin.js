@@ -1,11 +1,12 @@
 // Approval desk for the memory wall. Every call needs the YAAD_ADMIN_KEY password in the x-yaad-key header.
 import { list, del } from '@vercel/blob';
-import { json, ready, adminOk, readJson, readWall, writeWall, body, publicItem, PENDING, MEDIA } from './_yaad.js';
+import { json, ready, adminOk, adminWant, readJson, readWall, writeWall, body, publicItem, PENDING, MEDIA } from './_yaad.js';
 
 const off = () => json({ error: 'off', blob: ready(), key: !!process.env.YAAD_ADMIN_KEY }, 503);
 
 export async function GET(request) {
   if (!ready() || !process.env.YAAD_ADMIN_KEY) return off();
+  if (adminWant().length < 8) return json({ error: 'short' }, 503);
   if (!adminOk(request)) return json({ error: 'key' }, 401);
   const res = await list({ prefix: PENDING, limit: 200 });
   const pending = [];
@@ -28,6 +29,7 @@ export async function GET(request) {
 
 export async function POST(request) {
   if (!ready() || !process.env.YAAD_ADMIN_KEY) return off();
+  if (adminWant().length < 8) return json({ error: 'short' }, 503);
   if (!adminOk(request)) return json({ error: 'key' }, 401);
   const b = await body(request, 2000);
   const id = b && typeof b.id === 'string' && /^[a-z0-9]{6,12}-[a-z0-9]{1,8}$/.test(b.id) ? b.id : '';

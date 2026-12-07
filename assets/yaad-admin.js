@@ -6,7 +6,7 @@
   try { key = localStorage.getItem(KEY) || ''; } catch (e) { key = ''; }
   function say(t, good) { var m = $('msg'); m.textContent = t; m.className = 'msg' + (good ? ' good' : ''); }
   function call(method, data) {
-    return fetch('/api/yaad-admin', { method: method, headers: { 'content-type': 'application/json', 'x-yaad-key': key }, body: data ? JSON.stringify(data) : undefined })
+    return fetch('/api/yaad-admin', { method: method, headers: { 'content-type': 'application/json', 'x-yaad-key': encodeURIComponent(key.trim()) }, body: data ? JSON.stringify(data) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -35,7 +35,8 @@
   function load() {
     say('Loading…', true);
     return call('GET').then(function (j) {
-      if (j._status === 401) { say('Password galat hai.'); $('login').hidden = false; $('desk').hidden = true; return; }
+      if (j._status === 401) { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } say('Password galat hai.'); $('login').hidden = false; $('desk').hidden = true; return; }
+      if (j._status === 503 && j.error === 'short') { say('Vercel mein rakha YAAD_ADMIN_KEY kam se kam 8 akshar ka hona chahiye. Lamba password rakhiye, Save kijiye, phir redeploy hone dijiye.'); return; }
       if (j._status === 503) { say(j.blob ? 'Vercel mein YAAD_ADMIN_KEY abhi set nahi hai.' : 'Storage abhi jodi nahi gayi hai.'); return; }
       if (!j.pending) { say('Kuch gadbad hui. Thodi der baad try karein.'); return; }
       try { localStorage.setItem(KEY, key); } catch (e) { /* ignore */ }
