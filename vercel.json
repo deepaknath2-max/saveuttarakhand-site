@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/index-hi.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
