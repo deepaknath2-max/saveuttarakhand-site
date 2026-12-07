@@ -174,6 +174,8 @@ body{margin:0;background:#FAF5EC}
 .field .upl:hover{background:#FBEFE3}
 .upl-i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#9C2F1F;color:#FFF7EC;font-size:24px;line-height:1}
 .upl-in{font-size:15px;padding:6px 0;max-width:100%}
+.btn.bgbtn{background:#FFFDF8;color:#9C2F1F;border:2px solid #9C2F1F;align-self:start}
+.btn.bgbtn:hover{background:#FBEFE3}
 .phone .wait{color:#CFDAD3;font-size:16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .acts .btn{font:inherit;font-weight:700;font-size:17px;border:0;cursor:pointer;color:#fff}
@@ -465,6 +467,7 @@ Save Uttarakhand</a>
 <div class="maker">
 <div class="card sform" role="group">
 <div class="field"><label for="s-occ">मौका</label><select id="s-occ"><option selected value="daily">रोज़ का पहाड़ी स्टेटस (बिना त्योहार)</option><option value="baithki">लगभग 20 दिसंबर · बैठकी होली की शुरुआत</option><option value="kumbh">14 जनवरी से 20 अप्रैल · हरिद्वार अर्धकुंभ शुरू</option><option value="ghughutiya">14–15 जनवरी · घुघुतिया और उत्तरायणी</option><option value="basant">11 फ़रवरी · बसंत पंचमी</option><option value="shivratri">6 मार्च · महाशिवरात्रि</option><option value="phooldei">14–15 मार्च · फूलदेई</option><option value="holi">22 मार्च · होली और कुमाऊँनी खड़ी होली</option><option value="bikhoti">14 अप्रैल · बिखौती और बिस्सू</option><option value="kumbhend">20 अप्रैल · अर्धकुंभ का अंतिम स्नान</option><option value="chardham">9 मई · गंगोत्री-यमुनोत्री के कपाट</option><option value="harela">16–17 जुलाई · हरेला</option><option value="ghee">लगभग 17 अगस्त · घी संक्रांति (ओलगिया)</option><option value="bagwal">17 अगस्त · रक्षाबंधन और देवीधुरा बग्वाल</option><option value="nanda">7–8 सितंबर · नंदा देवी मेला</option><option value="statehood">9 नवंबर · उत्तराखंड स्थापना दिवस</option><option value="igas">10 नवंबर · इगास बग्वाल</option><option value="melas">14 नवंबर · गौचर और जौलजीबी मेले</option></select></div>
+<div class="field"><span class="flabel">बैकग्राउंड</span><button type="button" class="btn sm bgbtn">दूसरा बैकग्राउंड देखें</button><span class="hint">हर दिन पहाड़ की नई फ़ोटो।</span></div>
 <div class="field"><span class="flabel">आपकी फ़ोटो (चाहें तो)</span><label class="upl" for="s-photo"><span class="upl-i" aria-hidden="true">+</span><span>फ़ोटो चुनें</span></label><input id="s-photo" class="upl-in" type="file" accept="image/*"/><span class="hint">सेल्फ़ी, परिवार या गाँव की फ़ोटो। यह गोले में दिखेगी। फ़ोटो न हो तो भी पहाड़ की तस्वीर के साथ स्टेटस बन जाता है।</span></div>
 <div class="field"><label for="s-name">आपका नाम</label><input type="text" id="s-name" maxlength="28" autocomplete="name" value placeholder="जैसे दीपक"/></div>
 <div class="two">
@@ -500,7 +503,7 @@ Save Uttarakhand</a>
 </div>
 <script src="assets/preact.min.js"></script>
 <script src="assets/su-runtime.js"></script>
-<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"festivals","lang":"hi","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/pl-valley.jpg","alt":"{{t.heroAlt}}"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["{{t.kicker}}"]],"\n",["h1",{},["{{t.h1}}"]],"\n",["p",{"class":"sub"},["{{t.sub}}"]],"\n",["nav",{"class":"chips","aria-label":"{{t.onPage}}"},[["a",{"class":"chip","href":"#today"},["{{t.chipToday}}"]],["a",{"class":"chip","href":"#calendar"},["{{t.chipCal}}"]],["a",{"class":"chip","href":"#status"},["{{t.chipStatus}}"]]]],"\n"]]]],"\n",["p",{"class":"credit"},["{{t.heroCredit}}"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"today","class":"band night","aria-labelledby":"today-h"},["\n",["div",{"class":"wrap today"},["\n",["div",{"class":"datebox reveal","aria-hidden":"true"},[["span",{"class":"dn"},["{{todayDay}}"]],["span",{"class":"dm"},["{{todayMonth}}"]],["span",{"class":"dw"},["{{todayWeek}}"]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker","id":"today-h"},["{{t.todayKicker}}"]],"\n",["sc-if",{"value":"{{hasToday}}","hint-placeholder-val":"{{ false }}"},["\n",["h2",{"class":"h2"},["{{todayName}}"]],"\n",["p",{"class":"lede"},["{{todayDesc}}"]],"\n"]],"\n",["sc-if",{"value":"{{noToday}}","hint-placeholder-val":"{{ true }}"},["\n",["h2",{"class":"h2"},["{{t.noToday}}"]],"\n",["p",{"class":"lede"},["{{nextLine}}"]],"\n"]],"\n",["div",{"class":"btns","style":"margin-top: 10px"},[["a",{"class":"btn gold","href":"#status","onClick":"{{pickToday}}"},["{{t.makeToday}}"]],["a",{"class":"btn ghost","href":"#calendar"},["{{t.seeAll}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"calendar","class":"band paper","aria-labelledby":"cal-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.calKicker}}"]],"\n",["h2",{"id":"cal-h","class":"h2"},["{{t.calTitle}}"]],"\n",["p",{"class":"lede"},["{{t.calLede}}"]],"\n",["div",{"class":"months","role":"group","aria-label":"{{t.monthLabel}}"},["\n",["sc-for",{"list":"{{months}}","as":"m","hint-placeholder-count":"13"},[["button",{"type":"button","class":"{{m.cls}}","aria-pressed":"{{m.on}}","onClick":"{{m.pick}}"},["{{m.label}}"]]]],"\n"]],"\n",["div",{"class":"evlist"},["\n",["sc-for",{"list":"{{shown}}","as":"e","hint-placeholder-count":"6"},["\n",["article",{"class":"{{e.cls}}"},["\n",["div",{"class":"edate","aria-hidden":"true"},[["span",{"class":"ed"},["{{e.day}}"]],["span",{"class":"em"},["{{e.mon}}"]]]],"\n",["div",{"class":"ebody"},["\n",["p",{"class":"etag"},[["span",{"class":"{{e.kindCls}}"},["{{e.kind}}"]],["span",{},["{{e.when}}"]],["span",{},["{{e.region}}"]]]],"\n",["h3",{},["{{e.name}}"]],"\n",["p",{"class":"body"},["{{e.desc}}"]],"\n",["p",{"class":"greet","lang":"hi"},["{{e.greet}}"]],"\n"]],"\n",["a",{"class":"btn geru sm","href":"#status","onClick":"{{e.pick}}"},["{{t.makeThis}}"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"card rajjat reveal"},["\n",["p",{"class":"tag"},["{{t.rjTag}}"]],"\n",["h3",{},["{{t.rjTitle}}"]],"\n",["p",{"class":"body"},["{{t.rjText}}"]],"\n"]],"\n",["p",{"class":"figcap"},["{{t.disclaimer}}"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"status","class":"band","style":"background: #F2E9DA","aria-labelledby":"st-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.stKicker}}"]],"\n",["h2",{"id":"st-h","class":"h2"},["{{t.stTitle}}"]],"\n",["p",{"class":"lede"},["{{t.stLede}}"]],"\n",["div",{"class":"maker"},["\n",["div",{"class":"card sform","role":"group"},["\n",["div",{"class":"field"},[["label",{"for":"s-occ"},["{{t.fOcc}}"]],["select",{"id":"s-occ","value":"{{occ}}","onChange":"{{onOcc}}"},[["sc-for",{"list":"{{occOptions}}","as":"o","hint-placeholder-count":"18"},[["option",{"value":"{{o.id}}"},["{{o.label}}"]]]]]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fPhoto}}"]],["label",{"class":"upl","for":"s-photo","onDrop":"{{onDrop}}","onDragOver":"{{onDragOver}}"},[["span",{"class":"upl-i","aria-hidden":"true"},["+"]],["span",{},["{{photoState}}"]]]],["input",{"id":"s-photo","class":"upl-in","type":"file","accept":"image/*","onChange":"{{onPhoto}}"},[]],["span",{"class":"hint"},["{{t.photoHint}}"]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-name"},["{{t.fName}}"]],["input",{"type":"text","id":"s-name","maxlength":"28","autocomplete":"name","value":"{{sName}}","onChange":"{{onName}}","placeholder":"{{t.fNamePh}}"},[]]]],"\n",["div",{"class":"two"},["\n",["div",{"class":"field"},[["label",{"for":"s-vil"},["{{t.fVillage}}"]],["input",{"type":"text","id":"s-vil","maxlength":"28","value":"{{sVillage}}","onChange":"{{onVillage}}","placeholder":"{{t.fVillagePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-dist"},["{{t.fDist}}"]],["select",{"id":"s-dist","value":"{{sDist}}","onChange":"{{onDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d.v}}"},["{{d.label}}"]]]]]]]],"\n"]],"\n",["div",{"class":"field"},[["label",{"for":"s-msg"},["{{t.fMsg}}"]],["textarea",{"id":"s-msg","maxlength":"90","value":"{{sMsg}}","onChange":"{{onMsg}}","placeholder":"{{t.fMsgPh}}","style":"min-height: 90px"},[]],["span",{"class":"hint"},["{{msgCount}}"]]]],"\n",["p",{"class":"privacy"},["{{t.privacy}}"]],"\n"]],"\n",["div",{"class":"preview"},["\n",["div",{"class":"phone"},[["div",{"id":"st-cv","class":"cv","ref":"{{hostRef}}"},[]],["sc-if",{"value":"{{hasImg}}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{statusUrl}}","alt":"{{t.previewAlt}}"},[]]]],["sc-if",{"value":"{{noImg}}","hint-placeholder-val":"{{ true }}"},[["span",{"class":"wait"},["{{t.making}}"]]]]]],"\n",["div",{"class":"acts"},["\n",["button",{"type":"button","class":"btn geru","onClick":"{{download}}"},["{{t.download}}"]],"\n",["button",{"type":"button","class":"btn pine","onClick":"{{share}}"},["{{t.share}}"]],"\n"]],"\n",["sc-if",{"value":"{{shareNote}}","hint-placeholder-val":"{{ false }}"},[["p",{"class":"note","role":"status"},["{{shareMsg}}"]]]],"\n",["a",{"class":"walink","href":"{{waInvite}}","target":"_blank","rel":"noopener"},["{{t.invite}}"]],"\n"]],"\n"]],"\n",["div",{"class":"card how reveal"},["\n",["h3",{},["{{t.howTitle}}"]],"\n",["ol",{},[["li",{},["{{t.how1}}"]],["li",{},["{{t.how2}}"]],["li",{},["{{t.how3}}"]],["li",{},["{{t.how4}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["{{t.footBrand}}"]],["a",{"href":"{{culHref}}"},["{{t.footLink}}"]]]],"\n",["p",{"class":"credits"},["{{t.credits}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"festivals","lang":"hi","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/pl-valley.jpg","alt":"{{t.heroAlt}}"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["{{t.kicker}}"]],"\n",["h1",{},["{{t.h1}}"]],"\n",["p",{"class":"sub"},["{{t.sub}}"]],"\n",["nav",{"class":"chips","aria-label":"{{t.onPage}}"},[["a",{"class":"chip","href":"#today"},["{{t.chipToday}}"]],["a",{"class":"chip","href":"#calendar"},["{{t.chipCal}}"]],["a",{"class":"chip","href":"#status"},["{{t.chipStatus}}"]]]],"\n"]]]],"\n",["p",{"class":"credit"},["{{t.heroCredit}}"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"today","class":"band night","aria-labelledby":"today-h"},["\n",["div",{"class":"wrap today"},["\n",["div",{"class":"datebox reveal","aria-hidden":"true"},[["span",{"class":"dn"},["{{todayDay}}"]],["span",{"class":"dm"},["{{todayMonth}}"]],["span",{"class":"dw"},["{{todayWeek}}"]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker","id":"today-h"},["{{t.todayKicker}}"]],"\n",["sc-if",{"value":"{{hasToday}}","hint-placeholder-val":"{{ false }}"},["\n",["h2",{"class":"h2"},["{{todayName}}"]],"\n",["p",{"class":"lede"},["{{todayDesc}}"]],"\n"]],"\n",["sc-if",{"value":"{{noToday}}","hint-placeholder-val":"{{ true }}"},["\n",["h2",{"class":"h2"},["{{t.noToday}}"]],"\n",["p",{"class":"lede"},["{{nextLine}}"]],"\n"]],"\n",["div",{"class":"btns","style":"margin-top: 10px"},[["a",{"class":"btn gold","href":"#status","onClick":"{{pickToday}}"},["{{t.makeToday}}"]],["a",{"class":"btn ghost","href":"#calendar"},["{{t.seeAll}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"calendar","class":"band paper","aria-labelledby":"cal-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.calKicker}}"]],"\n",["h2",{"id":"cal-h","class":"h2"},["{{t.calTitle}}"]],"\n",["p",{"class":"lede"},["{{t.calLede}}"]],"\n",["div",{"class":"months","role":"group","aria-label":"{{t.monthLabel}}"},["\n",["sc-for",{"list":"{{months}}","as":"m","hint-placeholder-count":"13"},[["button",{"type":"button","class":"{{m.cls}}","aria-pressed":"{{m.on}}","onClick":"{{m.pick}}"},["{{m.label}}"]]]],"\n"]],"\n",["div",{"class":"evlist"},["\n",["sc-for",{"list":"{{shown}}","as":"e","hint-placeholder-count":"6"},["\n",["article",{"class":"{{e.cls}}"},["\n",["div",{"class":"edate","aria-hidden":"true"},[["span",{"class":"ed"},["{{e.day}}"]],["span",{"class":"em"},["{{e.mon}}"]]]],"\n",["div",{"class":"ebody"},["\n",["p",{"class":"etag"},[["span",{"class":"{{e.kindCls}}"},["{{e.kind}}"]],["span",{},["{{e.when}}"]],["span",{},["{{e.region}}"]]]],"\n",["h3",{},["{{e.name}}"]],"\n",["p",{"class":"body"},["{{e.desc}}"]],"\n",["p",{"class":"greet","lang":"hi"},["{{e.greet}}"]],"\n"]],"\n",["a",{"class":"btn geru sm","href":"#status","onClick":"{{e.pick}}"},["{{t.makeThis}}"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"card rajjat reveal"},["\n",["p",{"class":"tag"},["{{t.rjTag}}"]],"\n",["h3",{},["{{t.rjTitle}}"]],"\n",["p",{"class":"body"},["{{t.rjText}}"]],"\n"]],"\n",["p",{"class":"figcap"},["{{t.disclaimer}}"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"status","class":"band","style":"background: #F2E9DA","aria-labelledby":"st-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.stKicker}}"]],"\n",["h2",{"id":"st-h","class":"h2"},["{{t.stTitle}}"]],"\n",["p",{"class":"lede"},["{{t.stLede}}"]],"\n",["div",{"class":"maker"},["\n",["div",{"class":"card sform","role":"group"},["\n",["div",{"class":"field"},[["label",{"for":"s-occ"},["{{t.fOcc}}"]],["select",{"id":"s-occ","value":"{{occ}}","onChange":"{{onOcc}}"},[["sc-for",{"list":"{{occOptions}}","as":"o","hint-placeholder-count":"18"},[["option",{"value":"{{o.id}}"},["{{o.label}}"]]]]]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fBg}}"]],["button",{"type":"button","class":"btn sm bgbtn","onClick":"{{nextBg}}"},["{{t.bgBtn}}"]],["span",{"class":"hint"},["{{bgHint}}"]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fPhoto}}"]],["label",{"class":"upl","for":"s-photo","onDrop":"{{onDrop}}","onDragOver":"{{onDragOver}}"},[["span",{"class":"upl-i","aria-hidden":"true"},["+"]],["span",{},["{{photoState}}"]]]],["input",{"id":"s-photo","class":"upl-in","type":"file","accept":"image/*","onChange":"{{onPhoto}}"},[]],["span",{"class":"hint"},["{{t.photoHint}}"]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-name"},["{{t.fName}}"]],["input",{"type":"text","id":"s-name","maxlength":"28","autocomplete":"name","value":"{{sName}}","onChange":"{{onName}}","placeholder":"{{t.fNamePh}}"},[]]]],"\n",["div",{"class":"two"},["\n",["div",{"class":"field"},[["label",{"for":"s-vil"},["{{t.fVillage}}"]],["input",{"type":"text","id":"s-vil","maxlength":"28","value":"{{sVillage}}","onChange":"{{onVillage}}","placeholder":"{{t.fVillagePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-dist"},["{{t.fDist}}"]],["select",{"id":"s-dist","value":"{{sDist}}","onChange":"{{onDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d.v}}"},["{{d.label}}"]]]]]]]],"\n"]],"\n",["div",{"class":"field"},[["label",{"for":"s-msg"},["{{t.fMsg}}"]],["textarea",{"id":"s-msg","maxlength":"90","value":"{{sMsg}}","onChange":"{{onMsg}}","placeholder":"{{t.fMsgPh}}","style":"min-height: 90px"},[]],["span",{"class":"hint"},["{{msgCount}}"]]]],"\n",["p",{"class":"privacy"},["{{t.privacy}}"]],"\n"]],"\n",["div",{"class":"preview"},["\n",["div",{"class":"phone"},[["div",{"id":"st-cv","class":"cv","ref":"{{hostRef}}"},[]],["sc-if",{"value":"{{hasImg}}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{statusUrl}}","alt":"{{t.previewAlt}}"},[]]]],["sc-if",{"value":"{{noImg}}","hint-placeholder-val":"{{ true }}"},[["span",{"class":"wait"},["{{t.making}}"]]]]]],"\n",["div",{"class":"acts"},["\n",["button",{"type":"button","class":"btn geru","onClick":"{{download}}"},["{{t.download}}"]],"\n",["button",{"type":"button","class":"btn pine","onClick":"{{share}}"},["{{t.share}}"]],"\n"]],"\n",["sc-if",{"value":"{{shareNote}}","hint-placeholder-val":"{{ false }}"},[["p",{"class":"note","role":"status"},["{{shareMsg}}"]]]],"\n",["a",{"class":"walink","href":"{{waInvite}}","target":"_blank","rel":"noopener"},["{{t.invite}}"]],"\n"]],"\n"]],"\n",["div",{"class":"card how reveal"},["\n",["h3",{},["{{t.howTitle}}"]],"\n",["ol",{},[["li",{},["{{t.how1}}"]],["li",{},["{{t.how2}}"]],["li",{},["{{t.how3}}"]],["li",{},["{{t.how4}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["{{t.footBrand}}"]],["a",{"href":"{{culHref}}"},["{{t.footLink}}"]]]],"\n",["p",{"class":"credits"},["{{t.credits}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
 <script type="application/json" id="su-nav">["\n",["header",{"style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n{{brand}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"6"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
 <script>
 (function () {
@@ -578,6 +581,7 @@ calKicker: 'त्योहार कैलेंडर', calTitle: 'Festivals a
 rjTag: 'Coming in 2027 · dates not announced yet', rjTitle: 'Nanda Devi Raj Jat', rjText: 'The Himalayan pilgrimage held about once in twelve years, from Nauti village to Homkund behind Maa Nanda’s chhantoli, was moved from 2026 to 2027. We will add the dates when the Raj Jat committee announces them.',
 disclaimer: 'Festival dates follow the panchang and can differ by a day in your area. Kumbh bathing days are as announced in April 2026; mela and temple dates can change, so check locally before you travel.',
 stKicker: 'व्हाट्सऐप स्टेटस', stTitle: 'Make your pahadi WhatsApp status', stLede: 'Pick a festival, or the daily pahadi line, add your photo, name and village. You get a ready status image in seconds.',
+fBg: 'Background', bgBtn: 'Try another background', bgHintDaily: 'A new hill photo every day.', bgHintFest: 'Drawn for this festival.',
 fOcc: 'Occasion', dailyOpt: 'Daily pahadi status (no festival)', fPhoto: 'Your photo (optional)', photoHint: 'A selfie, your family, or your village. It goes in the circle. No photo? The status still works with a mountain picture.', fName: 'Your name', fNamePh: 'For example Deepak', fVillage: 'Village or town', fVillagePh: 'For example Khirsu', fDist: 'District', fDistPh: 'Choose district', fMsg: 'Your line (optional)', fMsgPh: 'For example: miss you, ijaa!', 
 privacy: 'Your photo stays on your phone. Nothing is uploaded.', previewAlt: 'Preview of your WhatsApp status image', making: 'Making your status…', download: 'Download image', share: 'Share', invite: 'Ask friends to make theirs on WhatsApp',
 shareFail: 'This browser can’t send the picture straight to WhatsApp. Tap Download image, or take a screenshot of the status above.', shareDone: 'Done! Choose WhatsApp and then My status.', dlDone: 'Saved! Now open WhatsApp, go to Status and pick this picture.', dlTried: 'If no download started, tap Share, or take a screenshot of the status above and post that.', dlNo: 'Download is not allowed here. Tap Share, or take a screenshot of the status above.', drawFail: 'The status picture could not be made in this browser. Please open the page in Chrome or Safari.', photoFail: 'That photo could not be opened. Try another one, a JPG or PNG works best.', photoBtn: 'Choose photo', photoOk: 'Photo added', pickerTip: 'In the Claude phone app the photo button may not open. Open claude.ai in Chrome or Safari, sign in, and open this page there. On a computer you can also drag a photo onto the button.',
@@ -593,6 +597,7 @@ calKicker: 'त्योहार कैलेंडर', calTitle: 'त्य�
 rjTag: '2027 में · तिथियाँ अभी घोषित नहीं', rjTitle: 'नंदा देवी राजजात', rjText: 'लगभग बारह साल में एक बार होने वाली हिमालयी यात्रा, जो नौटी गाँव से माँ नंदा की छंतोली के पीछे होमकुंड तक जाती है, 2026 से 2027 में खिसका दी गई है। राजजात समिति तिथियाँ घोषित करेगी तो हम यहाँ जोड़ देंगे।',
 disclaimer: 'त्योहारों की तिथियाँ पंचांग के हिसाब से हैं और आपके इलाके में एक दिन आगे-पीछे हो सकती हैं। कुंभ के स्नान पर्व अप्रैल 2026 की घोषणा के अनुसार हैं; मेलों और मंदिरों की तिथियाँ बदल सकती हैं, इसलिए यात्रा से पहले स्थानीय रूप से पता कर लें।',
 stKicker: 'व्हाट्सऐप स्टेटस', stTitle: 'अपना पहाड़ी व्हाट्सऐप स्टेटस बनाइए', stLede: 'कोई त्योहार चुनिए या रोज़ की पहाड़ी लाइन, अपनी फ़ोटो, नाम और गाँव जोड़िए। कुछ ही सेकंड में स्टेटस की तस्वीर तैयार।',
+fBg: 'बैकग्राउंड', bgBtn: 'दूसरा बैकग्राउंड देखें', bgHintDaily: 'हर दिन पहाड़ की नई फ़ोटो।', bgHintFest: 'इस त्योहार के लिए बनाया गया।',
 fOcc: 'मौका', dailyOpt: 'रोज़ का पहाड़ी स्टेटस (बिना त्योहार)', fPhoto: 'आपकी फ़ोटो (चाहें तो)', photoHint: 'सेल्फ़ी, परिवार या गाँव की फ़ोटो। यह गोले में दिखेगी। फ़ोटो न हो तो भी पहाड़ की तस्वीर के साथ स्टेटस बन जाता है।', fName: 'आपका नाम', fNamePh: 'जैसे दीपक', fVillage: 'गाँव या कस्बा', fVillagePh: 'जैसे खिर्सू', fDist: 'ज़िला', fDistPh: 'ज़िला चुनिए', fMsg: 'आपकी लाइन (चाहें तो)', fMsgPh: 'जैसे: याद आ रही है, इजा!',
 privacy: 'आपकी फ़ोटो आपके फ़ोन में ही रहती है। कुछ भी अपलोड नहीं होता।', previewAlt: 'आपके व्हाट्सऐप स्टेटस की झलक', making: 'स्टेटस बन रहा है…', download: 'तस्वीर डाउनलोड करें', share: 'शेयर करें', invite: 'दोस्तों से व्हाट्सऐप पर कहें, वे भी बनाएँ',
 shareFail: 'आपका ब्राउज़र सीधे व्हाट्सऐप पर तस्वीर नहीं भेज पा रहा। तस्वीर डाउनलोड कीजिए, फिर व्हाट्सऐप से लगाइए।', shareDone: 'हो गया! व्हाट्सऐप चुनिए, फिर माय स्टेटस।', dlDone: 'सेव हो गई! अब व्हाट्सऐप खोलिए, स्टेटस में जाकर यही तस्वीर चुनिए।', dlTried: 'अगर डाउनलोड शुरू न हो, तो शेयर दबाइए, या ऊपर बने स्टेटस का स्क्रीनशॉट लेकर वही लगाइए।', dlNo: 'यहाँ डाउनलोड की अनुमति नहीं है। शेयर दबाइए, या ऊपर बने स्टेटस का स्क्रीनशॉट लीजिए।', drawFail: 'इस ब्राउज़र में स्टेटस तस्वीर नहीं बन पाई। कृपया पेज Chrome या Safari में खोलिए।', photoFail: 'यह फ़ोटो नहीं खुल पाई। कोई दूसरी फ़ोटो चुनिए, JPG या PNG सबसे अच्छी रहती है।', photoBtn: 'फ़ोटो चुनें', photoOk: 'फ़ोटो लग गई', pickerTip: 'Claude फ़ोन ऐप में फ़ोटो वाला बटन शायद न खुले। Chrome या Safari में claude.ai खोलिए, साइन इन कीजिए और वहीं यह पेज खोलिए। कंप्यूटर पर फ़ोटो को बटन पर खींचकर भी डाल सकते हैं।',
@@ -602,6 +607,113 @@ inviteText: 'मैंने अपने त्योहारों के ल
 }
 };
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? ''));
+// Status backgrounds: a drawn scene for each festival, and a hill photo for the daily status.
+const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const DAILY_BG = ['pl-chaukhamba', 'hero-bedini', 'pl-nandadevi', 'pl-valley', 'isoti', 'pl-bhimtal', 'pl-karmi'];
+const TAU = Math.PI * 2;
+const ART = {
+glow(x, cx, cy, r, col) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx - r, cy - r, 2 * r, 2 * r); },
+stars(x, R, n, y0, y1) { x.fillStyle = '#FFF7EC'; for (let i = 0; i < n; i++) { const px = 50 + R() * 980, py = y0 + R() * (y1 - y0), s = 1.5 + R() * 3; x.globalAlpha = 0.35 + R() * 0.6; x.beginPath(); x.arc(px, py, s, 0, TAU); x.fill(); if (s > 4) { x.fillRect(px - s * 3, py - 1, s * 6, 2); x.fillRect(px - 1, py - s * 3, 2, s * 6); } } x.globalAlpha = 1; },
+moon(x, cx, cy, r) { ART.glow(x, cx, cy, r * 3.2, 'rgba(255,236,190,0.3)'); const c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2 + 4); const m = c.getContext('2d'); m.fillStyle = '#FFF3D6'; m.beginPath(); m.arc(r + 2, r + 2, r, 0, TAU); m.fill(); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.arc(r + 2 + r * 0.5, r + 2 - r * 0.3, r * 0.86, 0, TAU); m.fill(); x.drawImage(c, cx - r - 2, cy - r - 2); },
+peaks(x, R, base, h, col, snow) {
+const pts = []; let px = -60, vy = base - R() * h * 0.2;
+x.fillStyle = col; x.beginPath(); x.moveTo(-60, 1920); x.lineTo(px, vy);
+while (px < 1080) { const w = 150 + R() * 180, top = base - h * (0.5 + R() * 0.5), nvy = base - R() * h * 0.25; pts.push([px, vy, px + w / 2, top, px + w, nvy]); x.lineTo(px + w / 2, top); px += w; vy = nvy; x.lineTo(px, vy); }
+x.lineTo(px, 1920); x.closePath(); x.fill();
+if (!snow) return;
+x.fillStyle = snow;
+pts.forEach((p) => { const k = 0.3, lx = p[2] + (p[0] - p[2]) * k, ly = p[3] + (p[1] - p[3]) * k, rx = p[2] + (p[4] - p[2]) * k, ry = p[3] + (p[5] - p[3]) * k; x.beginPath(); x.moveTo(p[2], p[3]); x.lineTo(rx, ry); x.lineTo(p[2] + (rx - p[2]) * 0.45, (p[3] + ry) / 2 + 6); x.lineTo(p[2], ry - 4); x.lineTo(p[2] + (lx - p[2]) * 0.5, (p[3] + ly) / 2 + 10); x.lineTo(lx, ly); x.closePath(); x.fill(); });
+},
+pine(x, cx, by, h, col) { x.fillStyle = col; x.fillRect(cx - h * 0.03, by - h * 0.14, h * 0.06, h * 0.14); for (let i = 0; i < 3; i++) { const w = h * (0.46 - i * 0.11), y0 = by - h * 0.1 - i * h * 0.25; x.beginPath(); x.moveTo(cx - w / 2, y0); x.lineTo(cx, y0 - h * 0.42); x.lineTo(cx + w / 2, y0); x.closePath(); x.fill(); } },
+diya(x, cx, cy, s) {
+ART.glow(x, cx + s * 0.5, cy - s * 0.9, s * 2.8, 'rgba(255,190,80,0.5)');
+x.fillStyle = '#B4532A'; x.beginPath(); x.ellipse(cx, cy - s * 0.2, s, s * 0.6, 0, 0, Math.PI); x.fill();
+x.fillStyle = '#7A2E14'; x.beginPath(); x.ellipse(cx, cy - s * 0.2, s, s * 0.2, 0, 0, TAU); x.fill();
+x.fillStyle = '#E9B96A'; x.beginPath(); x.ellipse(cx, cy - s * 0.24, s * 0.82, s * 0.12, 0, 0, TAU); x.fill();
+const g = x.createLinearGradient(0, cy - s * 1.5, 0, cy - s * 0.3); g.addColorStop(0, '#FFF3C4'); g.addColorStop(1, '#F59B1E');
+x.fillStyle = g; x.beginPath(); x.moveTo(cx + s * 0.5, cy - s * 0.3); x.bezierCurveTo(cx + s * 0.1, cy - s * 0.6, cx + s * 0.4, cy - s * 1.1, cx + s * 0.58, cy - s * 1.5); x.bezierCurveTo(cx + s * 0.72, cy - s * 1.05, cx + s * 0.95, cy - s * 0.6, cx + s * 0.5, cy - s * 0.3); x.fill();
+},
+kite(x, cx, cy, s, a, c1, c2) {
+x.save(); x.translate(cx, cy); x.rotate(a);
+x.fillStyle = c1; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * 0.75, 0); x.lineTo(0, s * 1.1); x.lineTo(-s * 0.75, 0); x.closePath(); x.fill();
+x.fillStyle = c2; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * 0.75, 0); x.lineTo(0, 0); x.closePath(); x.fill(); x.beginPath(); x.moveTo(0, s * 1.1); x.lineTo(-s * 0.75, 0); x.lineTo(0, 0); x.closePath(); x.fill();
+x.strokeStyle = 'rgba(255,247,236,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, s * 1.1); x.bezierCurveTo(s * 0.5, s * 1.8, -s * 0.5, s * 2.4, s * 0.2, s * 3.1); x.stroke();
+x.restore();
+},
+flower(x, cx, cy, r, n, col, mid, rot) { x.save(); x.translate(cx, cy); x.rotate(rot || 0); x.fillStyle = col; for (let i = 0; i < n; i++) { x.rotate(TAU / n); x.beginPath(); x.ellipse(0, -r * 0.55, r * 0.3, r * 0.55, 0, 0, TAU); x.fill(); } x.fillStyle = mid; x.beginPath(); x.arc(0, 0, r * 0.26, 0, TAU); x.fill(); x.restore(); },
+petals(x, R, n, cols, y0, y1) { for (let i = 0; i < n; i++) { x.save(); x.translate(40 + R() * 1000, y0 + R() * (y1 - y0)); x.rotate(R() * TAU); x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.55 + R() * 0.4; x.beginPath(); x.ellipse(0, 0, 6 + R() * 7, 13 + R() * 9, 0, 0, TAU); x.fill(); x.restore(); } x.globalAlpha = 1; },
+gulal(x, R, cols) { cols.forEach((c) => { const cx = R() * 1080, cy = 150 + R() * 1650, r = 260 + R() * 240; ART.glow(x, cx, cy, r, c); x.fillStyle = c; for (let k = 0; k < 36; k++) { const a = R() * TAU, d = r * (0.35 + R() * 0.8); x.beginPath(); x.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 3 + R() * 11, 0, TAU); x.fill(); } }); },
+bunting(x, y, sag, cols) { const n = 15; x.strokeStyle = 'rgba(255,247,236,0.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(80, y); x.quadraticCurveTo(540, y + sag * 2, 1000, y); x.stroke(); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, px = 80 + t * 920, py = y + 2 * (1 - t) * t * sag * 2; x.fillStyle = cols[i % cols.length]; x.beginPath(); x.moveTo(px - 24, py); x.lineTo(px + 24, py); x.lineTo(px, py + 40); x.closePath(); x.fill(); } },
+temple(x, cx, by, s, col) {
+x.fillStyle = col;
+x.fillRect(cx - s * 0.6, by - s * 0.55, s * 1.2, s * 0.55);
+x.beginPath(); x.moveTo(cx - s * 0.75, by - s * 0.5); x.lineTo(cx, by - s * 0.8); x.lineTo(cx + s * 0.75, by - s * 0.5); x.closePath(); x.fill();
+x.beginPath(); x.moveTo(cx - s * 0.45, by - s * 0.6); x.lineTo(cx - s * 0.3, by - s * 1.35); x.quadraticCurveTo(cx, by - s * 1.6, cx + s * 0.3, by - s * 1.35); x.lineTo(cx + s * 0.45, by - s * 0.6); x.closePath(); x.fill();
+x.beginPath(); x.arc(cx, by - s * 1.55, s * 0.09, 0, TAU); x.fill(); x.fillRect(cx - s * 0.02, by - s * 1.85, s * 0.04, s * 0.3);
+x.beginPath(); x.moveTo(cx + s * 0.02, by - s * 1.85); x.lineTo(cx + s * 0.22, by - s * 1.78); x.lineTo(cx + s * 0.02, by - s * 1.7); x.closePath(); x.fill();
+},
+trishul(x, cx, cy, s, col) {
+x.strokeStyle = col; x.fillStyle = col; x.lineWidth = s * 0.05; x.lineCap = 'round';
+x.beginPath(); x.moveTo(cx, cy + s); x.lineTo(cx, cy - s * 0.62); x.moveTo(cx - s * 0.32, cy - s * 0.62); x.quadraticCurveTo(cx - s * 0.3, cy - s * 0.22, cx, cy - s * 0.2); x.quadraticCurveTo(cx + s * 0.3, cy - s * 0.22, cx + s * 0.32, cy - s * 0.62); x.stroke();
+[[-0.32, -0.6], [0, -0.6], [0.32, -0.6]].forEach((p) => { x.beginPath(); x.moveTo(cx + p[0] * s - s * 0.06, cy + p[1] * s); x.lineTo(cx + p[0] * s, cy + p[1] * s - s * 0.24); x.lineTo(cx + p[0] * s + s * 0.06, cy + p[1] * s); x.closePath(); x.fill(); });
+const a = s * 0.13, t0 = cy - s * 0.02, t1 = cy + s * 0.26;
+x.beginPath(); x.moveTo(cx - a, t0); x.lineTo(cx + a, t0); x.lineTo(cx - a, t1); x.lineTo(cx + a, t1); x.closePath(); x.fill();
+},
+note(x, cx, cy, s, col, two) {
+x.fillStyle = col; x.strokeStyle = col; x.lineWidth = s * 0.13; x.lineCap = 'round';
+x.beginPath(); x.ellipse(cx, cy, s * 0.42, s * 0.3, -0.4, 0, TAU); x.fill();
+x.beginPath(); x.moveTo(cx + s * 0.37, cy - s * 0.1); x.lineTo(cx + s * 0.37, cy - s * 1.5);
+if (two) { x.lineTo(cx + s * 1.37, cy - s * 1.75); x.lineTo(cx + s * 1.37, cy - s * 0.35); } else { x.quadraticCurveTo(cx + s * 0.95, cy - s * 1.2, cx + s * 0.85, cy - s * 0.75); }
+x.stroke();
+if (two) { x.beginPath(); x.ellipse(cx + s, cy - s * 0.25, s * 0.42, s * 0.3, -0.4, 0, TAU); x.fill(); }
+},
+burst(x, cx, cy, r, col) { x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 4; x.lineCap = 'round'; for (let i = 0; i < 18; i++) { const a = i * TAU / 18; x.beginPath(); x.moveTo(cx + Math.cos(a) * r * 0.3, cy + Math.sin(a) * r * 0.3); x.lineTo(cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.82); x.stroke(); x.beginPath(); x.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 5, 0, TAU); x.fill(); } },
+rays(x, cx, cy, col, n) { x.fillStyle = col; for (let i = 0; i < n; i++) { const a = i * TAU / n; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a - 0.06) * 1800, cy + Math.sin(a - 0.06) * 1800); x.lineTo(cx + Math.cos(a + 0.06) * 1800, cy + Math.sin(a + 0.06) * 1800); x.closePath(); x.fill(); } },
+bird(x, cx, cy, s, col) { x.strokeStyle = col; x.lineWidth = s * 0.16; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - s, cy - s * 0.25); x.quadraticCurveTo(cx - s * 0.45, cy - s * 0.6, cx, cy); x.quadraticCurveTo(cx + s * 0.45, cy - s * 0.6, cx + s, cy - s * 0.25); x.stroke(); },
+garland(x, gx, y0, y1) {
+const bend = gx < 540 ? 46 : -46;
+x.strokeStyle = 'rgba(255,247,236,0.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(gx, y0); x.quadraticCurveTo(gx + bend, (y0 + y1) / 2, gx, y1); x.stroke();
+const n = 13;
+for (let i = 1; i < n; i++) {
+const t = i / n, px = gx + 2 * (1 - t) * t * bend, py = y0 + (y1 - y0) * t, k = i % 3;
+x.save(); x.translate(px, py);
+if (k === 0) { x.strokeStyle = '#D98A3A'; x.lineWidth = 11; x.lineCap = 'round'; x.beginPath(); x.moveTo(-14, -14); x.bezierCurveTo(16, -12, -16, 12, 14, 14); x.stroke(); }
+else if (k === 1) { x.fillStyle = '#F3D9A8'; x.beginPath(); x.moveTo(0, -18); x.lineTo(13, 0); x.lineTo(0, 18); x.lineTo(-13, 0); x.closePath(); x.fill(); }
+else { x.fillStyle = '#F08A24'; x.beginPath(); x.arc(0, 0, 13, 0, TAU); x.fill(); x.fillStyle = '#FFE7A6'; x.beginPath(); x.arc(-4, -4, 4, 0, TAU); x.fill(); }
+x.restore();
+}
+},
+aipanRing(x, cx, cy, r, col) { x.fillStyle = col; [[r + 44, 44, 7], [r + 72, 56, 5]].forEach((ring) => { for (let i = 0; i < ring[1]; i++) { const a = i * TAU / ring[1]; x.beginPath(); x.arc(cx + Math.cos(a) * ring[0], cy + Math.sin(a) * ring[0], ring[2], 0, TAU); x.fill(); } }); },
+dhol(x, cx, cy, s, a) { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = '#8A3A1C'; x.fillRect(-s, -s * 0.55, s * 2, s * 1.1); x.strokeStyle = '#E3A73B'; x.lineWidth = 3; for (let i = 0; i < 5; i++) { const px = -s + i * s * 0.4; x.beginPath(); x.moveTo(px, -s * 0.55); x.lineTo(px + s * 0.4, s * 0.55); x.stroke(); } x.fillStyle = '#F3D9A8'; x.beginPath(); x.ellipse(-s, 0, s * 0.22, s * 0.56, 0, 0, TAU); x.fill(); x.beginPath(); x.ellipse(s, 0, s * 0.22, s * 0.56, 0, 0, TAU); x.fill(); x.restore(); },
+lantern(x, cx, top, len, s, col) { x.strokeStyle = 'rgba(255,247,236,0.7)'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, top); x.lineTo(cx, top + len); x.stroke(); const cy = top + len + s; ART.glow(x, cx, cy, s * 2.6, 'rgba(255,200,90,0.5)'); x.fillStyle = col; x.beginPath(); x.moveTo(cx, cy - s); x.lineTo(cx + s * 0.8, cy); x.lineTo(cx, cy + s); x.lineTo(cx - s * 0.8, cy); x.closePath(); x.fill(); x.fillStyle = '#FFE7A6'; x.fillRect(cx - s * 0.12, cy + s, s * 0.24, s * 0.7); },
+grass(x, R, n, hMin, hMax, cols, tips) { x.lineCap = 'round'; for (let i = 0; i < n; i++) { const bx = R() * 1080, h = hMin + R() * (hMax - hMin), lean = (R() - 0.5) * 110, tx = bx + lean, ty = 1920 - h; x.strokeStyle = cols[i % cols.length]; x.lineWidth = 5 + R() * 6; x.beginPath(); x.moveTo(bx, 1930); x.quadraticCurveTo(bx + lean * 0.2, 1920 - h * 0.5, tx, ty); x.stroke(); if (tips) { x.fillStyle = tips; for (let k = 0; k < 4; k++) { x.beginPath(); x.arc(tx + (R() - 0.5) * 26, ty + (R() - 0.5) * 26, 6 + R() * 4, 0, TAU); x.fill(); } } } },
+pot(x, cx, by, s) { x.fillStyle = '#A0522D'; x.beginPath(); x.ellipse(cx, by - s * 0.7, s * 0.85, s * 0.7, 0, 0, TAU); x.fill(); x.fillStyle = '#7A3A1E'; x.fillRect(cx - s * 0.42, by - s * 1.6, s * 0.84, s * 0.32); x.strokeStyle = '#F3D9A8'; x.lineWidth = 4; x.beginPath(); x.arc(cx, by - s * 0.78, s * 0.52, 0.35, 2.8); x.stroke(); },
+waves(x, y, cols) { cols.forEach((c, k) => { const yy = y + k * 75; x.fillStyle = c; x.beginPath(); x.moveTo(0, 1920); x.lineTo(0, yy); for (let px = 0; px <= 1080; px += 20) x.lineTo(px, yy + Math.sin(px / 70 + k * 1.7) * 16); x.lineTo(1080, 1920); x.closePath(); x.fill(); }); },
+bhailo(x, cx, cy, r) { for (let i = 0; i < 60; i++) { const t = i / 60, a = t * TAU * 1.6, rr = r * (0.25 + t * 0.75); ART.glow(x, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.6, 20 + t * 14, 'rgba(255,' + Math.round(110 + 110 * t) + ',40,0.55)'); } },
+kamal(x, cx, cy, r, rot) { ART.flower(x, cx, cy, r, 9, 'rgba(246,240,220,0.95)', '#C9A94A', rot); ART.flower(x, cx, cy, r * 0.62, 7, 'rgba(232,214,170,0.95)', '#B98A2E', rot + 0.3); }
+};
+const SIDES = [[130, 760], [950, 780], [120, 1300], [960, 1270], [110, 1030], [970, 1040]];
+const SCENES = {
+baithki(x, R) { ART.stars(x, R, 110, 90, 760); ART.moon(x, 890, 700, 54); ART.peaks(x, R, 1660, 300, 'rgba(4,16,10,0.85)', 'rgba(255,247,236,0.5)'); SIDES.forEach((p, i) => ART.note(x, p[0] + (R() - 0.5) * 30, p[1] + (R() - 0.5) * 40, 34 + R() * 12, i % 2 ? 'rgba(246,199,102,0.9)' : 'rgba(255,247,236,0.8)', i % 3 === 0)); },
+kumbh(x, R) { ART.glow(x, 540, 1560, 900, 'rgba(255,170,80,0.5)'); ART.temple(x, 150, 1590, 130, 'rgba(8,28,40,0.85)'); ART.temple(x, 940, 1580, 100, 'rgba(8,28,40,0.85)'); ART.waves(x, 1600, ['rgba(31,110,140,0.85)', 'rgba(14,70,95,0.9)', 'rgba(8,40,60,0.95)']); for (let i = 0; i < 9; i++) ART.diya(x, 70 + i * 118 + (R() - 0.5) * 40, 1700 + (i % 3) * 60 + R() * 25, 24 + R() * 8); ART.bird(x, 170, 760, 26, 'rgba(255,247,236,0.6)'); ART.bird(x, 230, 720, 18, 'rgba(255,247,236,0.6)'); ART.bird(x, 900, 740, 22, 'rgba(255,247,236,0.6)'); },
+ghughutiya(x, R) { ART.glow(x, 540, 1050, 1000, 'rgba(255,190,90,0.45)'); ART.rays(x, 540, 1050, 'rgba(255,226,150,0.1)', 24); ART.garland(x, 100, 660, 1420); ART.garland(x, 980, 660, 1420); for (let i = 0; i < 7; i++) ART.bird(x, (i < 4 ? 170 : 820) + R() * 110, 700 + R() * 120 + (i % 2) * 520, 18 + R() * 12, 'rgba(25,10,6,0.85)'); ART.peaks(x, R, 1700, 220, 'rgba(60,15,8,0.75)', null); },
+basant(x, R) { ART.glow(x, 540, 1050, 950, 'rgba(255,230,120,0.45)'); [[190, 760, 0.3, '#D7263D', '#F6C945'], [900, 720, -0.25, '#2E8B57', '#F6C945'], [930, 1300, 0.2, '#B23A62', '#FFF3C4'], [150, 1280, -0.3, '#1F6E8C', '#F6C945']].forEach((k) => ART.kite(x, k[0], k[1], 48 + R() * 10, k[2], k[3], k[4])); ART.grass(x, R, 70, 120, 300, ['#4E7A1E', '#3C6A16', '#5F8F28'], '#F6D02F'); },
+shivratri(x, R) { ART.stars(x, R, 120, 90, 780); ART.moon(x, 890, 700, 54); ART.trishul(x, 140, 1080, 330, 'rgba(255,247,236,0.4)'); ART.peaks(x, R, 1640, 320, 'rgba(4,16,10,0.88)', 'rgba(255,247,236,0.55)'); ART.temple(x, 930, 1690, 120, 'rgba(2,10,6,0.95)'); },
+phooldei(x, R) { ART.petals(x, R, 70, ['#F6C945', '#D7263D', '#FFF7EC', '#F08A24'], 620, 1620); SIDES.forEach((p, i) => { ART.flower(x, p[0], p[1], 56 + R() * 18, i % 2 ? 6 : 5, i % 2 ? '#D7263D' : '#F6C945', i % 2 ? '#7A1020' : '#C77A2E', R()); ART.flower(x, p[0] + 60 * (p[0] < 540 ? 1 : -1), p[1] + 54, 34, 5, '#FFF7EC', '#F6C945', R()); }); ART.aipanRing(x, 540, 1050, 290, 'rgba(255,247,236,0.85)'); },
+holi(x, R) { ART.gulal(x, R, ['rgba(255,64,160,0.8)', 'rgba(60,210,90,0.7)', 'rgba(255,214,60,0.8)', 'rgba(70,150,255,0.7)', 'rgba(180,90,255,0.75)', 'rgba(255,130,40,0.75)', 'rgba(255,64,160,0.7)', 'rgba(60,210,200,0.65)']); },
+bikhoti(x, R) { ART.bunting(x, 84, 6, ['#F6C945', '#D7263D', '#2E8B57', '#FFF7EC', '#1F6E8C']); ART.dhol(x, 160, 1330, 70, -0.3); ART.dhol(x, 920, 1300, 60, 0.35); ART.burst(x, 150, 800, 90, 'rgba(255,226,150,0.85)'); ART.burst(x, 930, 760, 70, 'rgba(255,150,170,0.85)'); ART.peaks(x, R, 1700, 240, 'rgba(10,35,12,0.8)', null); },
+chardham(x, R) { ART.glow(x, 540, 700, 900, 'rgba(255,240,200,0.35)'); ART.peaks(x, R, 1500, 520, 'rgba(14,40,60,0.85)', 'rgba(255,255,255,0.92)'); ART.peaks(x, R, 1720, 260, 'rgba(6,22,34,0.95)', null); ART.temple(x, 170, 1700, 150, 'rgba(2,10,16,0.95)'); ART.bird(x, 880, 760, 24, 'rgba(255,247,236,0.7)'); ART.bird(x, 940, 720, 16, 'rgba(255,247,236,0.7)'); },
+harela(x, R) { ART.glow(x, 540, 1050, 950, 'rgba(200,255,150,0.3)'); ART.petals(x, R, 40, ['#8BC34A', '#5F8F28', '#C5E1A5'], 640, 1500); [[110, 1560, 260], [210, 1600, 200], [960, 1560, 280], [870, 1610, 190]].forEach((p) => ART.pine(x, p[0], p[1], p[2], 'rgba(8,40,14,0.9)')); ART.grass(x, R, 110, 140, 340, ['#7CB342', '#558B2F', '#9CCC65', '#33691E']); },
+ghee(x, R) { ART.glow(x, 540, 1050, 1000, 'rgba(255,215,120,0.45)'); ART.grass(x, R, 60, 120, 260, ['#8A6A1C', '#A6842A', '#6B5214'], '#F6D02F'); [130, 280, 800, 950].forEach((px, i) => ART.pot(x, px, 1690 + (i % 2) * 20, 52 + R() * 10)); },
+bagwal(x, R) { ART.bunting(x, 84, 6, ['#D7263D', '#F6C945', '#FFF7EC', '#9C2F1F']); ART.dhol(x, 150, 1320, 66, -0.25); ART.dhol(x, 930, 1290, 66, 0.3); ART.burst(x, 140, 790, 80, 'rgba(255,226,150,0.85)'); ART.burst(x, 940, 800, 80, 'rgba(255,226,150,0.85)'); ART.peaks(x, R, 1700, 240, 'rgba(40,8,4,0.8)', null); },
+nanda(x, R) { ART.peaks(x, R, 1520, 560, 'rgba(50,12,34,0.8)', 'rgba(255,255,255,0.9)'); ART.peaks(x, R, 1730, 240, 'rgba(26,6,18,0.95)', null); SIDES.slice(0, 4).forEach((p) => ART.kamal(x, p[0], p[1], 64 + R() * 12, R())); },
+statehood(x, R) { ART.glow(x, 540, 1050, 1000, 'rgba(255,200,110,0.4)'); ART.rays(x, 540, 1050, 'rgba(255,226,150,0.09)', 28); ART.burst(x, 150, 760, 90, 'rgba(246,199,102,0.9)'); ART.burst(x, 930, 790, 80, 'rgba(255,247,236,0.85)'); ART.burst(x, 140, 1260, 60, 'rgba(120,220,140,0.85)'); ART.peaks(x, R, 1680, 300, 'rgba(4,16,10,0.85)', 'rgba(255,247,236,0.6)'); },
+igas(x, R) { ART.lantern(x, 120, 64, 600, 34, '#F6C945'); ART.lantern(x, 960, 64, 640, 34, '#D7263D'); ART.burst(x, 920, 1300, 70, 'rgba(246,199,102,0.9)'); ART.burst(x, 160, 1290, 60, 'rgba(255,150,170,0.85)'); ART.aipanRing(x, 540, 1050, 290, 'rgba(246,199,102,0.9)'); for (let i = 0; i < 4; i++) { ART.diya(x, 60 + i * 70, 1700 - (i % 2) * 40, 26); ART.diya(x, 800 + i * 70, 1700 - (i % 2) * 40, 26); } },
+melas(x, R) { ART.bunting(x, 84, 6, ['#F6C945', '#D7263D', '#1F6E8C', '#2E8B57', '#FFF7EC']); ART.lantern(x, 110, 64, 560, 34, '#D7263D'); ART.lantern(x, 970, 64, 600, 34, '#F6C945'); ART.burst(x, 150, 1300, 70, 'rgba(246,199,102,0.9)'); ART.burst(x, 930, 1280, 80, 'rgba(255,247,236,0.85)'); ART.peaks(x, R, 1700, 240, 'rgba(50,30,4,0.8)', null); }
+};
+SCENES.kumbhend = SCENES.kumbh;
+const dayOfYear = () => Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
 const enc = (s) => encodeURIComponent(s);
 const pad = (n) => String(n).padStart(2, '0');
 const keyOf = (dt) => dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
@@ -623,7 +735,7 @@ constructor(props) {
 super(props);
 const today = keyOf(new Date());
 const cur = EV.find((e) => e.d === today || (e.end && e.d <= today && today <= e.end));
-this.state = { month: 'all', occ: cur ? cur.id : 'daily', sName: '', sVillage: '', sDist: '', sMsg: '', statusUrl: '', shareMsg: '', photoTick: 0, cvOk: false, hasPhoto: false };
+this.state = { month: 'all', occ: cur ? cur.id : 'daily', sName: '', sVillage: '', sDist: '', sMsg: '', statusUrl: '', shareMsg: '', photoTick: 0, bgN: 0, cvOk: false, hasPhoto: false };
 this.hostRef = (el) => { if (el) { this.host = el; if (this.canvas && this.canvas.parentNode !== el) this.mount(this.canvas); } };
 this.photo = null;
 this.blob = null;
@@ -643,7 +755,7 @@ return true;
 }
 drawKey() {
 const s = this.state || {};
-return [s.occ, s.sName, s.sVillage, s.sDist, s.sMsg, s.photoTick].join('|');
+return [s.occ, s.sName, s.sVillage, s.sDist, s.sMsg, s.photoTick, s.bgN].join('|');
 }
 componentDidUpdate() {
 const k = this.drawKey();
@@ -670,12 +782,7 @@ const ev = EV.find((e) => e.id === s.occ);
 const W = 1080, H = 1920;
 const c = document.createElement('canvas'); c.width = W; c.height = H;
 const x = c.getContext('2d');
-const th = THEME[ev ? ev.th : 'geru'];
-const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th[0]); g.addColorStop(1, th[1]);
-x.fillStyle = g; x.fillRect(0, 0, W, H);
-// soft mountain ridge
-x.fillStyle = 'rgba(255,247,236,0.07)';
-x.beginPath(); x.moveTo(0, 1420); x.lineTo(180, 1250); x.lineTo(330, 1370); x.lineTo(520, 1150); x.lineTo(720, 1360); x.lineTo(880, 1230); x.lineTo(1080, 1400); x.lineTo(1080, 1920); x.lineTo(0, 1920); x.closePath(); x.fill();
+const th = this.paintBg(x, W, H, ev);
 // aipan border
 x.strokeStyle = 'rgba(255,247,236,0.85)'; x.lineCap = 'round';
 x.lineWidth = 6; x.setLineDash([2, 18]); x.strokeRect(42, 42, W - 84, H - 84);
@@ -683,6 +790,7 @@ x.setLineDash([]); x.lineWidth = 3; x.strokeRect(64, 64, W - 128, H - 128);
 x.fillStyle = '#E3A73B';
 [[64, 64], [W - 64, 64], [64, H - 64], [W - 64, H - 64]].forEach((p) => { x.beginPath(); x.arc(p[0], p[1], 14, 0, Math.PI * 2); x.fill(); });
 x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 14;
 // header
 x.fillStyle = '#E3A73B'; x.font = '700 40px Mukta, sans-serif';
 x.fillText('SAVE UTTARAKHAND · सेव उत्तराखंड', W / 2, 160);
@@ -705,6 +813,7 @@ wrapLines(x, greet, 900, 2).forEach((l) => { x.fillText(l, W / 2, y + 10); y += 
 const cx = W / 2, cy = 1050, r = 290;
 x.beginPath(); x.arc(cx, cy, r + 22, 0, Math.PI * 2); x.fillStyle = '#E3A73B'; x.fill();
 x.beginPath(); x.arc(cx, cy, r + 8, 0, Math.PI * 2); x.fillStyle = '#FFF7EC'; x.fill();
+x.shadowBlur = 0;
 x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
 if (this.photo) {
 const im = this.photo; const sc = Math.max((2 * r) / im.width, (2 * r) / im.height);
@@ -718,6 +827,7 @@ x.fillStyle = th[1]; x.beginPath(); x.moveTo(cx - r, cy + 150); x.lineTo(cx - 12
 x.fillStyle = '#FFF7EC'; x.beginPath(); x.moveTo(cx + 90, cy - 110); x.lineTo(cx + 40, cy - 40); x.lineTo(cx + 140, cy - 40); x.closePath(); x.fill();
 }
 x.restore();
+x.shadowBlur = 14;
 // name and place
 y = 1450;
 const name = (s.sName || '').trim();
@@ -738,6 +848,39 @@ else { let url = ''; try { url = c.toDataURL('image/jpeg', 0.9); } catch (e) { u
 } catch (err) {
 this.setState({ shareMsg: T[LANG].drawFail });
 }
+}
+paintBg(x, W, H, ev) {
+const n = this.state.bgN || 0;
+let th;
+if (!ev) {
+th = THEME.pine;
+const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th[0]); g.addColorStop(1, th[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+const im = this.bgImage(DAILY_BG[(dayOfYear() + n) % DAILY_BG.length]);
+if (im) { const sc = Math.max(W / im.width, H / im.height), w = im.width * sc, h = im.height * sc; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
+else { x.fillStyle = 'rgba(255,247,236,0.07)'; x.beginPath(); x.moveTo(0, 1420); x.lineTo(180, 1250); x.lineTo(330, 1370); x.lineTo(520, 1150); x.lineTo(720, 1360); x.lineTo(880, 1230); x.lineTo(1080, 1400); x.lineTo(1080, 1920); x.lineTo(0, 1920); x.closePath(); x.fill(); }
+const top = x.createLinearGradient(0, 0, 0, 820); top.addColorStop(0, 'rgba(6,18,12,0.78)'); top.addColorStop(1, 'rgba(6,18,12,0.2)'); x.fillStyle = top; x.fillRect(0, 0, W, 820);
+const bot = x.createLinearGradient(0, 1250, 0, H); bot.addColorStop(0, 'rgba(6,18,12,0.15)'); bot.addColorStop(1, 'rgba(6,18,12,0.85)'); x.fillStyle = bot; x.fillRect(0, 1250, W, H - 1250);
+return th;
+}
+const keys = [ev.th].concat(Object.keys(THEME).filter((k) => k !== ev.th));
+th = THEME[keys[n % keys.length]];
+const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th[0]); g.addColorStop(1, th[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+try { const sc = SCENES[ev.id]; if (sc) { x.save(); sc(x, rng(hashOf(ev.id) + n * 7919), th); x.restore(); } } catch (e) { /* keep the plain background */ }
+const top = x.createLinearGradient(0, 0, 0, 520); top.addColorStop(0, 'rgba(0,0,0,0.3)'); top.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = top; x.fillRect(0, 0, W, 520);
+const bot = x.createLinearGradient(0, 1640, 0, H); bot.addColorStop(0, 'rgba(0,0,0,0)'); bot.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = bot; x.fillRect(0, 1640, W, H - 1640);
+return th;
+}
+bgImage(name) {
+this.bgCache = this.bgCache || {};
+const c = this.bgCache[name];
+if (c) return c.ok ? c.im : null;
+if (typeof Image === 'undefined') return null;
+const rec = { ok: false, im: new Image() }; this.bgCache[name] = rec;
+const srcs = ['img/' + name + '.webp', 'img/' + name + '.jpg']; let i = 0;
+rec.im.onload = () => { rec.ok = true; this.paint(); };
+rec.im.onerror = () => { i += 1; if (i < srcs.length) rec.im.src = srcs[i]; };
+rec.im.src = srcs[0];
+return null;
 }
 async loadPhoto(file) {
 if (!file) return;
@@ -830,6 +973,8 @@ sName: s.sName, sVillage: s.sVillage, sDist: s.sDist, sMsg: s.sMsg,
 msgCount: (s.sMsg || '').length + '/90',
 onOcc: (e) => this.setState({ occ: e.target.value }),
 onPhoto: (e) => this.loadPhoto(e.target.files && e.target.files[0]),
+nextBg: () => this.setState({ bgN: (this.state.bgN || 0) + 1 }),
+bgHint: s.occ === 'daily' ? t.bgHintDaily : t.bgHintFest,
 onName: (e) => this.setState({ sName: e.target.value }),
 onVillage: (e) => this.setState({ sVillage: e.target.value }),
 onDist: (e) => this.setState({ sDist: e.target.value }),
