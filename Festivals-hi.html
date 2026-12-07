@@ -952,7 +952,7 @@ cls: 'ev reveal' + (past ? ' past' : '') + (isNow ? ' now' : ''),
 day: String(d.getDate()), mon: MON[L][d.getMonth()], when: whenOf(e),
 kind: KIND[e.kind][L], kindCls: 'kind ' + e.kind,
 region: L === 'hi' ? e.rHi : e.rEn, name: label(e), desc: L === 'hi' ? e.dHi : e.dEn, greet: e.g,
-pick: () => this.setState({ occ: e.id })
+pick: () => this.setState({ occ: e.id, bgN: 0 })
 };
 });
 const occOptions = [{ id: 'daily', label: t.dailyOpt }].concat(EV.map((e) => ({ id: e.id, label: whenOf(e) + ' · ' + label(e) })));
@@ -964,14 +964,14 @@ todayDay: String(now.getDate()), todayMonth: MON[L][now.getMonth()] + ' ' + now.
 hasToday: !!cur, noToday: !cur,
 todayName: cur ? label(cur) : '', todayDesc: cur ? (L === 'hi' ? cur.dHi : cur.dEn) : '',
 nextLine: next ? (days === 1 ? fill(t.nextTomorrow, { name: label(next) }) : fill(t.nextFmt, { name: label(next), when: whenOf(next), n: days })) : '',
-pickToday: () => this.setState({ occ: cur ? cur.id : 'daily' }),
+pickToday: () => this.setState({ occ: cur ? cur.id : 'daily', bgN: 0 }),
 months: mKeys.map((k) => ({ label: mLabel(k), cls: 'mbtn' + (s.month === k ? ' on' : ''), on: s.month === k ? 'true' : 'false', pick: () => this.setState({ month: k }) })),
 shown,
 occ: s.occ, occOptions,
 districts: DIST.map((d) => { const p = d.split('|'); return { v: p[0], label: L === 'hi' ? p[1] : p[0] }; }),
 sName: s.sName, sVillage: s.sVillage, sDist: s.sDist, sMsg: s.sMsg,
 msgCount: (s.sMsg || '').length + '/90',
-onOcc: (e) => this.setState({ occ: e.target.value }),
+onOcc: (e) => this.setState({ occ: e.target.value, bgN: 0 }),
 onPhoto: (e) => this.loadPhoto(e.target.files && e.target.files[0]),
 nextBg: () => this.setState({ bgN: (this.state.bgN || 0) + 1 }),
 bgHint: s.occ === 'daily' ? t.bgHintDaily : t.bgHintFest,
