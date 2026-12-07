@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Uttarakhand</title>
+<meta name="description" content="The hills are not just a place. They are who we are. Come and remember them with us, then help keep them alive.">
+<link rel="canonical" href="https://saveuttarakhand.org/">
+<link rel="alternate" hreflang="en" href="https://saveuttarakhand.org/">
+<link rel="alternate" hreflang="hi" href="https://saveuttarakhand.org/index-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://saveuttarakhand.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Save Uttarakhand">
+<meta property="og:title" content="Save Uttarakhand">
+<meta property="og:description" content="The hills are not just a place. They are who we are. Come and remember them with us, then help keep them alive.">
+<meta property="og:url" content="https://saveuttarakhand.org/">
+<meta property="og:image" content="https://saveuttarakhand.org/img/hero-bedini.jpg">
+<meta name="theme-color" content="#0E2620">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&amp;family=Martel:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud and tender, like a letter home to the village
+   IDEA: a pahadi courtyard: Aipan drawn in rice paste on geru-red earth, slate, morning mist
+   PICTURE: real photos of the hills, full-bleed, with slow drifting mist and parallax
+   COLOUR and TYPE: geru #9C2F1F, rice white #FAF5EC, pine night #0E2620, haldi #E3A73B; Martel 800 + Mukta
+   LAYOUT: full-bleed photo bands alternating with paper sections, Aipan borders between */
+body{margin:0;background:#FAF5EC}
+.su{font-family:Mukta,system-ui,sans-serif;color:#1F1A16;background:#FAF5EC;font-size:17px;line-height:1.6;overflow-x:clip}
+.su *{box-sizing:border-box;min-width:0}
+.su a{color:#9C2F1F}
+.su h1,.su h2,.su h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+.su p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:clamp(56px,7vw,104px) 0}
+.paper{background:#FAF5EC}.night{background:#0E2620;color:#F3EEE4}.geru{background:#9C2F1F;color:#FFF7EC}
+.kicker{font-size:17px;font-weight:700;color:#9C2F1F}
+.night .kicker,.geru .kicker,.hero .kicker{color:#E3A73B}
+.lede{font-size:clamp(19px,1.6vw,21px);line-height:1.6;color:#4A3F36;max-width:720px}
+.night .lede{color:#CFDAD3}
+.h2{font-size:clamp(30px,3.6vw,46px)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.aipan{height:30px;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 15 L15 5 L30 15 L45 5 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='2'/%3E%3Cpath d='M0 15 L15 25 L30 15 L45 25 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='1' stroke-dasharray='2 3'/%3E%3Ccircle cx='15' cy='15' r='2.4' fill='%23FFF7EC'/%3E%3Ccircle cx='45' cy='15' r='2.4' fill='%23E3A73B'/%3E%3C/svg%3E") repeat-x center}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0E2620}
+.hero.short{min-height:min(70vh,560px)}
+.hero .bg{position:absolute;inset:-8% 0 0 0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,38,32,.15) 0%,rgba(14,38,32,.25) 40%,rgba(14,38,32,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vw,96px);padding-top:120px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:950px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero.short h1{font-size:clamp(36px,4.8vw,58px)}
+.hero .sub{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:720px;color:#F1EDE4;margin-top:16px}
+.hero .credit{position:absolute;right:14px;bottom:10px;z-index:3;font-size:13px;color:rgba(255,255,255,.75)}
+.mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.mist i{position:absolute;width:70%;height:45%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(8px);opacity:.55}
+.mist i:nth-child(1){left:-30%;top:38%;animation:drift 46s linear infinite}
+.mist i:nth-child(2){left:-60%;top:55%;animation:drift 62s linear infinite;animation-delay:-20s;opacity:.4}
+.mist i:nth-child(3){left:-40%;top:22%;width:50%;animation:drift 80s linear infinite;animation-delay:-45s;opacity:.3}
+.cue{display:inline-flex;margin-top:26px;width:30px;height:48px;border:2px solid rgba(255,255,255,.7);border-radius:20px;justify-content:center;padding-top:8px}
+.cue::before{content:"";width:4px;height:10px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)} }
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(230%)} }
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0} }
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;cursor:pointer}
+.su a.btn{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn:focus-visible,.su a:focus-visible{outline:3px solid #E3A73B;outline-offset:3px}
+.btn.geru{background:#9C2F1F}.su a.btn.gold,.btn.gold{background:#E3A73B;color:#1F1A16}
+.btn.ghost{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+.btn.pine{background:#0E2620}
+/* photo cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#2A3A33}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door{position:relative;display:flex;align-items:flex-end;min-height:380px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#2A3A33}
+.su a.door{color:#fff}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(14,38,32,.92) 100%)}
+.door .t{position:relative;z-index:2;padding:26px;display:flex;flex-direction:column;gap:6px}
+.door .hi{font-size:16px;font-weight:700;color:#E3A73B}
+.door h3{font-size:28px}
+.door p{font-size:16px;color:#E8E2D8}
+.door .go{font-weight:700;margin-top:6px}
+.door:hover img,.door:focus-visible img{transform:scale(1.07)}
+.card{background:#FFFDF8;border:1px solid #E7DDCC;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-size:23px}
+.card .tag{font-size:15px;font-weight:700;color:#9C2F1F}
+.card .body{font-size:16px;color:#4A3F36}
+.pcard{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E7DDCC;border-radius:24px;overflow:hidden}
+.pcard .photo{border-radius:0;height:240px}
+.pcard .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#FFF7EC;font-weight:700;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23FFF7EC' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23FFF7EC' fill-opacity='.5'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23FFF7EC' fill-opacity='.35'/%3E%3C/svg%3E")}
+.bar{height:10px;border-radius:999px;background:#EFE5D3;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#9C2F1F,#E3A73B)}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.split .photo{min-height:460px}
+.figcap{font-size:13px;color:#7A6E62;margin-top:8px}
+.night .figcap{color:#9FB2A8}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+.su a.chip{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* big numbers */
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.count{font-family:Martel,serif;font-weight:800;font-size:clamp(80px,12vw,160px);line-height:1;color:#E3A73B;counter-reset:n var(--n);animation:count 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.count::after{content:counter(n)}
+.count.c734{--to:734}.count.c186{--to:186}
+@keyframes count{from{--n:0}to{--n:var(--to)} }
+/* footer */
+.foot{background:#0E2620;color:#CFDAD3;font-size:15px}
+.foot .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+.foot strong{color:#fff;font-family:Martel,serif;font-size:20px}
+.foot a{color:#E3A73B}
+.foot .credits{font-size:13px;color:#9FB2A8;line-height:1.6}
+/* form */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:16px;font-weight:700}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border:1px solid #CDBFA8;border-radius:14px;background:#fff;color:#1F1A16;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #E3A73B;outline-offset:1px;border-color:#9C2F1F}
+/* motion on scroll, where the browser supports it */
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.hero .bg{animation:px linear both;animation-timeline:scroll();animation-range:0 900px}
+.count{animation:count linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.photo.slow img{animation:pan linear both;animation-timeline:view()}
+}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none} }
+@keyframes px{to{transform:translateY(16%)} }
+@keyframes pan{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)} }
+@media (prefers-reduced-motion:reduce){.su *,.su *::before,.su *::after{animation:none!important;transition:none!important}.count{--n:var(--to)} }
+@media (max-width:600px){.door{min-height:300px}.split .photo{min-height:300px}.hero .in{padding-top:90px} }
+.live{display:inline-flex;align-items:center;gap:10px;font-size:18px;color:#F3EEE4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 18px;align-self:flex-start}
+.live strong{font-family:Martel,serif;font-size:22px;color:#E3A73B}
+.live .dot{width:10px;height:10px;border-radius:50%;background:#5FD38D;box-shadow:0 0 0 0 rgba(95,211,141,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,211,141,.6)}70%{box-shadow:0 0 0 12px rgba(95,211,141,0)}100%{box-shadow:0 0 0 0 rgba(95,211,141,0)} }
+.live .demo{font-size:13px;color:#9FB2A8}
+.pform{display:grid;gap:14px;margin-top:10px;max-width:520px}
+.night .field label,.night .flabel{color:#F3EEE4;font-size:16px;font-weight:700}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:17px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#F3EEE4;cursor:pointer}
+.seg button.on{background:#E3A73B;color:#1F1A16;border-color:#E3A73B;font-weight:700}
+.badge{position:relative;width:min(100%,380px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#B23A27 0%,#9C2F1F 55%,#7A2416 100%);color:#FFF7EC;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 10px #9C2F1F,inset 0 0 0 12px #E3A73B;animation:floaty 6s ease-in-out infinite}
+.badge .ring{position:absolute;inset:22px;border-radius:50%;border:2px dashed rgba(255,247,236,.55);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)} }
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+.b-top{font-size:13px;letter-spacing:.2em;font-weight:700;color:#E3A73B}
+.b-mtn{width:110px;height:46px;margin:6px 0 4px}
+.b-line{font-family:Martel,serif;font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.25}
+.b-name{font-family:Martel,serif;font-weight:800;font-size:clamp(20px,2vw,24px);color:#FFE6B0;margin-top:6px;max-width:90%;overflow-wrap:anywhere}
+.b-dist{font-size:16px;color:#FFE9D6}
+.b-no{font-size:14px;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(0,0,0,.25)}
+.sharebox{width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px;color:#F3EEE4}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff}
+.sbtn.wa{background:#1E8E4E}.sbtn.fb{background:#2D5BB3}.sbtn.xx{background:#1F1A16;border:1px solid rgba(255,255,255,.35)}
+.refer{border-top:1px solid rgba(255,255,255,.18);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.dots{display:flex;gap:10px}
+.dots span{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;border:2px dashed rgba(255,255,255,.5);color:#CFDAD3}
+.dots span.on{background:#E3A73B;border:2px solid #E3A73B;color:#1F1A16}
+.qcard{padding:30px;gap:14px;min-height:460px}
+.qbar{display:flex;gap:6px}
+.qbar span{flex:1;height:8px;border-radius:999px;background:#E7DDCC}
+.qbar span.on{background:#9C2F1F}
+.qopt{font:inherit;font-size:18px;text-align:left;min-height:56px;padding:10px 18px;border-radius:16px;border:2px solid #E7DDCC;background:#fff;color:#1F1A16;cursor:pointer;transition:border-color .2s,transform .15s}
+.qopt:hover{border-color:#9C2F1F;transform:translateX(3px)}
+.qopt.right{background:#E3F4E8;border-color:#1E8E4E;font-weight:700}
+.qopt.wrong{background:#FBE6E1;border-color:#9C2F1F}
+.qopt.dim{opacity:.55}
+.qfact{font-size:17px;line-height:1.55;background:#F2E9DA;border-radius:14px;padding:14px 16px}
+.result{text-align:center;background:linear-gradient(160deg,#0E2620,#1C4436);color:#F3EEE4;border-radius:20px;padding:28px 20px}
+.result p{color:inherit}
+.r-score{font-family:Martel,serif;font-weight:800;font-size:64px;color:#E3A73B;line-height:1.1}
+.r-title{font-family:Martel,serif;font-weight:800;font-size:28px}
+.result p:last-child{color:#CFDAD3}
+.mchip{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #CDBFA8;background:#FFFDF8;color:#1F1A16;cursor:pointer}
+.mchip.on{background:#9C2F1F;color:#fff;border-color:#9C2F1F}
+.wall{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.mem{background:#FFFDF8;border-radius:18px;padding:18px;border:1px solid #E7DDCC;box-shadow:0 8px 20px rgba(60,30,10,.06);display:flex;flex-direction:column;gap:8px;position:relative}
+.mem:nth-child(3n+1){transform:rotate(-1deg)}.mem:nth-child(3n+2){transform:rotate(.8deg)}
+.mem.new{border:2px solid #E3A73B;animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)} }
+.m-place{font-size:14px;font-weight:700;color:#9C2F1F}
+.m-text{font-family:Martel,serif;font-size:17px;line-height:1.55}
+.m-who{font-size:14px;color:#6A5D52}
+@media (prefers-reduced-motion: reduce){.badge,.badge .ring,.live .dot,.mem.new{animation:none} }
+.faces{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:12px}
+.face{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#2A3A33}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.face:hover img{transform:scale(1.07)}
+.face figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,transparent,rgba(14,38,32,.88));color:#FFF7EC;font-size:15px;line-height:1.35}
+.face.big{grid-column:span 2;grid-row:span 2}
+.face.big figcaption{font-family:Martel,serif;font-size:clamp(18px,1.8vw,24px);padding:60px 22px 20px}
+.face.tall{grid-row:span 2}
+.face.wide{grid-column:span 2}
+.places{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:14px;scrollbar-width:thin}
+.place{flex:0 0 min(80vw,460px);height:320px;margin:0;position:relative;overflow:hidden;border-radius:18px;scroll-snap-align:start;background:#2A3A33}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.place:hover img{transform:scale(1.06)}
+.place figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 18px;background:linear-gradient(180deg,transparent,rgba(14,38,32,.9));color:#FFF7EC;display:flex;flex-direction:column;gap:2px}
+.place figcaption b{font-family:Martel,serif;font-size:21px}
+.place figcaption span{font-size:14px;color:#E3A73B;font-weight:700}
+@media (max-width:760px){.faces{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.place{height:260px} }
+</style>
+<style>#su-root{display:contents}</style>
+</head>
+<body>
+<div id="su-root">
+<div class="su">
+
+<header style="background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#9C2F1F"></circle><circle cx="19" cy="19" r="13" fill="none" stroke="#FFF7EC" stroke-width="1.2" stroke-dasharray="2 2.6"></circle><path d="M8 26 L15 15 L19 20 L23 14 L30 26 Z" fill="#FFF7EC"></path><circle cx="25.5" cy="11" r="2.2" fill="#E3A73B"></circle></svg>
+Save Uttarakhand</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+
+
+<a href="Culture.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Culture</a>
+
+
+<a href="Challenges.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Challenges</a>
+
+
+<a href="Jobs.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Jobs</a>
+
+
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Projects</a>
+
+
+<a href="Festivals.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Daily Status</a>
+
+
+<a href="Involved.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Get involved</a>
+
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="Language / भाषा" style="display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px">
+<span aria-current="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700">EN</span><a href="index-hi.html" lang="hi" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">हिंदी</a>
+
+</div>
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700">Donate</a>
+</div>
+</nav>
+</header>
+
+<header class="hero">
+<div class="bg"><img src="img/hero-bedini.jpg" alt="Bedini Bugyal meadow and lake in Chamoli, with the snow peaks of the Garhwal Himalaya behind"/></div>
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="in"><div class="wrap">
+<p class="kicker">देवभूमि उत्तराखंड</p>
+<h1>पहाड़ सिर्फ़ जगह नहीं, हमारी पहचान है।</h1>
+<p class="sub">The hills are not just a place. They are who we are. Come and remember them with us, then help keep them alive.</p>
+<div class="btns"><a class="btn gold" href="#pledge">Get your पहाड़ी badge</a><a class="btn geru" href="Projects.html">Support a village project</a><a class="btn ghost" href="#quiz">Take the Pahadi quiz</a></div>
+<span class="cue" aria-hidden="true"></span>
+</div></div>
+<p class="credit">Bedini Bugyal, Chamoli</p>
+</header>
+<div class="aipan" aria-hidden="true"></div>
+<section id="pledge" class="band night" aria-labelledby="pledge-h" style="position: relative; overflow: hidden">
+<div class="wrap split" style="align-items: center">
+<div class="stack reveal">
+<p class="kicker">मैं पहाड़ का हूँ</p>
+<h2 id="pledge-h" class="h2">Are you from the hills? Get your badge.</h2>
+<p class="lede">Add your name and your district, get your own Save Uttarakhand badge, and send it to the people who should be here too.</p>
+<div class="live" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong>1,248</strong> people have joined so far <span class="demo">(demo number)</span></div>
+<form class="pform">
+<div class="field"><label for="b-name">Your name</label><input id="b-name" maxlength="28" autocomplete="given-name" value placeholder="e.g. Deepak"/></div>
+<div class="field"><label for="b-dist">Your district</label><select id="b-dist"><option selected value>Choose a district</option><option value="Almora">Almora</option><option value="Bageshwar">Bageshwar</option><option value="Chamoli">Chamoli</option><option value="Champawat">Champawat</option><option value="Dehradun">Dehradun</option><option value="Haridwar">Haridwar</option><option value="Nainital">Nainital</option><option value="Pauri Garhwal">Pauri Garhwal</option><option value="Pithoragarh">Pithoragarh</option><option value="Rudraprayag">Rudraprayag</option><option value="Tehri Garhwal">Tehri Garhwal</option><option value="Udham Singh Nagar">Udham Singh Nagar</option><option value="Uttarkashi">Uttarkashi</option></select></div>
+<div class="field"><span class="flabel">Your badge says</span><div class="seg" role="group" aria-label="Your badge says"><button type="button" class="on" aria-pressed="true">मैं पहाड़ का हूँ</button><button type="button" class aria-pressed="false">मैं पहाड़ की हूँ</button></div></div>
+<button type="submit" class="btn gold" style="justify-self: start">Make my badge</button>
+</form>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 18px; align-items: center">
+<div class="badge" role="img" aria-label="Save Uttarakhand badge: मैं पहाड़ का हूँ, Your name">
+<div class="ring"></div>
+<p class="b-top">SAVE UTTARAKHAND</p>
+<svg class="b-mtn" viewBox="0 0 120 50" aria-hidden="true"><path d="M2 48 L34 12 L50 30 L68 6 L118 48 Z" fill="#FFF7EC"></path><path d="M60 16 L68 6 L76 16 L71 14 L68 17 L64 14 Z" fill="#9C2F1F"></path><circle cx="98" cy="12" r="6" fill="#E3A73B"></circle></svg>
+<p class="b-line">मैं पहाड़ का हूँ</p>
+<p class="b-name">Your name</p>
+<p class="b-dist">Your district</p>
+<p class="b-no">Supporter no. —</p>
+</div>
+
+</div>
+</div>
+</section>
+<section id="quiz" class="band paper" aria-labelledby="quiz-h">
+<div class="wrap split" style="align-items: start">
+<div class="stack reveal">
+<p class="kicker">पहाड़ी क्विज़</p>
+<h2 id="quiz-h" class="h2">How Pahadi are you?</h2>
+<p class="lede">Six quick questions about our hills, our festivals and our people. Score well, then challenge your friends to beat you.</p>
+<div class="photo" style="min-height: 280px; margin-top: 8px"><img src="img/aipan.jpg" alt="Aipan art in red and white on a wall"/></div>
+</div>
+<div class="card qcard reveal" aria-live="polite">
+
+<div class="qbar" aria-hidden="true"><span class="on"></span><span class></span><span class></span><span class></span><span class></span><span class></span></div>
+<p class="tag">Question 1 of 6</p>
+<h3 style="font-size: 25px; line-height: 1.35">In 1974, the women of Reni village in Chamoli hugged trees to stop them being cut. What was the movement called?</h3>
+<div style="display: grid; gap: 10px; margin-top: 6px">
+<button type="button" class="qopt">Chipko</button><button type="button" class="qopt">Appiko</button><button type="button" class="qopt">Narmada Bachao</button><button type="button" class="qopt">Silent Valley</button>
+</div>
+
+
+
+</div>
+</div>
+</section>
+<section id="yaadein" class="band" style="background: #F2E9DA" aria-labelledby="mem-h">
+<div class="wrap stack">
+<p class="kicker">मेरा गाँव, मेरी याद</p>
+<h2 id="mem-h" class="h2 reveal">Pin your village. Leave one memory.</h2>
+<p class="lede reveal">A smell, a sound, a person, a festival morning. Every memory on this wall is a village that someone still carries.</p>
+<div class="split" style="align-items: start; margin-top: 18px">
+<form class="card reveal" style="padding: 28px">
+<div class="field"><label for="m-name">Your name</label><input id="m-name" maxlength="28" value/></div>
+<div class="field"><label for="m-village">Your village</label><input id="m-village" maxlength="40" value placeholder="e.g. Isoti"/></div>
+<div class="field"><label for="m-dist">Your district</label><select id="m-dist"><option selected value>Choose a district</option><option value="Almora">Almora</option><option value="Bageshwar">Bageshwar</option><option value="Chamoli">Chamoli</option><option value="Champawat">Champawat</option><option value="Dehradun">Dehradun</option><option value="Haridwar">Haridwar</option><option value="Nainital">Nainital</option><option value="Pauri Garhwal">Pauri Garhwal</option><option value="Pithoragarh">Pithoragarh</option><option value="Rudraprayag">Rudraprayag</option><option value="Tehri Garhwal">Tehri Garhwal</option><option value="Udham Singh Nagar">Udham Singh Nagar</option><option value="Uttarkashi">Uttarkashi</option></select></div>
+<div class="field"><label for="m-text">Your memory</label><textarea id="m-text" maxlength="220" placeholder="Dadi drawing Aipan in the courtyard before Diwali…"></textarea></div>
+<p class="figcap" style="font-size: 15px">220 characters left</p>
+
+<button type="submit" class="btn geru" style="align-self: start">Pin my memory</button>
+</form>
+<div class="stack reveal">
+<p style="font-weight: 700; font-size: 18px">3 memories from 3 districts</p>
+<div class="chips" style="margin-top: 0"><button type="button" class="mchip on">All (3)</button><button type="button" class="mchip">Almora (1)</button><button type="button" class="mchip">Pauri Garhwal (1)</button><button type="button" class="mchip">Pithoragarh (1)</button></div>
+<div class="wall">
+
+<article class="mem">
+<p class="m-place">Almora</p>
+<p class="m-text">Drawing Aipan in the courtyard with Dadi the night before Diwali, our fingers white with rice paste.</p>
+<p class="m-who">Example memory</p>
+</article>
+
+<article class="mem">
+<p class="m-place">Pauri Garhwal</p>
+<p class="m-text">The morning line at the village naula, where you heard all the news before school.</p>
+<p class="m-who">Example memory</p>
+</article>
+
+<article class="mem">
+<p class="m-place">Pithoragarh</p>
+<p class="m-text">On Harela, Bua placing the green sprouts on our heads and blessing us: jee raya, jaagi raya.</p>
+<p class="m-who">Example memory</p>
+</article>
+
+</div>
+<p class="figcap" style="font-size: 15px">The three example memories are written by us to show how the wall works. Real memories will appear here once the site goes live.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="aipan" aria-hidden="true"></div>
+<section class="band paper" aria-labelledby="letter-h">
+<div class="wrap split">
+<figure style="margin: 0" class="reveal">
+<div class="photo slow" style="min-height: 520px"><img src="img/isoti.jpg" alt="Isoti village on terraced green hills in Pauri Garhwal, with monsoon mist on the ridge"/></div>
+<figcaption class="figcap">Isoti village, Pauri Garhwal, in the monsoon.</figcaption>
+</figure>
+<div class="stack reveal">
+<p class="kicker" id="letter-h">A letter from the hills</p>
+<p style="font-family: Martel, serif; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.5">Somewhere in Garhwal or Kumaon there is a house with a slate roof and a locked door. A courtyard where Aipan was drawn every Diwali. A naula where the village once filled its water. Maybe it is your grandmother's house.</p>
+<p class="lede">Many of us left for work, for school, for hospitals. That was not a mistake; it was survival. But the hills are still calling. Save Uttarakhand is a place to remember where we come from, to understand what our villages face today, and to do something real about it, from wherever you live.</p>
+<p style="font-size: 22px; font-weight: 700; color: #9C2F1F">पहाड़ बुला रहा है। चलो, लौटें, कम से कम दिल से।</p>
+</div>
+</div>
+</section>
+<section id="log" class="band" style="background: #F2E9DA" aria-labelledby="faces-h">
+<div class="wrap stack">
+<p class="kicker reveal">People and places · लोग और जगहें</p>
+<h2 id="faces-h" class="h2 reveal" style="max-width: 820px">These hills have faces.</h2>
+<p class="lede reveal">The women who carry fodder up the slope before sunrise, the elders who still wear their nath and hansuli, the valleys our grandparents walked. This is who and what we want to keep alive.</p>
+<div class="faces" style="margin-top: 18px">
+<figure class="face big reveal"><img src="img/p-toughlife.jpg" alt="A hill woman carrying a huge bundle of dry fodder on her back at sunset, pine trees and mountain ridges behind"/><figcaption>Carrying the day home at sunset.</figcaption></figure>
+<figure class="face tall reveal"><img src="img/p-elder.jpg" alt="An elderly woman in a purple cardigan, white headscarf and heavy silver necklaces, smiling in a forest"/><figcaption>A local pilgrim at Bindeshwar temple.</figcaption></figure>
+<figure class="face tall reveal"><img src="img/p-melon.jpg" alt="A woman in a pink sweater and yellow skirt carrying a large green gourd on her head"/><figcaption>Bringing the harvest home, Nainital district.</figcaption></figure>
+<figure class="face wide reveal"><img src="img/p-munsyari.jpg" alt="Five women of Munsiyari in matching red blouses, black skirts and gold jewellery"/><figcaption>Women of Munsiyari in traditional dress.</figcaption></figure>
+<figure class="face tall reveal"><img src="img/p-winnow.jpg" alt="A woman in a red skirt holding a winnowing basket above her head on a threshing floor, terraced fields behind"/><figcaption>Winnowing the rice harvest.</figcaption></figure>
+<figure class="face reveal"><img src="img/p-rope.jpg" alt="Villagers twisting dry grass into rope on a slope above a hill village"/><figcaption>Making grass rope in Gangnani, Uttarkashi.</figcaption></figure>
+<figure class="face wide reveal"><img src="img/p-fodder.jpg" alt="Two women walking along a mountain road, each carrying a huge load of green fodder on her back"/><figcaption>Fodder for the cattle, near Gangotri.</figcaption></figure>
+<figure class="face reveal"><img src="img/p-sumitra.jpg" alt="An older woman in a purple cardigan and blue skirt sitting on a mossy forest slope with an umbrella beside her"/><figcaption>Sumitra Devi, a shepherd near Lansdowne.</figcaption></figure>
+</div>
+<h3 class="reveal" style="font-family: Martel, serif; font-size: clamp(24px, 2.6vw, 32px); margin-top: 36px">Places that hold us</h3>
+<div class="places reveal" role="list">
+<figure class="place" role="listitem"><img src="img/pl-valley.jpg" alt="A green alpine valley between forested slopes, with snow peaks in the clouds"/><figcaption><b>Valley of Flowers</b><span>Chamoli</span></figcaption></figure>
+<figure class="place" role="listitem"><img src="img/pl-chaukhamba.jpg" alt="Snow-covered Chaukhamba peaks reflected in a small pool on a high meadow"/><figcaption><b>Chaukhamba from Budha Madhyamaheshwar</b><span>Rudraprayag</span></figcaption></figure>
+<figure class="place" role="listitem"><img src="img/pl-karmi.jpg" alt="Folded green hills with terraced fields and villages, red rhododendron trees in front"/><figcaption><b>Karmi valley</b><span>Bageshwar</span></figcaption></figure>
+<figure class="place" role="listitem"><img src="img/pl-bhimtal.jpg" alt="A green lake with a hillside town of white houses rising behind it under a blue sky"/><figcaption><b>Bhimtal lake</b><span>Nainital</span></figcaption></figure>
+<figure class="place" role="listitem"><img src="img/pl-nandadevi.jpg" alt="Layers of blue mountain ridges in haze, with the white peak of Nanda Devi rising behind"/><figcaption><b>Nanda Devi</b><span>Our mountain goddess</span></figcaption></figure>
+</div>
+<p class="figcap">Swipe or scroll sideways for more places.</p>
+</div>
+</section>
+<section id="fest" class="band paper" aria-labelledby="fest-h">
+<div class="wrap split">
+<div class="reveal">
+<p class="kicker">Festivals and WhatsApp status</p>
+<h2 id="fest-h" class="h2">Every day in the hills has a reason to celebrate.</h2>
+<p class="lede">See which pahadi festival or mela is coming, from Ghughutiya to Harela and Nanda Devi. Then make your own WhatsApp status for the day, with your photo, your name and your village.</p>
+<div class="btns"><a class="btn geru" href="Festivals.html#status">Make today's status</a><a class="btn ghost" href="Festivals.html#calendar" style="color: #1F1A16; border-color: #1F1A16">See the calendar</a></div>
+</div>
+<figure class="photo reveal" style="margin: 0"><img src="img/aipan.jpg" alt="Red and white aipan patterns painted on a floor for a festival"/></figure>
+</div>
+</section>
+<section class="band night" aria-labelledby="num-h">
+<div class="wrap stack">
+<h2 id="num-h" class="h2 reveal" style="max-width: 820px">When a village empties, its stories go quiet.</h2>
+<div class="grid" style="margin-top: 18px">
+<div class="reveal"><p class="count c734" role="img" aria-label="734"></p><p class="lede" style="margin-top: 8px">villages left with no one living in them after 2011</p></div>
+<div class="reveal"><p class="count c186" role="img" aria-label="186"></p><p class="lede" style="margin-top: 8px">of those in Pauri Garhwal district alone</p></div>
+</div>
+<p class="figcap" style="margin-top: 16px">Source: Uttarakhand Rural Development and Migration Commission report, December 2018.</p>
+<a href="Challenges.html" style="color: #E3A73B; font-weight: 700; font-size: 18px; margin-top: 8px">Why people leave, and what can change it →</a>
+</div>
+</section>
+<section class="band geru" aria-labelledby="reni-h" style="position: relative; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; right: -80px; top: 50%; width: 520px; height: 520px; transform: translateY(-50%); opacity: .22"><g fill="none" stroke="#FFF7EC" stroke-width="2"><circle cx="200" cy="200" r="190" stroke-dasharray="3 7"></circle><circle cx="200" cy="200" r="150"></circle><circle cx="200" cy="200" r="110" stroke-dasharray="2 5"></circle><circle cx="200" cy="200" r="60"></circle></g><g fill="#FFF7EC"><circle cx="200" cy="200" r="10"></circle><circle cx="200" cy="10" r="6"></circle><circle cx="200" cy="390" r="6"></circle><circle cx="10" cy="200" r="6"></circle><circle cx="390" cy="200" r="6"></circle></g><path d="M200 50 Q240 200 200 350 Q160 200 200 50Z M50 200 Q200 240 350 200 Q200 160 50 200Z" fill="none" stroke="#FFF7EC" stroke-width="2"></path></svg>
+<div class="wrap stack" style="position: relative; max-width: 1200px">
+<p class="kicker">Our story · 25 March 1974</p>
+<h2 id="reni-h" class="h2 reveal" style="max-width: 760px">The day the women of Reni held on to their trees</h2>
+<p class="lede reveal" style="color: #FFF1E2; max-width: 680px">The men of Reni village had gone to Chamoli town. Loggers came to cut the forest above the village. Gaura Devi and 27 other women walked up, stood between the axes and the trees, and held on. They guarded the forest all night. The loggers left, and felling was later banned across a large stretch of those hills.</p>
+<p class="lede reveal" style="color: #FFF1E2; max-width: 680px">That is the Chipko spirit: ordinary people from the hills refusing to let their home be taken apart. It is the spirit of this website too.</p>
+</div>
+</section>
+<div class="aipan" aria-hidden="true"></div>
+<section class="band paper" aria-labelledby="doors-h">
+<div class="wrap stack">
+<p class="kicker">Go deeper · और जानिए</p>
+<h2 id="doors-h" class="h2">Five doors into the hills</h2>
+<div class="grid" style="margin-top: 14px">
+
+<a class="door reveal" href="Culture.html"><img src="img/chholiya.jpg" alt/><span class="t"><span class="hi">संस्कृति</span><h3>Culture and traditions</h3><span style="font-size: 16px; color: #E8E2D8">Festivals, songs, food, crafts and the languages of home.</span><span class="go">Open →</span></span></a>
+
+<a class="door reveal" href="Challenges.html"><img src="img/joshimath.jpg" alt/><span class="t"><span class="hi">चुनौतियाँ</span><h3>Challenges</h3><span style="font-size: 16px; color: #E8E2D8">Empty villages, fires, drying springs, a sinking town.</span><span class="go">Open →</span></span></a>
+
+<a class="door reveal" href="Jobs.html"><img src="img/thali.jpg" alt/><span class="t"><span class="hi">रोज़गार</span><h3>Jobs and livelihoods</h3><span style="font-size: 16px; color: #E8E2D8">From mandua fields to homestays and remote work.</span><span class="go">Open →</span></span></a>
+
+<a class="door reveal" href="Projects.html"><img src="img/naula.jpg" alt/><span class="t"><span class="hi">परियोजनाएँ</span><h3>Projects to fund</h3><span style="font-size: 16px; color: #E8E2D8">Small village projects you can follow to the end.</span><span class="go">Open →</span></span></a>
+
+<a class="door reveal" href="Involved.html"><img src="img/harela.jpg" alt/><span class="t"><span class="hi">जुड़िए</span><h3>Get involved</h3><span style="font-size: 16px; color: #E8E2D8">Volunteer, mentor, share a story, or give.</span><span class="go">Open →</span></span></a>
+
+</div>
+</div>
+</section>
+<section class="band" style="background: #F2E9DA" aria-labelledby="proj-h">
+<div class="wrap stack">
+<p class="kicker">Projects you can fund</p>
+<h2 id="proj-h" class="h2">Small, real, and shown rupee by rupee</h2>
+<div class="grid" style="margin-top: 14px">
+
+<article class="pcard reveal">
+<div class="photo"><img src="img/naula.jpg" alt="An old stone naula, a covered village spring, in Khola village"/></div>
+
+<div class="t">
+<p class="kicker" style="font-size: 15px">Water</p>
+<h3 style="font-size: 23px">Bring the old naula back to life</h3>
+<p style="font-size: 16px; color: #4A3F36">Restore the spring catchment and stonework so water flows close to home again.</p>
+<p style="font-size: 15px; color: #4A3F36">Online giving for this project opens soon.</p>
+</div>
+</article>
+
+<article class="pcard reveal">
+<div class="photo"><img src="img/aipan.jpg" alt/></div>
+
+<div class="t">
+<p class="kicker" style="font-size: 15px">Education</p>
+<h3 style="font-size: 23px">A library for the village school</h3>
+<p style="font-size: 16px; color: #4A3F36">Books, shelves and a reading volunteer for a whole year.</p>
+<p style="font-size: 15px; color: #4A3F36">Online giving for this project opens soon.</p>
+</div>
+</article>
+
+<article class="pcard reveal">
+<div class="photo"><img src="img/isoti.jpg" alt="Houses on terraced hills in a Pauri Garhwal village"/></div>
+
+<div class="t">
+<p class="kicker" style="font-size: 15px">Livelihood</p>
+<h3 style="font-size: 23px">Homestay training for five families</h3>
+<p style="font-size: 16px; color: #4A3F36">Hosting skills, simple room fixes and listing photos, so empty rooms earn again.</p>
+<p style="font-size: 15px; color: #4A3F36">Online giving for this project opens soon.</p>
+</div>
+</article>
+
+</div>
+<div class="btns"><a class="btn geru" href="Projects.html">See all projects</a></div>
+</div>
+</section>
+<section class="band paper" aria-labelledby="ways-h">
+<div class="wrap stack">
+<h2 id="ways-h" class="h2">Four ways to give back</h2>
+<div class="grid" style="margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
+
+<div class="card reveal"><p style="font-family: Martel, serif; font-weight: 800; font-size: 34px; color: #E3A73B">१</p><h3>Give</h3><p class="body">Fund one project you can follow from first bill to final photo.</p></div>
+
+<div class="card reveal"><p style="font-family: Martel, serif; font-weight: 800; font-size: 34px; color: #E3A73B">२</p><h3>Share a story</h3><p class="body">Your village, your festival, your grandmother’s recipe.</p></div>
+
+<div class="card reveal"><p style="font-family: Martel, serif; font-weight: 800; font-size: 34px; color: #E3A73B">३</p><h3>Volunteer</h3><p class="body">Teach online, photograph a project, or spend a week in a village.</p></div>
+
+<div class="card reveal"><p style="font-family: Martel, serif; font-weight: 800; font-size: 34px; color: #E3A73B">४</p><h3>Be your district’s voice</h3><p class="body">Tell us what your area needs most, so the next project is chosen well.</p></div>
+
+</div>
+<div class="btns"><a class="btn pine" href="Involved.html">Get involved</a></div>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<div class="row"><strong>Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।</strong></div>
+<p class="credits">Photos from Wikimedia Commons, cropped: Bedini Kund near Bedini Bugyal by Abhijith Shastry (CC BY 2.0); Isoti Village in Pauri Garhwal by Botsaroj; Chholiya by ArmouredCyborg; Panoramic view of Joshimath by Rohanshah657; Kumaoni Thali by Joshital; Naula in Khola village by RachnaChaudhary1; Aipan wall art in Dehradun by Amrit Sufi (all CC BY-SA 4.0); Harela festival by Shivikaso (CC0). People and places: Tough life by Digvijay singh janoti; A local pilgrim at Bindeshwar temple by Rohit Gosain; Munsyari Women in Traditional attire by 1v2a3i; Rice winnowing by Yann; Grass rope making by Schwiki; Garhwal women carrying fodder by A. J. T. Johnsingh (WWF-India and NCF); Sumitra Devi, a Garhwali shepherd by Satdeep Gill; Valley of Flowers by Rohit Sharma; Chaukhamba at Boodha Madhyamaheshwar by Abhishek.ghosh1984; Karmi Valley by Harshit SR (edit: UnpetitproleX); Bhimtal lake by Subhrajyoti07; Nanda Devi peak by Ashwani Kumar (all CC BY-SA 4.0); Age is just a number by Prateek Sengupta (CC BY 4.0).</p>
+</div>
+</footer>
+</div>
+</div>
+<script src="assets/preact.min.js"></script>
+<script src="assets/su-runtime.js"></script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"home","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero"},["\n",["div",{"class":"bg"},[["img",{"src":"img/hero-bedini.jpg","alt":"Bedini Bugyal meadow and lake in Chamoli, with the snow peaks of the Garhwal Himalaya behind"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["देवभूमि उत्तराखंड"]],"\n",["h1",{},["पहाड़ सिर्फ़ जगह नहीं, हमारी पहचान है।"]],"\n",["p",{"class":"sub"},["The hills are not just a place. They are who we are. Come and remember them with us, then help keep them alive."]],"\n",["div",{"class":"btns"},[["a",{"class":"btn gold","href":"#pledge"},["Get your पहाड़ी badge"]],["a",{"class":"btn geru","href":"Projects.html"},["Support a village project"]],["a",{"class":"btn ghost","href":"#quiz"},["Take the Pahadi quiz"]]]],"\n",["span",{"class":"cue","aria-hidden":"true"},[]],"\n"]]]],"\n",["p",{"class":"credit"},["Bedini Bugyal, Chamoli"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"pledge","class":"band night","aria-labelledby":"pledge-h","style":"position: relative; overflow: hidden"},["\n",["div",{"class":"wrap split","style":"align-items: center"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["{{t.pKicker}}"]],"\n",["h2",{"id":"pledge-h","class":"h2"},["{{t.pTitle}}"]],"\n",["p",{"class":"lede"},["{{t.pLede}}"]],"\n",["div",{"class":"live","aria-live":"polite"},[["span",{"class":"dot","aria-hidden":"true"},[]],["strong",{},["{{supporters}}"]]," {{t.pCount}} ",["span",{"class":"demo"},["{{t.demo}}"]]]],"\n",["form",{"class":"pform","onSubmit":"{{makeBadge}}"},["\n",["div",{"class":"field"},[["label",{"for":"b-name"},["{{t.fName}}"]],["input",{"id":"b-name","maxlength":"28","autocomplete":"given-name","value":"{{bName}}","onChange":"{{onName}}","placeholder":"{{t.fNamePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"b-dist"},["{{t.fDist}}"]],["select",{"id":"b-dist","value":"{{bDist}}","onChange":"{{onDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d}}"},["{{d}}"]]]]]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fForm}}"]],["div",{"class":"seg","role":"group","aria-label":"{{t.fForm}}"},[["sc-for",{"list":"{{forms}}","as":"f","hint-placeholder-count":"2"},[["button",{"type":"button","class":"{{f.cls}}","aria-pressed":"{{f.on}}","onClick":"{{f.pick}}"},["{{f.label}}"]]]]]]]],"\n",["button",{"type":"submit","class":"btn gold","style":"justify-self: start"},["{{t.fMake}}"]],"\n"]],"\n"]],"\n",["div",{"class":"reveal","style":"display: flex; flex-direction: column; gap: 18px; align-items: center"},["\n",["div",{"class":"badge","role":"img","aria-label":"{{badgeAlt}}"},["\n",["div",{"class":"ring"},[]],"\n",["p",{"class":"b-top"},["SAVE UTTARAKHAND"]],"\n",["svg",{"class":"b-mtn","viewBox":"0 0 120 50","aria-hidden":"true"},[["path",{"d":"M2 48 L34 12 L50 30 L68 6 L118 48 Z","fill":"#FFF7EC"},[]],["path",{"d":"M60 16 L68 6 L76 16 L71 14 L68 17 L64 14 Z","fill":"#9C2F1F"},[]],["circle",{"cx":"98","cy":"12","r":"6","fill":"#E3A73B"},[]]]],"\n",["p",{"class":"b-line"},["{{badgeLine}}"]],"\n",["p",{"class":"b-name"},["{{badgeName}}"]],"\n",["p",{"class":"b-dist"},["{{badgeDist}}"]],"\n",["p",{"class":"b-no"},["{{badgeNo}}"]],"\n"]],"\n",["sc-if",{"value":"{{made}}","hint-placeholder-val":"{{ false }}"},["\n",["div",{"class":"sharebox"},["\n",["p",{"style":"font-weight: 700; font-size: 19px"},["{{t.sTitle}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 10px"},["\n",["a",{"class":"sbtn wa","href":"{{waBadge}}","target":"_blank","rel":"noopener","onClick":"{{countShare}}"},["WhatsApp"]],"\n",["a",{"class":"sbtn fb","href":"{{fbBadge}}","target":"_blank","rel":"noopener","onClick":"{{countShare}}"},["Facebook"]],"\n",["a",{"class":"sbtn xx","href":"{{xBadge}}","target":"_blank","rel":"noopener","onClick":"{{countShare}}"},["X"]],"\n"]],"\n",["p",{"class":"figcap","style":"color: #CFDAD3"},["{{t.sInsta}}"]],"\n",["div",{"class":"refer"},["\n",["p",{"style":"font-weight: 700"},["{{t.rTitle}}"]],"\n",["div",{"class":"dots","aria-hidden":"true"},[["sc-for",{"list":"{{refDots}}","as":"r","hint-placeholder-count":"3"},[["span",{"class":"{{r.cls}}"},["{{r.n}}"]]]]]],"\n",["p",{"style":"font-size: 16px; color: #CFDAD3"},["{{refText}}"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"quiz","class":"band paper","aria-labelledby":"quiz-h"},["\n",["div",{"class":"wrap split","style":"align-items: start"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["{{t.qKicker}}"]],"\n",["h2",{"id":"quiz-h","class":"h2"},["{{t.qTitle}}"]],"\n",["p",{"class":"lede"},["{{t.qLede}}"]],"\n",["div",{"class":"photo","style":"min-height: 280px; margin-top: 8px"},[["img",{"src":"img/aipan.jpg","alt":"{{t.qImgAlt}}"},[]]]],"\n"]],"\n",["div",{"class":"card qcard reveal","aria-live":"polite"},["\n",["sc-if",{"value":"{{quizOn}}","hint-placeholder-val":"{{ true }}"},["\n",["div",{"class":"qbar","aria-hidden":"true"},[["sc-for",{"list":"{{qSegs}}","as":"g","hint-placeholder-count":"6"},[["span",{"class":"{{g.cls}}"},[]]]]]],"\n",["p",{"class":"tag"},["{{qProgress}}"]],"\n",["h3",{"style":"font-size: 25px; line-height: 1.35"},["{{q.text}}"]],"\n",["div",{"style":"display: grid; gap: 10px; margin-top: 6px"},["\n",["sc-for",{"list":"{{q.opts}}","as":"o","hint-placeholder-count":"4"},[["button",{"type":"button","class":"{{o.cls}}","onClick":"{{o.pick}}"},["{{o.label}}"]]]],"\n"]],"\n",["sc-if",{"value":"{{answered}}","hint-placeholder-val":"{{ false }}"},["\n",["p",{"class":"qfact"},[["strong",{},["{{verdict}}"]]," {{q.fact}}"]],"\n",["button",{"type":"button","class":"btn geru","style":"align-self: start","onClick":"{{nextQ}}"},["{{nextLabel}}"]],"\n"]],"\n"]],"\n",["sc-if",{"value":"{{quizDone}}","hint-placeholder-val":"{{ false }}"},["\n",["div",{"class":"result"},["\n",["p",{"class":"r-score"},["{{score}}/{{total}}"]],"\n",["p",{"class":"r-title"},["{{resultTitle}}"]],"\n",["p",{"style":"font-size: 17px; color: #4A3F36"},["{{resultText}}"]],"\n"]],"\n",["p",{"style":"font-weight: 700; font-size: 18px"},["{{t.qChallenge}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 10px"},["\n",["a",{"class":"sbtn wa","href":"{{waQuiz}}","target":"_blank","rel":"noopener"},["WhatsApp"]],"\n",["a",{"class":"sbtn fb","href":"{{fbBadge}}","target":"_blank","rel":"noopener"},["Facebook"]],"\n",["a",{"class":"sbtn xx","href":"{{xQuiz}}","target":"_blank","rel":"noopener"},["X"]],"\n"]],"\n",["button",{"type":"button","class":"btn","style":"align-self: start; background: transparent; color: #9C2F1F; border: 2px solid #9C2F1F","onClick":"{{restartQuiz}}"},["{{t.qAgain}}"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"yaadein","class":"band","style":"background: #F2E9DA","aria-labelledby":"mem-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.mKicker}}"]],"\n",["h2",{"id":"mem-h","class":"h2 reveal"},["{{t.mTitle}}"]],"\n",["p",{"class":"lede reveal"},["{{t.mLede}}"]],"\n",["div",{"class":"split","style":"align-items: start; margin-top: 18px"},["\n",["form",{"class":"card reveal","onSubmit":"{{addMemory}}","style":"padding: 28px"},["\n",["div",{"class":"field"},[["label",{"for":"m-name"},["{{t.fName}}"]],["input",{"id":"m-name","maxlength":"28","value":"{{mName}}","onChange":"{{onMName}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"m-village"},["{{t.mVillage}}"]],["input",{"id":"m-village","maxlength":"40","value":"{{mVillage}}","onChange":"{{onMVillage}}","placeholder":"{{t.mVillagePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"m-dist"},["{{t.fDist}}"]],["select",{"id":"m-dist","value":"{{mDist}}","onChange":"{{onMDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d}}"},["{{d}}"]]]]]]]],"\n",["div",{"class":"field"},[["label",{"for":"m-text"},["{{t.mText}}"]],["textarea",{"id":"m-text","maxlength":"220","value":"{{mText}}","onChange":"{{onMText}}","placeholder":"{{t.mTextPh}}"},[]]]],"\n",["p",{"class":"figcap","style":"font-size: 15px"},["{{mLeft}}"]],"\n",["sc-if",{"value":"{{mError}}","hint-placeholder-val":"{{ false }}"},[["p",{"style":"color: #9C2F1F; font-weight: 700"},["{{t.mErr}}"]]]],"\n",["button",{"type":"submit","class":"btn geru","style":"align-self: start"},["{{t.mAdd}}"]],"\n"]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"style":"font-weight: 700; font-size: 18px"},["{{wallStat}}"]],"\n",["div",{"class":"chips","style":"margin-top: 0"},[["sc-for",{"list":"{{wallChips}}","as":"c","hint-placeholder-count":"4"},[["button",{"type":"button","class":"{{c.cls}}","onClick":"{{c.pick}}"},["{{c.label}}"]]]]]],"\n",["div",{"class":"wall"},["\n",["sc-for",{"list":"{{wall}}","as":"m","hint-placeholder-count":"3"},["\n",["article",{"class":"{{m.cls}}"},["\n",["p",{"class":"m-place"},["{{m.place}}"]],"\n",["p",{"class":"m-text"},["{{m.text}}"]],"\n",["p",{"class":"m-who"},["{{m.who}}"]],"\n"]],"\n"]],"\n"]],"\n",["p",{"class":"figcap","style":"font-size: 15px"},["{{t.mNote}}"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"class":"band paper","aria-labelledby":"letter-h"},["\n",["div",{"class":"wrap split"},["\n",["figure",{"style":"margin: 0","class":"reveal"},["\n",["div",{"class":"photo slow","style":"min-height: 520px"},[["img",{"src":"img/isoti.jpg","alt":"Isoti village on terraced green hills in Pauri Garhwal, with monsoon mist on the ridge"},[]]]],"\n",["figcaption",{"class":"figcap"},["Isoti village, Pauri Garhwal, in the monsoon."]],"\n"]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker","id":"letter-h"},["A letter from the hills"]],"\n",["p",{"style":"font-family: Martel, serif; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.5"},["Somewhere in Garhwal or Kumaon there is a house with a slate roof and a locked door. A courtyard where Aipan was drawn every Diwali. A naula where the village once filled its water. Maybe it is your grandmother's house."]],"\n",["p",{"class":"lede"},["Many of us left for work, for school, for hospitals. That was not a mistake; it was survival. But the hills are still calling. Save Uttarakhand is a place to remember where we come from, to understand what our villages face today, and to do something real about it, from wherever you live."]],"\n",["p",{"style":"font-size: 22px; font-weight: 700; color: #9C2F1F"},["पहाड़ बुला रहा है। चलो, लौटें, कम से कम दिल से।"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"log","class":"band","style":"background: #F2E9DA","aria-labelledby":"faces-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker reveal"},["People and places · लोग और जगहें"]],"\n",["h2",{"id":"faces-h","class":"h2 reveal","style":"max-width: 820px"},["These hills have faces."]],"\n",["p",{"class":"lede reveal"},["The women who carry fodder up the slope before sunrise, the elders who still wear their nath and hansuli, the valleys our grandparents walked. This is who and what we want to keep alive."]],"\n",["div",{"class":"faces","style":"margin-top: 18px"},["\n",["figure",{"class":"face big reveal"},[["img",{"src":"img/p-toughlife.jpg","alt":"A hill woman carrying a huge bundle of dry fodder on her back at sunset, pine trees and mountain ridges behind"},[]],["figcaption",{},["Carrying the day home at sunset."]]]],"\n",["figure",{"class":"face tall reveal"},[["img",{"src":"img/p-elder.jpg","alt":"An elderly woman in a purple cardigan, white headscarf and heavy silver necklaces, smiling in a forest"},[]],["figcaption",{},["A local pilgrim at Bindeshwar temple."]]]],"\n",["figure",{"class":"face tall reveal"},[["img",{"src":"img/p-melon.jpg","alt":"A woman in a pink sweater and yellow skirt carrying a large green gourd on her head"},[]],["figcaption",{},["Bringing the harvest home, Nainital district."]]]],"\n",["figure",{"class":"face wide reveal"},[["img",{"src":"img/p-munsyari.jpg","alt":"Five women of Munsiyari in matching red blouses, black skirts and gold jewellery"},[]],["figcaption",{},["Women of Munsiyari in traditional dress."]]]],"\n",["figure",{"class":"face tall reveal"},[["img",{"src":"img/p-winnow.jpg","alt":"A woman in a red skirt holding a winnowing basket above her head on a threshing floor, terraced fields behind"},[]],["figcaption",{},["Winnowing the rice harvest."]]]],"\n",["figure",{"class":"face reveal"},[["img",{"src":"img/p-rope.jpg","alt":"Villagers twisting dry grass into rope on a slope above a hill village"},[]],["figcaption",{},["Making grass rope in Gangnani, Uttarkashi."]]]],"\n",["figure",{"class":"face wide reveal"},[["img",{"src":"img/p-fodder.jpg","alt":"Two women walking along a mountain road, each carrying a huge load of green fodder on her back"},[]],["figcaption",{},["Fodder for the cattle, near Gangotri."]]]],"\n",["figure",{"class":"face reveal"},[["img",{"src":"img/p-sumitra.jpg","alt":"An older woman in a purple cardigan and blue skirt sitting on a mossy forest slope with an umbrella beside her"},[]],["figcaption",{},["Sumitra Devi, a shepherd near Lansdowne."]]]],"\n"]],"\n",["h3",{"class":"reveal","style":"font-family: Martel, serif; font-size: clamp(24px, 2.6vw, 32px); margin-top: 36px"},["Places that hold us"]],"\n",["div",{"class":"places reveal","role":"list"},["\n",["figure",{"class":"place","role":"listitem"},[["img",{"src":"img/pl-valley.jpg","alt":"A green alpine valley between forested slopes, with snow peaks in the clouds"},[]],["figcaption",{},[["b",{},["Valley of Flowers"]],["span",{},["Chamoli"]]]]]],"\n",["figure",{"class":"place","role":"listitem"},[["img",{"src":"img/pl-chaukhamba.jpg","alt":"Snow-covered Chaukhamba peaks reflected in a small pool on a high meadow"},[]],["figcaption",{},[["b",{},["Chaukhamba from Budha Madhyamaheshwar"]],["span",{},["Rudraprayag"]]]]]],"\n",["figure",{"class":"place","role":"listitem"},[["img",{"src":"img/pl-karmi.jpg","alt":"Folded green hills with terraced fields and villages, red rhododendron trees in front"},[]],["figcaption",{},[["b",{},["Karmi valley"]],["span",{},["Bageshwar"]]]]]],"\n",["figure",{"class":"place","role":"listitem"},[["img",{"src":"img/pl-bhimtal.jpg","alt":"A green lake with a hillside town of white houses rising behind it under a blue sky"},[]],["figcaption",{},[["b",{},["Bhimtal lake"]],["span",{},["Nainital"]]]]]],"\n",["figure",{"class":"place","role":"listitem"},[["img",{"src":"img/pl-nandadevi.jpg","alt":"Layers of blue mountain ridges in haze, with the white peak of Nanda Devi rising behind"},[]],["figcaption",{},[["b",{},["Nanda Devi"]],["span",{},["Our mountain goddess"]]]]]],"\n"]],"\n",["p",{"class":"figcap"},["Swipe or scroll sideways for more places."]],"\n"]],"\n"]],"\n",["section",{"id":"fest","class":"band paper","aria-labelledby":"fest-h"},["\n",["div",{"class":"wrap split"},["\n",["div",{"class":"reveal"},["\n",["p",{"class":"kicker"},["Festivals and WhatsApp status"]],"\n",["h2",{"id":"fest-h","class":"h2"},["Every day in the hills has a reason to celebrate."]],"\n",["p",{"class":"lede"},["See which pahadi festival or mela is coming, from Ghughutiya to Harela and Nanda Devi. Then make your own WhatsApp status for the day, with your photo, your name and your village."]],"\n",["div",{"class":"btns"},[["a",{"class":"btn geru","href":"Festivals.html#status"},["Make today's status"]],["a",{"class":"btn ghost","href":"Festivals.html#calendar","style":"color: #1F1A16; border-color: #1F1A16"},["See the calendar"]]]],"\n"]],"\n",["figure",{"class":"photo reveal","style":"margin: 0"},[["img",{"src":"img/aipan.jpg","alt":"Red and white aipan patterns painted on a floor for a festival"},[]]]],"\n"]],"\n"]],"\n",["section",{"class":"band night","aria-labelledby":"num-h"},["\n",["div",{"class":"wrap stack"},["\n",["h2",{"id":"num-h","class":"h2 reveal","style":"max-width: 820px"},["When a village empties, its stories go quiet."]],"\n",["div",{"class":"grid","style":"margin-top: 18px"},["\n",["div",{"class":"reveal"},[["p",{"class":"count c734","role":"img","aria-label":"734"},[]],["p",{"class":"lede","style":"margin-top: 8px"},["villages left with no one living in them after 2011"]]]],"\n",["div",{"class":"reveal"},[["p",{"class":"count c186","role":"img","aria-label":"186"},[]],["p",{"class":"lede","style":"margin-top: 8px"},["of those in Pauri Garhwal district alone"]]]],"\n"]],"\n",["p",{"class":"figcap","style":"margin-top: 16px"},["Source: Uttarakhand Rural Development and Migration Commission report, December 2018."]],"\n",["a",{"href":"Challenges.html","style":"color: #E3A73B; font-weight: 700; font-size: 18px; margin-top: 8px"},["Why people leave, and what can change it →"]],"\n"]],"\n"]],"\n",["section",{"class":"band geru","aria-labelledby":"reni-h","style":"position: relative; overflow: hidden"},["\n",["svg",{"aria-hidden":"true","viewBox":"0 0 400 400","style":"position: absolute; right: -80px; top: 50%; width: 520px; height: 520px; transform: translateY(-50%); opacity: .22"},[["g",{"fill":"none","stroke":"#FFF7EC","stroke-width":"2"},[["circle",{"cx":"200","cy":"200","r":"190","stroke-dasharray":"3 7"},[]],["circle",{"cx":"200","cy":"200","r":"150"},[]],["circle",{"cx":"200","cy":"200","r":"110","stroke-dasharray":"2 5"},[]],["circle",{"cx":"200","cy":"200","r":"60"},[]]]],["g",{"fill":"#FFF7EC"},[["circle",{"cx":"200","cy":"200","r":"10"},[]],["circle",{"cx":"200","cy":"10","r":"6"},[]],["circle",{"cx":"200","cy":"390","r":"6"},[]],["circle",{"cx":"10","cy":"200","r":"6"},[]],["circle",{"cx":"390","cy":"200","r":"6"},[]]]],["path",{"d":"M200 50 Q240 200 200 350 Q160 200 200 50Z M50 200 Q200 240 350 200 Q200 160 50 200Z","fill":"none","stroke":"#FFF7EC","stroke-width":"2"},[]]]],"\n",["div",{"class":"wrap stack","style":"position: relative; max-width: 1200px"},["\n",["p",{"class":"kicker"},["Our story · 25 March 1974"]],"\n",["h2",{"id":"reni-h","class":"h2 reveal","style":"max-width: 760px"},["The day the women of Reni held on to their trees"]],"\n",["p",{"class":"lede reveal","style":"color: #FFF1E2; max-width: 680px"},["The men of Reni village had gone to Chamoli town. Loggers came to cut the forest above the village. Gaura Devi and 27 other women walked up, stood between the axes and the trees, and held on. They guarded the forest all night. The loggers left, and felling was later banned across a large stretch of those hills."]],"\n",["p",{"class":"lede reveal","style":"color: #FFF1E2; max-width: 680px"},["That is the Chipko spirit: ordinary people from the hills refusing to let their home be taken apart. It is the spirit of this website too."]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"class":"band paper","aria-labelledby":"doors-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["Go deeper · और जानिए"]],"\n",["h2",{"id":"doors-h","class":"h2"},["Five doors into the hills"]],"\n",["div",{"class":"grid","style":"margin-top: 14px"},["\n",["sc-for",{"list":"{{doors}}","as":"d","hint-placeholder-count":"5"},["\n",["a",{"class":"door reveal","href":"{{d.href}}"},[["img",{"src":"{{d.img}}","alt":""},[]],["span",{"class":"t"},[["span",{"class":"hi"},["{{d.hi}}"]],["h3",{},["{{d.name}}"]],["span",{"style":"font-size: 16px; color: #E8E2D8"},["{{d.text}}"]],["span",{"class":"go"},["Open →"]]]]]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band","style":"background: #F2E9DA","aria-labelledby":"proj-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["Projects you can fund"]],"\n",["h2",{"id":"proj-h","class":"h2"},["Small, real, and shown rupee by rupee"]],"\n",["div",{"class":"grid","style":"margin-top: 14px"},["\n",["sc-for",{"list":"{{projects}}","as":"p","hint-placeholder-count":"3"},["\n",["article",{"class":"pcard reveal"},["\n",["sc-if",{"value":"{{p.hasImg}}","hint-placeholder-val":"{{ true }}"},[["div",{"class":"photo"},[["img",{"src":"{{p.img}}","alt":"{{p.alt}}"},[]]]]]],"\n",["sc-if",{"value":"{{p.noImg}}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"photo ph"},["{{p.ph}}"]]]],"\n",["div",{"class":"t"},["\n",["p",{"class":"kicker","style":"font-size: 15px"},["{{p.place}}"]],"\n",["h3",{"style":"font-size: 23px"},["{{p.name}}"]],"\n",["p",{"style":"font-size: 16px; color: #4A3F36"},["{{p.text}}"]],"\n",["p",{"style":"font-size: 15px; color: #4A3F36"},["Online giving for this project opens soon."]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"btns"},[["a",{"class":"btn geru","href":"Projects.html"},["See all projects"]]]],"\n"]],"\n"]],"\n",["section",{"class":"band paper","aria-labelledby":"ways-h"},["\n",["div",{"class":"wrap stack"},["\n",["h2",{"id":"ways-h","class":"h2"},["Four ways to give back"]],"\n",["div",{"class":"grid","style":"margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))"},["\n",["sc-for",{"list":"{{ways}}","as":"w","hint-placeholder-count":"4"},["\n",["div",{"class":"card reveal"},[["p",{"style":"font-family: Martel, serif; font-weight: 800; font-size: 34px; color: #E3A73B"},["{{w.n}}"]],["h3",{},["{{w.name}}"]],["p",{"class":"body"},["{{w.text}}"]]]],"\n"]],"\n"]],"\n",["div",{"class":"btns"},[["a",{"class":"btn pine","href":"Involved.html"},["Get involved"]]]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।"]]]],"\n",["p",{"class":"credits"},["Photos from Wikimedia Commons, cropped: Bedini Kund near Bedini Bugyal by Abhijith Shastry (CC BY 2.0); Isoti Village in Pauri Garhwal by Botsaroj; Chholiya by ArmouredCyborg; Panoramic view of Joshimath by Rohanshah657; Kumaoni Thali by Joshital; Naula in Khola village by RachnaChaudhary1; Aipan wall art in Dehradun by Amrit Sufi (all CC BY-SA 4.0); Harela festival by Shivikaso (CC0). People and places: Tough life by Digvijay singh janoti; A local pilgrim at Bindeshwar temple by Rohit Gosain; Munsyari Women in Traditional attire by 1v2a3i; Rice winnowing by Yann; Grass rope making by Schwiki; Garhwal women carrying fodder by A. J. T. Johnsingh (WWF-India and NCF); Sumitra Devi, a Garhwali shepherd by Satdeep Gill; Valley of Flowers by Rohit Sharma; Chaukhamba at Boodha Madhyamaheshwar by Abhishek.ghosh1984; Karmi Valley by Harshit SR (edit: UnpetitproleX); Bhimtal lake by Subhrajyoti07; Nanda Devi peak by Ashwani Kumar (all CC BY-SA 4.0); Age is just a number by Prateek Sengupta (CC BY 4.0)."]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-nav">["\n",["header",{"style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n{{brand}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"6"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script>
+(function () {
+  var NavLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.current ?? 'home';
+const hi = this.props.lang === 'hi';
+const file = { home: 'index', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', involved: 'Involved' };
+const href = (id, h) => file[id] + (h ? '-hi' : '') + '.html';
+const items = [
+{ id: 'culture', en: 'Culture', hi: 'संस्कृति' },
+{ id: 'challenges', en: 'Challenges', hi: 'चुनौतियाँ' },
+{ id: 'jobs', en: 'Jobs', hi: 'रोज़गार' },
+{ id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
+{ id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
+{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
+];
+return {
+brand: 'Save Uttarakhand',
+donate: hi ? 'दान करें' : 'Donate',
+homeHref: href('home', hi),
+donateHref: href('projects', hi),
+enHref: href(cur, false),
+hiHref: href(cur, true),
+isEn: !hi,
+isHi: hi,
+links: items.map((i) => ({
+label: hi ? i.hi : i.en,
+href: href(i.id, hi),
+active: i.id === cur,
+inactive: i.id !== cur
+}))
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var PageLogic = (function (DCLogic) {
+
+const LANG = 'en';
+const DIST = {
+en: ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'],
+hi: ['अल्मोड़ा', 'बागेश्वर', 'चमोली', 'चंपावत', 'देहरादून', 'हरिद्वार', 'नैनीताल', 'पौड़ी गढ़वाल', 'पिथौरागढ़', 'रुद्रप्रयाग', 'टिहरी गढ़वाल', 'ऊधम सिंह नगर', 'उत्तरकाशी']
+};
+const SITE = 'https://saveuttarakhand.org/';
+const T = {
+en: {
+pKicker: 'मैं पहाड़ का हूँ', pTitle: 'Are you from the hills? Get your badge.',
+pLede: 'Add your name and your district, get your own Save Uttarakhand badge, and send it to the people who should be here too.',
+pCount: 'people have joined so far', demo: '(demo number)',
+fName: 'Your name', fNamePh: 'e.g. Deepak', fDist: 'Your district', fDistPh: 'Choose a district', fForm: 'Your badge says', fMake: 'Make my badge',
+sTitle: 'Your badge is ready. Share it now:', sInsta: 'For Instagram, take a screenshot of the badge and post it on your story.',
+rTitle: 'Send it to 3 friends and become a Pahad Prahari',
+r0: 'Every share takes the call of the hills a little further.', r1: 'One down. Two more friends to go.', r2: 'Almost there. One more friend.', r3: 'You are now a Pahad Prahari, a guardian of the hills. It is on your badge.',
+yourName: 'Your name', yourDist: 'Your district', supporterNo: 'Supporter no.', prahari: 'पहाड़ प्रहरी', badgeAlt: 'Save Uttarakhand badge',
+waBadge: 'I just made my “{line}” badge: supporter no. {no} of Save Uttarakhand. Make yours and help save our villages: ',
+qKicker: 'पहाड़ी क्विज़', qTitle: 'How Pahadi are you?', qLede: 'Six quick questions about our hills, our festivals and our people. Score well, then challenge your friends to beat you.', qImgAlt: 'Aipan art in red and white on a wall',
+qOf: 'Question {i} of {n}', qRight: 'Right!', qWrong: 'Not quite.', qNext: 'Next question', qSee: 'See my score',
+qChallenge: 'Challenge your friends:', qAgain: 'Play again',
+res3: 'असली पहाड़ी!', res3t: 'You know the hills by heart. Now get three friends to try.',
+res2: 'पहाड़ की शान', res2t: 'You know a lot. A trip home would fill in the rest.',
+res1: 'पहाड़ बुला रहा है', res1t: 'The hills are calling you. Start with our culture page, then try again.',
+waQuiz: 'I scored {s}/{n} on the Pahadi quiz ({title}). Can you beat me? ',
+mKicker: 'मेरा गाँव, मेरी याद', mTitle: 'Pin your village. Leave one memory.', mLede: 'A smell, a sound, a person, a festival morning. Every memory on this wall is a village that someone still carries.',
+mVillage: 'Your village', mVillagePh: 'e.g. Isoti', mText: 'Your memory', mTextPh: 'Dadi drawing Aipan in the courtyard before Diwali…', mAdd: 'Pin my memory', mErr: 'Please add your village, district and a memory.', mLeft: '{n} characters left',
+mStat: '{m} memories from {d} districts', mAll: 'All', mExample: 'Example memory', mYou: 'You, just now', mNow: 'just now',
+mNote: 'The three example memories are written by us to show how the wall works. Real memories will appear here once the site goes live.'
+},
+hi: {
+pKicker: 'मैं पहाड़ का हूँ', pTitle: 'आप पहाड़ से हैं? अपना बैज बनाइए।',
+pLede: 'अपना नाम और ज़िला लिखिए, अपना Save Uttarakhand बैज पाइए, और उन लोगों को भेजिए जिन्हें यहाँ होना चाहिए।',
+pCount: 'लोग अब तक जुड़ चुके हैं', demo: '(डेमो संख्या)',
+fName: 'आपका नाम', fNamePh: 'जैसे दीपक', fDist: 'आपका ज़िला', fDistPh: 'ज़िला चुनें', fForm: 'आपके बैज पर लिखा हो', fMake: 'मेरा बैज बनाओ',
+sTitle: 'आपका बैज तैयार है। अभी शेयर कीजिए:', sInsta: 'Instagram के लिए बैज का स्क्रीनशॉट लेकर स्टोरी पर लगाइए।',
+rTitle: '3 दोस्तों को भेजिए और पहाड़ प्रहरी बनिए',
+r0: 'हर शेयर पहाड़ की आवाज़ को थोड़ा और दूर ले जाता है।', r1: 'एक हो गया। बस दो दोस्त और।', r2: 'बस एक और दोस्त।', r3: 'अब आप पहाड़ प्रहरी हैं, पहाड़ों के रखवाले। आपके बैज पर भी लिखा है।',
+yourName: 'आपका नाम', yourDist: 'आपका ज़िला', supporterNo: 'सपोर्टर नं.', prahari: 'पहाड़ प्रहरी', badgeAlt: 'Save Uttarakhand बैज',
+waBadge: 'मैंने अभी अपना “{line}” बैज बनाया, Save Uttarakhand का सपोर्टर नं. {no}। तुम भी अपना बनाओ और हमारे गाँव बचाने में साथ दो: ',
+qKicker: 'Pahadi quiz', qTitle: 'आप कितने पहाड़ी हैं?', qLede: 'हमारे पहाड़, त्योहारों और लोगों के बारे में छह छोटे सवाल। अच्छा स्कोर कीजिए, फिर दोस्तों को चुनौती दीजिए।', qImgAlt: 'दीवार पर लाल और सफ़ेद ऐपण',
+qOf: 'सवाल {i} / {n}', qRight: 'सही!', qWrong: 'नहीं।', qNext: 'अगला सवाल', qSee: 'मेरा स्कोर देखें',
+qChallenge: 'दोस्तों को चुनौती दीजिए:', qAgain: 'फिर से खेलें',
+res3: 'असली पहाड़ी!', res3t: 'आप पहाड़ों को दिल से जानते हैं। अब तीन दोस्तों से भी खिलवाइए।',
+res2: 'पहाड़ की शान', res2t: 'आप काफ़ी कुछ जानते हैं। बाकी घर की एक यात्रा सिखा देगी।',
+res1: 'पहाड़ बुला रहा है', res1t: 'पहाड़ आपको बुला रहे हैं। पहले संस्कृति वाला पन्ना देखिए, फिर दोबारा खेलिए।',
+waQuiz: 'मैंने पहाड़ी क्विज़ में {s}/{n} स्कोर किया ({title})। तुम इससे ज़्यादा लाकर दिखाओ: ',
+mKicker: 'Mera gaon, meri yaad', mTitle: 'अपना गाँव जोड़िए। एक याद छोड़िए।', mLede: 'कोई खुशबू, कोई आवाज़, कोई चेहरा, किसी त्योहार की सुबह। इस दीवार की हर याद एक गाँव है, जिसे कोई आज भी दिल में लिए चलता है।',
+mVillage: 'आपका गाँव', mVillagePh: 'जैसे इसोटी', mText: 'आपकी याद', mTextPh: 'दीवाली से पहले आँगन में ऐपण बनाती दादी…', mAdd: 'मेरी याद जोड़ें', mErr: 'कृपया गाँव, ज़िला और अपनी याद लिखिए।', mLeft: '{n} अक्षर बाकी',
+mStat: '{d} ज़िलों से {m} यादें', mAll: 'सभी', mExample: 'उदाहरण', mYou: 'आप, अभी', mNow: 'अभी',
+mNote: 'ऊपर की तीन उदाहरण यादें हमने लिखी हैं, यह दिखाने के लिए कि दीवार कैसे काम करती है। साइट लाइव होने पर असली यादें यहाँ दिखेंगी।'
+}
+};
+const QUIZ = [
+{ a: 0, en: ['In 1974, the women of Reni village in Chamoli hugged trees to stop them being cut. What was the movement called?', ['Chipko', 'Appiko', 'Narmada Bachao', 'Silent Valley'], 'Led by Gaura Devi, they stood between the trees and the contractors’ axes.'],
+hi: ['1974 में चमोली के रेणी गाँव की महिलाओं ने पेड़ों से लिपटकर उन्हें कटने से बचाया। उस आंदोलन का नाम?', ['चिपको', 'अप्पिको', 'नर्मदा बचाओ', 'साइलेंट वैली'], 'गौरा देवी के नेतृत्व में महिलाएँ पेड़ों और कुल्हाड़ियों के बीच खड़ी हो गईं।'] },
+{ a: 0, en: ['Harela, the festival of green sprouts, marks the start of which month?', ['Shravan (Sawan)', 'Kartik', 'Magh', 'Chaitra'], 'Grain sown about ten days earlier is cut as green sprouts, and families plant trees.'],
+hi: ['हरे अंकुरों का त्योहार हरेला किस महीने की शुरुआत में आता है?', ['श्रावण (सावन)', 'कार्तिक', 'माघ', 'चैत्र'], 'करीब दस दिन पहले बोए अनाज के हरे अंकुर काटे जाते हैं और परिवार पेड़ लगाते हैं।'] },
+{ a: 1, en: ['What is a naula?', ['A folk dance', 'A stone-built spring where villages drew water', 'A sweet dish', 'A drum'], 'Naulas were built over springs and shared by the whole village. Many are now drying up.'],
+hi: ['नौला क्या है?', ['एक लोक नृत्य', 'पत्थर से बना जल-स्रोत, जहाँ से गाँव पानी भरता था', 'एक मिठाई', 'एक ढोल'], 'नौले जल-स्रोत के ऊपर बनाए जाते थे और पूरा गाँव उनका इस्तेमाल करता था। आज कई सूख रहे हैं।'] },
+{ a: 1, en: ['How many districts does Uttarakhand have?', ['11', '13', '15', '17'], 'Thirteen: seven in Garhwal and six in Kumaon.'],
+hi: ['उत्तराखंड में कितने ज़िले हैं?', ['11', '13', '15', '17'], 'तेरह: सात गढ़वाल में और छह कुमाऊँ में।'] },
+{ a: 0, en: ['Bal Mithai, the brown sweet coated in sugar balls, is famous from which town?', ['Almora', 'Haridwar', 'Tehri', 'Rishikesh'], 'Almora’s Bal Mithai is made from roasted khoya and covered in white sugar balls.'],
+hi: ['चीनी के दानों में लिपटी भूरी बाल मिठाई किस शहर की मशहूर है?', ['अल्मोड़ा', 'हरिद्वार', 'टिहरी', 'ऋषिकेश'], 'अल्मोड़ा की बाल मिठाई भुने खोये से बनती है और सफ़ेद चीनी के दानों से ढकी होती है।'] },
+{ a: 2, en: ['Which Kumaoni folk art is drawn with geru and rice paste on floors and walls?', ['Madhubani', 'Warli', 'Aipan', 'Kalamkari'], 'Aipan is drawn for festivals and ceremonies, white rice paste over red geru.'],
+hi: ['गेरू और चावल के घोल से फ़र्श और दीवारों पर बनने वाली कुमाऊँ की लोक कला कौन सी है?', ['मधुबनी', 'वारली', 'ऐपण', 'कलमकारी'], 'ऐपण त्योहारों और शुभ कामों पर बनता है, लाल गेरू पर सफ़ेद चावल का घोल।'] }
+];
+const SEED = [
+{ id: 's1', d: 0, en: ['Almora', 'Drawing Aipan in the courtyard with Dadi the night before Diwali, our fingers white with rice paste.'], hi: ['अल्मोड़ा', 'दीवाली से पहली रात दादी के साथ आँगन में ऐपण बनाना, चावल के घोल से सफ़ेद उँगलियाँ।'] },
+{ id: 's2', d: 7, en: ['Pauri Garhwal', 'The morning line at the village naula, where you heard all the news before school.'], hi: ['पौड़ी गढ़वाल', 'गाँव के नौले पर सुबह की लाइन, जहाँ स्कूल से पहले सारी ख़बरें मिल जाती थीं।'] },
+{ id: 's3', d: 8, en: ['Pithoragarh', 'On Harela, Bua placing the green sprouts on our heads and blessing us: jee raya, jaagi raya.'], hi: ['पिथौरागढ़', 'हरेले के दिन बुआ का सिर पर हरेला रखकर आशीर्वाद देना: जी रया, जागि रया।'] }
+];
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m));
+const enc = encodeURIComponent;
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { bName: '', bDist: '', form: 'ka', made: false, no: 0, base: 1248, shared: 0, qi: 0, picked: -1, score: 0, done: false, mName: '', mVillage: '', mDist: '', mText: '', mError: false, mine: [], filter: '' };
+}
+renderVals() {
+const L = LANG, t = T[L], st = this.state, dist = DIST[L];
+const nf = (n) => n.toLocaleString('en-IN');
+const line = st.form === 'ki' ? 'मैं पहाड़ की हूँ' : 'मैं पहाड़ का हूँ';
+const supporters = st.base + (st.made ? 1 : 0);
+const no = st.made ? nf(st.no) : '—';
+const link = SITE + '?ref=SU' + (st.no || '');
+const badgeText = fill(t.waBadge, { line, no }) + link;
+const forms = [{ id: 'ka', label: 'का' }, { id: 'ki', label: 'की' }].map((f) => ({ label: line.replace(/का|की/, f.label), on: st.form === f.id, cls: st.form === f.id ? 'on' : '', pick: () => this.setState({ form: f.id }) }));
+const refDots = [1, 2, 3].map((n) => ({ n, cls: st.shared >= n ? 'on' : '' }));
+const qRaw = QUIZ[Math.min(st.qi, QUIZ.length - 1)];
+const qd = qRaw[L];
+const answered = st.picked >= 0;
+const q = { text: qd[0], fact: qd[2], opts: qd[1].map((label, i) => ({ label, cls: 'qopt' + (answered ? (i === qRaw.a ? ' right' : (i === st.picked ? ' wrong' : ' dim')) : ''), pick: () => { if (this.state.picked >= 0) return; this.setState({ picked: i, score: this.state.score + (i === qRaw.a ? 1 : 0) }); } })) };
+const total = QUIZ.length;
+const lvl = st.score === total ? 3 : (st.score >= 4 ? 2 : 1);
+const resultTitle = t['res' + lvl];
+const quizLink = SITE + '#quiz';
+const memAll = SEED.map((m) => ({ id: m.id, d: m.d, place: m[L][0], text: m[L][1], who: t.mExample, mine: false })).concat([]);
+const mine = st.mine.map((m) => ({ id: m.id, d: m.d, place: m.village + ', ' + dist[m.d], text: m.text, who: m.name ? m.name + ' · ' + t.mNow : t.mYou, mine: true }));
+const all = mine.slice().reverse().concat(memAll);
+const counts = {};
+all.forEach((m) => { counts[m.d] = (counts[m.d] || 0) + 1; });
+const dKeys = Object.keys(counts);
+const wallChips = [{ key: '', label: t.mAll + ' (' + all.length + ')' }].concat(dKeys.map((k) => ({ key: k, label: dist[k] + ' (' + counts[k] + ')' }))).map((c) => ({ label: c.label, cls: 'mchip' + (st.filter === c.key ? ' on' : ''), pick: () => this.setState({ filter: c.key }) }));
+const wall = all.filter((m) => st.filter === '' || String(m.d) === st.filter).map((m) => ({ place: m.place, text: m.text, who: m.who, cls: 'mem' + (m.mine ? ' new' : '') }));
+return {
+t, districts: dist, forms,
+bName: st.bName, bDist: st.bDist, made: st.made,
+supporters: nf(supporters),
+badgeLine: line, badgeName: st.bName.trim() || t.yourName, badgeDist: st.bDist || t.yourDist,
+badgeNo: t.supporterNo + ' ' + no + (st.shared >= 3 ? ' · ' + t.prahari : ''),
+badgeAlt: t.badgeAlt + ': ' + line + ', ' + (st.bName.trim() || t.yourName),
+onName: (e) => this.setState({ bName: e.target.value }),
+onDist: (e) => this.setState({ bDist: e.target.value }),
+makeBadge: (e) => { e.preventDefault(); this.setState({ made: true, no: this.state.no || this.state.base + 1 }); },
+waBadge: 'https://wa.me/?text=' + enc(badgeText),
+fbBadge: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(link),
+xBadge: 'https://twitter.com/intent/tweet?text=' + enc(badgeText),
+countShare: () => this.setState({ shared: Math.min(3, this.state.shared + 1) }),
+refDots, refText: t['r' + Math.min(3, st.shared)],
+quizOn: !st.done, quizDone: st.done, q, answered,
+qSegs: QUIZ.map((x, i) => ({ cls: i <= st.qi ? 'on' : '' })),
+qProgress: fill(t.qOf, { i: Math.min(st.qi + 1, total), n: total }),
+verdict: answered ? (st.picked === qRaw.a ? t.qRight : t.qWrong) : '',
+nextLabel: st.qi + 1 >= total ? t.qSee : t.qNext,
+nextQ: () => { if (this.state.qi + 1 >= total) this.setState({ done: true }); else this.setState({ qi: this.state.qi + 1, picked: -1 }); },
+score: st.score, total, resultTitle, resultText: t['res' + lvl + 't'],
+waQuiz: 'https://wa.me/?text=' + enc(fill(t.waQuiz, { s: st.score, n: total, title: resultTitle }) + quizLink),
+xQuiz: 'https://twitter.com/intent/tweet?text=' + enc(fill(t.waQuiz, { s: st.score, n: total, title: resultTitle }) + quizLink),
+restartQuiz: () => this.setState({ qi: 0, picked: -1, score: 0, done: false }),
+mName: st.mName, mVillage: st.mVillage, mDist: st.mDist, mText: st.mText, mError: st.mError,
+mLeft: fill(t.mLeft, { n: 220 - st.mText.length }),
+onMName: (e) => this.setState({ mName: e.target.value }),
+onMVillage: (e) => this.setState({ mVillage: e.target.value }),
+onMDist: (e) => this.setState({ mDist: e.target.value }),
+onMText: (e) => this.setState({ mText: e.target.value }),
+addMemory: (e) => {
+e.preventDefault();
+const s = this.state; const d = dist.indexOf(s.mDist);
+if (!s.mVillage.trim() || d < 0 || !s.mText.trim()) { this.setState({ mError: true }); return; }
+this.setState({ mine: s.mine.concat([{ id: 'm' + s.mine.length, d, village: s.mVillage.trim(), name: s.mName.trim(), text: s.mText.trim() }]), mText: '', mVillage: '', mError: false, filter: '' });
+},
+wall, wallChips, wallStat: fill(t.mStat, { m: all.length, d: dKeys.length }),
+
+doors: [
+{ href: 'Culture.html', img: 'img/chholiya.jpg', hi: 'संस्कृति', name: 'Culture and traditions', text: 'Festivals, songs, food, crafts and the languages of home.' },
+{ href: 'Challenges.html', img: 'img/joshimath.jpg', hi: 'चुनौतियाँ', name: 'Challenges', text: 'Empty villages, fires, drying springs, a sinking town.' },
+{ href: 'Jobs.html', img: 'img/thali.jpg', hi: 'रोज़गार', name: 'Jobs and livelihoods', text: 'From mandua fields to homestays and remote work.' },
+{ href: 'Projects.html', img: 'img/naula.jpg', hi: 'परियोजनाएँ', name: 'Projects to fund', text: 'Small village projects you can follow to the end.' },
+{ href: 'Involved.html', img: 'img/harela.jpg', hi: 'जुड़िए', name: 'Get involved', text: 'Volunteer, mentor, share a story, or give.' }
+],
+projects: [
+{ hasImg: true, noImg: false, img: 'img/naula.jpg', alt: 'An old stone naula, a covered village spring, in Khola village', place: 'Water', name: 'Bring the old naula back to life', text: 'Restore the spring catchment and stonework so water flows close to home again.' },
+{ hasImg: true, noImg: false, img: 'img/aipan.jpg', alt: '', ph: '', place: 'Education', name: 'A library for the village school', text: 'Books, shelves and a reading volunteer for a whole year.' },
+{ hasImg: true, noImg: false, img: 'img/isoti.jpg', alt: 'Houses on terraced hills in a Pauri Garhwal village', place: 'Livelihood', name: 'Homestay training for five families', text: 'Hosting skills, simple room fixes and listing photos, so empty rooms earn again.' }
+],
+ways: [
+{ n: '१', name: 'Give', text: 'Fund one project you can follow from first bill to final photo.' },
+{ n: '२', name: 'Share a story', text: 'Your village, your festival, your grandmother’s recipe.' },
+{ n: '३', name: 'Volunteer', text: 'Teach online, photograph a project, or spend a week in a village.' },
+{ n: '४', name: 'Be your district’s voice', text: 'Tell us what your area needs most, so the next project is chosen well.' }
+]
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var tree = JSON.parse(document.getElementById('su-tree').textContent);
+  var navTree = JSON.parse(document.getElementById('su-nav').textContent);
+  SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } });
+})();
+</script>
+</body>
+</html>

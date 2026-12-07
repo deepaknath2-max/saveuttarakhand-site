@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture and traditions</title>
+<meta name="description" content="When a village empties, these go first. This page is a living record. Read it, then add what your village does.">
+<link rel="canonical" href="https://saveuttarakhand.org/Culture.html">
+<link rel="alternate" hreflang="en" href="https://saveuttarakhand.org/Culture.html">
+<link rel="alternate" hreflang="hi" href="https://saveuttarakhand.org/Culture-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://saveuttarakhand.org/Culture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Save Uttarakhand">
+<meta property="og:title" content="Culture and traditions">
+<meta property="og:description" content="When a village empties, these go first. This page is a living record. Read it, then add what your village does.">
+<meta property="og:url" content="https://saveuttarakhand.org/Culture.html">
+<meta property="og:image" content="https://saveuttarakhand.org/img/chholiya.jpg">
+<meta name="theme-color" content="#0E2620">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&amp;family=Martel:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud and tender, like a letter home to the village
+   IDEA: a pahadi courtyard: Aipan drawn in rice paste on geru-red earth, slate, morning mist
+   PICTURE: real photos of the hills, full-bleed, with slow drifting mist and parallax
+   COLOUR and TYPE: geru #9C2F1F, rice white #FAF5EC, pine night #0E2620, haldi #E3A73B; Martel 800 + Mukta
+   LAYOUT: full-bleed photo bands alternating with paper sections, Aipan borders between */
+body{margin:0;background:#FAF5EC}
+.su{font-family:Mukta,system-ui,sans-serif;color:#1F1A16;background:#FAF5EC;font-size:17px;line-height:1.6;overflow-x:clip}
+.su *{box-sizing:border-box;min-width:0}
+.su a{color:#9C2F1F}
+.su h1,.su h2,.su h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+.su p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:clamp(56px,7vw,104px) 0}
+.paper{background:#FAF5EC}.night{background:#0E2620;color:#F3EEE4}.geru{background:#9C2F1F;color:#FFF7EC}
+.kicker{font-size:17px;font-weight:700;color:#9C2F1F}
+.night .kicker,.geru .kicker,.hero .kicker{color:#E3A73B}
+.lede{font-size:clamp(19px,1.6vw,21px);line-height:1.6;color:#4A3F36;max-width:720px}
+.night .lede{color:#CFDAD3}
+.h2{font-size:clamp(30px,3.6vw,46px)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.aipan{height:30px;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 15 L15 5 L30 15 L45 5 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='2'/%3E%3Cpath d='M0 15 L15 25 L30 15 L45 25 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='1' stroke-dasharray='2 3'/%3E%3Ccircle cx='15' cy='15' r='2.4' fill='%23FFF7EC'/%3E%3Ccircle cx='45' cy='15' r='2.4' fill='%23E3A73B'/%3E%3C/svg%3E") repeat-x center}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0E2620}
+.hero.short{min-height:min(70vh,560px)}
+.hero .bg{position:absolute;inset:-8% 0 0 0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,38,32,.15) 0%,rgba(14,38,32,.25) 40%,rgba(14,38,32,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vw,96px);padding-top:120px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:950px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero.short h1{font-size:clamp(36px,4.8vw,58px)}
+.hero .sub{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:720px;color:#F1EDE4;margin-top:16px}
+.hero .credit{position:absolute;right:14px;bottom:10px;z-index:3;font-size:13px;color:rgba(255,255,255,.75)}
+.mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.mist i{position:absolute;width:70%;height:45%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(8px);opacity:.55}
+.mist i:nth-child(1){left:-30%;top:38%;animation:drift 46s linear infinite}
+.mist i:nth-child(2){left:-60%;top:55%;animation:drift 62s linear infinite;animation-delay:-20s;opacity:.4}
+.mist i:nth-child(3){left:-40%;top:22%;width:50%;animation:drift 80s linear infinite;animation-delay:-45s;opacity:.3}
+.cue{display:inline-flex;margin-top:26px;width:30px;height:48px;border:2px solid rgba(255,255,255,.7);border-radius:20px;justify-content:center;padding-top:8px}
+.cue::before{content:"";width:4px;height:10px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)} }
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(230%)} }
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0} }
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;cursor:pointer}
+.su a.btn{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn:focus-visible,.su a:focus-visible{outline:3px solid #E3A73B;outline-offset:3px}
+.btn.geru{background:#9C2F1F}.su a.btn.gold,.btn.gold{background:#E3A73B;color:#1F1A16}
+.btn.ghost{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+.btn.pine{background:#0E2620}
+/* photo cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#2A3A33}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door{position:relative;display:flex;align-items:flex-end;min-height:380px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#2A3A33}
+.su a.door{color:#fff}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(14,38,32,.92) 100%)}
+.door .t{position:relative;z-index:2;padding:26px;display:flex;flex-direction:column;gap:6px}
+.door .hi{font-size:16px;font-weight:700;color:#E3A73B}
+.door h3{font-size:28px}
+.door p{font-size:16px;color:#E8E2D8}
+.door .go{font-weight:700;margin-top:6px}
+.door:hover img,.door:focus-visible img{transform:scale(1.07)}
+.card{background:#FFFDF8;border:1px solid #E7DDCC;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-size:23px}
+.card .tag{font-size:15px;font-weight:700;color:#9C2F1F}
+.card .body{font-size:16px;color:#4A3F36}
+.pcard{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E7DDCC;border-radius:24px;overflow:hidden}
+.pcard .photo{border-radius:0;height:240px}
+.pcard .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#FFF7EC;font-weight:700;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23FFF7EC' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23FFF7EC' fill-opacity='.5'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23FFF7EC' fill-opacity='.35'/%3E%3C/svg%3E")}
+.bar{height:10px;border-radius:999px;background:#EFE5D3;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#9C2F1F,#E3A73B)}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.split .photo{min-height:460px}
+.figcap{font-size:13px;color:#7A6E62;margin-top:8px}
+.night .figcap{color:#9FB2A8}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+.su a.chip{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* big numbers */
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.count{font-family:Martel,serif;font-weight:800;font-size:clamp(80px,12vw,160px);line-height:1;color:#E3A73B;counter-reset:n var(--n);animation:count 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.count::after{content:counter(n)}
+.count.c734{--to:734}.count.c186{--to:186}
+@keyframes count{from{--n:0}to{--n:var(--to)} }
+/* footer */
+.foot{background:#0E2620;color:#CFDAD3;font-size:15px}
+.foot .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+.foot strong{color:#fff;font-family:Martel,serif;font-size:20px}
+.foot a{color:#E3A73B}
+.foot .credits{font-size:13px;color:#9FB2A8;line-height:1.6}
+/* form */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:16px;font-weight:700}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border:1px solid #CDBFA8;border-radius:14px;background:#fff;color:#1F1A16;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #E3A73B;outline-offset:1px;border-color:#9C2F1F}
+/* motion on scroll, where the browser supports it */
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.hero .bg{animation:px linear both;animation-timeline:scroll();animation-range:0 900px}
+.count{animation:count linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.photo.slow img{animation:pan linear both;animation-timeline:view()}
+}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none} }
+@keyframes px{to{transform:translateY(16%)} }
+@keyframes pan{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)} }
+@media (prefers-reduced-motion:reduce){.su *,.su *::before,.su *::after{animation:none!important;transition:none!important}.count{--n:var(--to)} }
+@media (max-width:600px){.door{min-height:300px}.split .photo{min-height:300px}.hero .in{padding-top:90px} }
+</style>
+<style>#su-root{display:contents}</style>
+</head>
+<body>
+<div id="su-root">
+<div class="su">
+
+<header style="background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#9C2F1F"></circle><circle cx="19" cy="19" r="13" fill="none" stroke="#FFF7EC" stroke-width="1.2" stroke-dasharray="2 2.6"></circle><path d="M8 26 L15 15 L19 20 L23 14 L30 26 Z" fill="#FFF7EC"></path><circle cx="25.5" cy="11" r="2.2" fill="#E3A73B"></circle></svg>
+Save Uttarakhand</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+
+<a href="Culture.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B">Culture</a>
+
+
+
+<a href="Challenges.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Challenges</a>
+
+
+<a href="Jobs.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Jobs</a>
+
+
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Projects</a>
+
+
+<a href="Festivals.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Daily Status</a>
+
+
+<a href="Involved.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Get involved</a>
+
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="Language / भाषा" style="display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px">
+<span aria-current="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700">EN</span><a href="Culture-hi.html" lang="hi" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">हिंदी</a>
+
+</div>
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700">Donate</a>
+</div>
+</nav>
+</header>
+
+<header class="hero short">
+<div class="bg"><img src="img/chholiya.jpg" alt="Chholiya dancers in bright layered skirts whirling in a courtyard while musicians play dhol and damau"/></div>
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="in"><div class="wrap">
+<p class="kicker">संस्कृति और परंपरा</p>
+<h1>Our festivals, songs, food and words carry the memory of the hills.</h1>
+<p class="sub">When a village empties, these go first. This page is a living record. Read it, then add what your village does.</p>
+<nav class="chips" aria-label="On this page"><a class="chip" href="#festivals">Festivals</a><a class="chip" href="#music">Music and dance</a><a class="chip" href="#food">Food</a><a class="chip" href="#crafts">Crafts</a><a class="chip" href="#languages">Languages</a></nav>
+</div></div>
+<p class="credit">Chholiya dance</p>
+</header>
+<div class="aipan" aria-hidden="true"></div>
+<section id="festivals" class="band paper" aria-labelledby="fest-h">
+<div class="wrap split" style="align-items: start">
+<figure style="margin: 0; position: sticky; top: 24px" class="reveal">
+<div class="photo" style="min-height: 560px"><img src="img/harela.jpg" alt="Harela: tall green shoots of seedlings growing in a copper pot, tied with red thread and red flowers"/></div>
+<figcaption class="figcap">Harela shoots, grown for nine days and offered as a blessing.</figcaption>
+</figure>
+<div class="stack">
+<p class="kicker">त्योहार</p>
+<h2 id="fest-h" class="h2">Festivals that follow the seasons</h2>
+
+<article class="card reveal"><p class="tag">Spring · first day of Chaitra</p><h3>Phool Dei · फूलदेई</h3><p class="body">Children go door to door at dawn, leaving fresh flowers on every threshold and singing for a good year. Families give them rice, jaggery and blessings in return.</p></article>
+
+<article class="card reveal"><p class="tag">Monsoon · Shravan</p><h3>Harela · हरेला</h3><p class="body">Seeds are sown in small baskets nine days before, and the green shoots are placed on elders’ heads as a blessing. It is a festival of greenery, and of planting trees.</p></article>
+
+<article class="card reveal"><p class="tag">Winter · Makar Sankranti</p><h3>Ghughutiya · घुघुतिया</h3><p class="body">In Kumaon, children wear garlands of sweet fried dough shaped like birds and call the crows to come and eat, welcoming the birds back from the plains.</p></article>
+
+<article class="card reveal"><p class="tag">Once in about twelve years</p><h3>Nanda Devi Raj Jat · नंदा देवी राजजात</h3><p class="body">A long Himalayan pilgrimage that sends the goddess Nanda back to her husband’s home in the high mountains, the way a daughter is sent after a visit to her parents.</p></article>
+
+</div>
+</div>
+</section>
+<section aria-label="Women of Munsiyari" style="background: #0E2620"><figure class="photo slow reveal" style="margin: 0; min-height: clamp(380px, 50vw, 640px); border-radius: 0"><img src="img/p-munsyari.jpg" alt="Five women of Munsiyari in matching red blouses, black skirts and gold jewellery"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px max(24px, calc((100% - 1152px) / 2)) 28px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.92)); color: #FFF7EC"><span style="display: block; font-family: Martel, serif; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.35">Our dress, our jewellery and our songs are worn and sung, not kept in a museum.</span><span style="display: block; margin-top: 6px; font-size: 15px; color: #E3A73B; font-weight: 700">Women of Munsiyari in traditional dress</span></figcaption></figure></section>
+<section id="music" class="band night" aria-labelledby="music-h">
+<div class="wrap split">
+<div class="stack reveal">
+<p class="kicker">लोक संगीत</p>
+<h2 id="music-h" class="h2">Music and dance</h2>
+<p class="lede">The dhol and damau open every wedding and every jatra. The hudka keeps time for stories sung through the night. In a Jagar, the singer calls the local devta into the room, and the whole village listens.</p>
+<p class="lede">Chholiya dancers, swords and shields in hand, lead Kumaoni wedding processions. Jhora and Chanchari circles pull everyone in, old and young, arm in arm.</p>
+</div>
+<div class="photo reveal" style="min-height: 380px; border-radius: 24px"><img src="img/chholiya.jpg" alt="Chholiya dancers with swords and shields"/></div>
+</div>
+</section>
+<section id="food" class="band paper" aria-labelledby="food-h">
+<div class="wrap stack">
+<div class="split">
+<div class="stack reveal">
+<p class="kicker">पहाड़ी खाना</p>
+<h2 id="food-h" class="h2">Food of the hills</h2>
+<p class="lede">Simple, seasonal and grown on terraced fields. Many of these grains were nearly forgotten; now cities pay a premium for them.</p>
+</div>
+<figure style="margin: 0" class="reveal"><div class="photo slow" style="min-height: 400px"><img src="img/thali.jpg" alt="A Kumaoni thali with dark mandua rotis, potato sabzi, raita and dal"/></div><figcaption class="figcap">A Kumaoni thali with mandua roti.</figcaption></figure>
+</div>
+<div class="grid" style="margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Mandua roti</h3><p class="body" style="font-size: 15px">Finger-millet roti, dark and filling, with ghee and gud.</p></div>
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Jhangora kheer</h3><p class="body" style="font-size: 15px">Barnyard-millet kheer, the sweet of a hill celebration.</p></div>
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Kafuli</h3><p class="body" style="font-size: 15px">A thick green curry of spinach and fenugreek, cooked in iron.</p></div>
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Bhatt ki churkani</h3><p class="body" style="font-size: 15px">Black soybean curry, slow-cooked and smoky.</p></div>
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Kandali saag</h3><p class="body" style="font-size: 15px">Stinging-nettle greens, picked carefully, cooked into comfort.</p></div>
+
+<div class="card reveal" style="padding: 20px"><h3 style="font-size: 20px">Bal mithai</h3><p class="body" style="font-size: 15px">Almora’s brown fudge, rolled in white sugar balls.</p></div>
+
+</div>
+</div>
+</section>
+<div class="aipan" aria-hidden="true"></div>
+<section id="crafts" class="band" style="background: #F2E9DA" aria-labelledby="crafts-h">
+<div class="wrap split" style="align-items: start">
+<div class="stack">
+<p class="kicker">हस्तशिल्प</p>
+<h2 id="crafts-h" class="h2">Crafts made by hand</h2>
+
+<article class="card reveal"><h3>Aipan · ऐपण</h3><p class="body">Red earth and white rice paste, drawn by women on floors, walls and doorways for festivals and ceremonies. Each pattern has a meaning.</p></article>
+
+<article class="card reveal"><h3>Ringaal weaving</h3><p class="body">Baskets, mats and winnowing trays woven from a hill bamboo, still used in fields and kitchens.</p></article>
+
+<article class="card reveal"><h3>Likhai woodcarving</h3><p class="body">Carved doors and windows on old Kumaoni houses, made by craftsmen whose names are rarely written down.</p></article>
+
+<article class="card reveal"><h3>Copperware of Almora</h3><p class="body">Hand-beaten copper vessels made by traditional coppersmith families for water and worship.</p></article>
+
+</div>
+<figure style="margin: 0; position: sticky; top: 24px" class="reveal"><div class="photo" style="min-height: 620px"><img src="img/aipan.jpg" alt="White Aipan patterns painted on a red-brown wall, half hidden by green leaves"/></div><figcaption class="figcap">Aipan on a wall in Dehradun.</figcaption></figure>
+</div>
+</section>
+<section id="languages" class="band geru" aria-labelledby="lang-h">
+<div class="wrap split">
+<div class="stack reveal">
+<p class="kicker">हमारी बोली</p>
+<h2 id="lang-h" class="h2">Our languages</h2>
+<p class="lede" style="color: #FFF1E2">Garhwali, Kumaoni and Jaunsari are spoken in homes across the state, alongside smaller languages of the high valleys. Children in cities often understand them but no longer speak them. A language lives only as long as someone uses it.</p>
+</div>
+<div class="stack reveal">
+<p style="font-family: Martel, serif; font-size: 26px; font-weight: 800">Help us record them</p>
+<p class="lede" style="color: #FFF1E2">Send a voice note of a folk song, a proverb, or your grandmother saying a blessing. We will publish it with the words written down.</p>
+<div class="btns"><a class="btn gold" href="Involved.html">Share a recording</a></div>
+</div>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<div class="row"><strong>Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।</strong><a href="index.html">Back to home</a></div>
+<p class="credits">Photos from Wikimedia Commons, cropped: Chholiya by ArmouredCyborg; Kumaoni Thali by Joshital; Aipan wall art in Dehradun by Amrit Sufi (all CC BY-SA 4.0); Harela festival by Shivikaso (CC0); Munsyari Women in Traditional attire by 1v2a3i (CC BY-SA 4.0).</p>
+</div>
+</footer>
+</div>
+</div>
+<script src="assets/preact.min.js"></script>
+<script src="assets/su-runtime.js"></script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"culture","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/chholiya.jpg","alt":"Chholiya dancers in bright layered skirts whirling in a courtyard while musicians play dhol and damau"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["संस्कृति और परंपरा"]],"\n",["h1",{},["Our festivals, songs, food and words carry the memory of the hills."]],"\n",["p",{"class":"sub"},["When a village empties, these go first. This page is a living record. Read it, then add what your village does."]],"\n",["nav",{"class":"chips","aria-label":"On this page"},[["a",{"class":"chip","href":"#festivals"},["Festivals"]],["a",{"class":"chip","href":"#music"},["Music and dance"]],["a",{"class":"chip","href":"#food"},["Food"]],["a",{"class":"chip","href":"#crafts"},["Crafts"]],["a",{"class":"chip","href":"#languages"},["Languages"]]]],"\n"]]]],"\n",["p",{"class":"credit"},["Chholiya dance"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"festivals","class":"band paper","aria-labelledby":"fest-h"},["\n",["div",{"class":"wrap split","style":"align-items: start"},["\n",["figure",{"style":"margin: 0; position: sticky; top: 24px","class":"reveal"},["\n",["div",{"class":"photo","style":"min-height: 560px"},[["img",{"src":"img/harela.jpg","alt":"Harela: tall green shoots of seedlings growing in a copper pot, tied with red thread and red flowers"},[]]]],"\n",["figcaption",{"class":"figcap"},["Harela shoots, grown for nine days and offered as a blessing."]],"\n"]],"\n",["div",{"class":"stack"},["\n",["p",{"class":"kicker"},["त्योहार"]],"\n",["h2",{"id":"fest-h","class":"h2"},["Festivals that follow the seasons"]],"\n",["sc-for",{"list":"{{festivals}}","as":"f","hint-placeholder-count":"4"},["\n",["article",{"class":"card reveal"},[["p",{"class":"tag"},["{{f.when}}"]],["h3",{},["{{f.name}}"]],["p",{"class":"body"},["{{f.text}}"]]]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"aria-label":"Women of Munsiyari","style":"background: #0E2620"},[["figure",{"class":"photo slow reveal","style":"margin: 0; min-height: clamp(380px, 50vw, 640px); border-radius: 0"},[["img",{"src":"img/p-munsyari.jpg","alt":"Five women of Munsiyari in matching red blouses, black skirts and gold jewellery"},[]],["figcaption",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 60px max(24px, calc((100% - 1152px) / 2)) 28px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.92)); color: #FFF7EC"},[["span",{"style":"display: block; font-family: Martel, serif; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.35"},["Our dress, our jewellery and our songs are worn and sung, not kept in a museum."]],["span",{"style":"display: block; margin-top: 6px; font-size: 15px; color: #E3A73B; font-weight: 700"},["Women of Munsiyari in traditional dress"]]]]]]]],"\n",["section",{"id":"music","class":"band night","aria-labelledby":"music-h"},["\n",["div",{"class":"wrap split"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["लोक संगीत"]],"\n",["h2",{"id":"music-h","class":"h2"},["Music and dance"]],"\n",["p",{"class":"lede"},["The dhol and damau open every wedding and every jatra. The hudka keeps time for stories sung through the night. In a Jagar, the singer calls the local devta into the room, and the whole village listens."]],"\n",["p",{"class":"lede"},["Chholiya dancers, swords and shields in hand, lead Kumaoni wedding processions. Jhora and Chanchari circles pull everyone in, old and young, arm in arm."]],"\n"]],"\n",["div",{"class":"photo reveal","style":"min-height: 380px; border-radius: 24px"},[["img",{"src":"img/chholiya.jpg","alt":"Chholiya dancers with swords and shields"},[]]]],"\n"]],"\n"]],"\n",["section",{"id":"food","class":"band paper","aria-labelledby":"food-h"},["\n",["div",{"class":"wrap stack"},["\n",["div",{"class":"split"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["पहाड़ी खाना"]],"\n",["h2",{"id":"food-h","class":"h2"},["Food of the hills"]],"\n",["p",{"class":"lede"},["Simple, seasonal and grown on terraced fields. Many of these grains were nearly forgotten; now cities pay a premium for them."]],"\n"]],"\n",["figure",{"style":"margin: 0","class":"reveal"},[["div",{"class":"photo slow","style":"min-height: 400px"},[["img",{"src":"img/thali.jpg","alt":"A Kumaoni thali with dark mandua rotis, potato sabzi, raita and dal"},[]]]],["figcaption",{"class":"figcap"},["A Kumaoni thali with mandua roti."]]]],"\n"]],"\n",["div",{"class":"grid","style":"margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))"},["\n",["sc-for",{"list":"{{foods}}","as":"f","hint-placeholder-count":"6"},["\n",["div",{"class":"card reveal","style":"padding: 20px"},[["h3",{"style":"font-size: 20px"},["{{f.name}}"]],["p",{"class":"body","style":"font-size: 15px"},["{{f.text}}"]]]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"crafts","class":"band","style":"background: #F2E9DA","aria-labelledby":"crafts-h"},["\n",["div",{"class":"wrap split","style":"align-items: start"},["\n",["div",{"class":"stack"},["\n",["p",{"class":"kicker"},["हस्तशिल्प"]],"\n",["h2",{"id":"crafts-h","class":"h2"},["Crafts made by hand"]],"\n",["sc-for",{"list":"{{crafts}}","as":"c","hint-placeholder-count":"4"},["\n",["article",{"class":"card reveal"},[["h3",{},["{{c.name}}"]],["p",{"class":"body"},["{{c.text}}"]]]],"\n"]],"\n"]],"\n",["figure",{"style":"margin: 0; position: sticky; top: 24px","class":"reveal"},[["div",{"class":"photo","style":"min-height: 620px"},[["img",{"src":"img/aipan.jpg","alt":"White Aipan patterns painted on a red-brown wall, half hidden by green leaves"},[]]]],["figcaption",{"class":"figcap"},["Aipan on a wall in Dehradun."]]]],"\n"]],"\n"]],"\n",["section",{"id":"languages","class":"band geru","aria-labelledby":"lang-h"},["\n",["div",{"class":"wrap split"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["हमारी बोली"]],"\n",["h2",{"id":"lang-h","class":"h2"},["Our languages"]],"\n",["p",{"class":"lede","style":"color: #FFF1E2"},["Garhwali, Kumaoni and Jaunsari are spoken in homes across the state, alongside smaller languages of the high valleys. Children in cities often understand them but no longer speak them. A language lives only as long as someone uses it."]],"\n"]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"style":"font-family: Martel, serif; font-size: 26px; font-weight: 800"},["Help us record them"]],"\n",["p",{"class":"lede","style":"color: #FFF1E2"},["Send a voice note of a folk song, a proverb, or your grandmother saying a blessing. We will publish it with the words written down."]],"\n",["div",{"class":"btns"},[["a",{"class":"btn gold","href":"Involved.html"},["Share a recording"]]]],"\n"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।"]],["a",{"href":"index.html"},["Back to home"]]]],"\n",["p",{"class":"credits"},["Photos from Wikimedia Commons, cropped: Chholiya by ArmouredCyborg; Kumaoni Thali by Joshital; Aipan wall art in Dehradun by Amrit Sufi (all CC BY-SA 4.0); Harela festival by Shivikaso (CC0); Munsyari Women in Traditional attire by 1v2a3i (CC BY-SA 4.0)."]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-nav">["\n",["header",{"style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n{{brand}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"6"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script>
+(function () {
+  var NavLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.current ?? 'home';
+const hi = this.props.lang === 'hi';
+const file = { home: 'index', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', involved: 'Involved' };
+const href = (id, h) => file[id] + (h ? '-hi' : '') + '.html';
+const items = [
+{ id: 'culture', en: 'Culture', hi: 'संस्कृति' },
+{ id: 'challenges', en: 'Challenges', hi: 'चुनौतियाँ' },
+{ id: 'jobs', en: 'Jobs', hi: 'रोज़गार' },
+{ id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
+{ id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
+{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
+];
+return {
+brand: 'Save Uttarakhand',
+donate: hi ? 'दान करें' : 'Donate',
+homeHref: href('home', hi),
+donateHref: href('projects', hi),
+enHref: href(cur, false),
+hiHref: href(cur, true),
+isEn: !hi,
+isHi: hi,
+links: items.map((i) => ({
+label: hi ? i.hi : i.en,
+href: href(i.id, hi),
+active: i.id === cur,
+inactive: i.id !== cur
+}))
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var PageLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+return {
+festivals: [
+{ when: 'Spring · first day of Chaitra', name: 'Phool Dei · फूलदेई', text: 'Children go door to door at dawn, leaving fresh flowers on every threshold and singing for a good year. Families give them rice, jaggery and blessings in return.' },
+{ when: 'Monsoon · Shravan', name: 'Harela · हरेला', text: 'Seeds are sown in small baskets nine days before, and the green shoots are placed on elders’ heads as a blessing. It is a festival of greenery, and of planting trees.' },
+{ when: 'Winter · Makar Sankranti', name: 'Ghughutiya · घुघुतिया', text: 'In Kumaon, children wear garlands of sweet fried dough shaped like birds and call the crows to come and eat, welcoming the birds back from the plains.' },
+{ when: 'Once in about twelve years', name: 'Nanda Devi Raj Jat · नंदा देवी राजजात', text: 'A long Himalayan pilgrimage that sends the goddess Nanda back to her husband’s home in the high mountains, the way a daughter is sent after a visit to her parents.' }
+],
+foods: [
+{ name: 'Mandua roti', text: 'Finger-millet roti, dark and filling, with ghee and gud.' },
+{ name: 'Jhangora kheer', text: 'Barnyard-millet kheer, the sweet of a hill celebration.' },
+{ name: 'Kafuli', text: 'A thick green curry of spinach and fenugreek, cooked in iron.' },
+{ name: 'Bhatt ki churkani', text: 'Black soybean curry, slow-cooked and smoky.' },
+{ name: 'Kandali saag', text: 'Stinging-nettle greens, picked carefully, cooked into comfort.' },
+{ name: 'Bal mithai', text: 'Almora’s brown fudge, rolled in white sugar balls.' }
+],
+crafts: [
+{ name: 'Aipan · ऐपण', text: 'Red earth and white rice paste, drawn by women on floors, walls and doorways for festivals and ceremonies. Each pattern has a meaning.' },
+{ name: 'Ringaal weaving', text: 'Baskets, mats and winnowing trays woven from a hill bamboo, still used in fields and kitchens.' },
+{ name: 'Likhai woodcarving', text: 'Carved doors and windows on old Kumaoni houses, made by craftsmen whose names are rarely written down.' },
+{ name: 'Copperware of Almora', text: 'Hand-beaten copper vessels made by traditional coppersmith families for water and worship.' }
+]
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var tree = JSON.parse(document.getElementById('su-tree').textContent);
+  var navTree = JSON.parse(document.getElementById('su-nav').textContent);
+  SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } });
+})();
+</script>
+</body>
+</html>

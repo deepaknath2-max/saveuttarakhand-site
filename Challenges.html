@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenges</title>
+<meta name="description" content="Six problems, told honestly, with what ordinary people can do about each one. None of this is hopeless. All of it needs us.">
+<link rel="canonical" href="https://saveuttarakhand.org/Challenges.html">
+<link rel="alternate" hreflang="en" href="https://saveuttarakhand.org/Challenges.html">
+<link rel="alternate" hreflang="hi" href="https://saveuttarakhand.org/Challenges-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://saveuttarakhand.org/Challenges.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Save Uttarakhand">
+<meta property="og:title" content="Challenges">
+<meta property="og:description" content="Six problems, told honestly, with what ordinary people can do about each one. None of this is hopeless. All of it needs us.">
+<meta property="og:url" content="https://saveuttarakhand.org/Challenges.html">
+<meta property="og:image" content="https://saveuttarakhand.org/img/joshimath.jpg">
+<meta name="theme-color" content="#0E2620">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&amp;family=Martel:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud and tender, like a letter home to the village
+   IDEA: a pahadi courtyard: Aipan drawn in rice paste on geru-red earth, slate, morning mist
+   PICTURE: real photos of the hills, full-bleed, with slow drifting mist and parallax
+   COLOUR and TYPE: geru #9C2F1F, rice white #FAF5EC, pine night #0E2620, haldi #E3A73B; Martel 800 + Mukta
+   LAYOUT: full-bleed photo bands alternating with paper sections, Aipan borders between */
+body{margin:0;background:#FAF5EC}
+.su{font-family:Mukta,system-ui,sans-serif;color:#1F1A16;background:#FAF5EC;font-size:17px;line-height:1.6;overflow-x:clip}
+.su *{box-sizing:border-box;min-width:0}
+.su a{color:#9C2F1F}
+.su h1,.su h2,.su h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+.su p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:clamp(56px,7vw,104px) 0}
+.paper{background:#FAF5EC}.night{background:#0E2620;color:#F3EEE4}.geru{background:#9C2F1F;color:#FFF7EC}
+.kicker{font-size:17px;font-weight:700;color:#9C2F1F}
+.night .kicker,.geru .kicker,.hero .kicker{color:#E3A73B}
+.lede{font-size:clamp(19px,1.6vw,21px);line-height:1.6;color:#4A3F36;max-width:720px}
+.night .lede{color:#CFDAD3}
+.h2{font-size:clamp(30px,3.6vw,46px)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.aipan{height:30px;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 15 L15 5 L30 15 L45 5 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='2'/%3E%3Cpath d='M0 15 L15 25 L30 15 L45 25 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='1' stroke-dasharray='2 3'/%3E%3Ccircle cx='15' cy='15' r='2.4' fill='%23FFF7EC'/%3E%3Ccircle cx='45' cy='15' r='2.4' fill='%23E3A73B'/%3E%3C/svg%3E") repeat-x center}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0E2620}
+.hero.short{min-height:min(70vh,560px)}
+.hero .bg{position:absolute;inset:-8% 0 0 0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,38,32,.15) 0%,rgba(14,38,32,.25) 40%,rgba(14,38,32,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vw,96px);padding-top:120px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:950px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero.short h1{font-size:clamp(36px,4.8vw,58px)}
+.hero .sub{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:720px;color:#F1EDE4;margin-top:16px}
+.hero .credit{position:absolute;right:14px;bottom:10px;z-index:3;font-size:13px;color:rgba(255,255,255,.75)}
+.mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.mist i{position:absolute;width:70%;height:45%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(8px);opacity:.55}
+.mist i:nth-child(1){left:-30%;top:38%;animation:drift 46s linear infinite}
+.mist i:nth-child(2){left:-60%;top:55%;animation:drift 62s linear infinite;animation-delay:-20s;opacity:.4}
+.mist i:nth-child(3){left:-40%;top:22%;width:50%;animation:drift 80s linear infinite;animation-delay:-45s;opacity:.3}
+.cue{display:inline-flex;margin-top:26px;width:30px;height:48px;border:2px solid rgba(255,255,255,.7);border-radius:20px;justify-content:center;padding-top:8px}
+.cue::before{content:"";width:4px;height:10px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)} }
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(230%)} }
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0} }
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;cursor:pointer}
+.su a.btn{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn:focus-visible,.su a:focus-visible{outline:3px solid #E3A73B;outline-offset:3px}
+.btn.geru{background:#9C2F1F}.su a.btn.gold,.btn.gold{background:#E3A73B;color:#1F1A16}
+.btn.ghost{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+.btn.pine{background:#0E2620}
+/* photo cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#2A3A33}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door{position:relative;display:flex;align-items:flex-end;min-height:380px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#2A3A33}
+.su a.door{color:#fff}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(14,38,32,.92) 100%)}
+.door .t{position:relative;z-index:2;padding:26px;display:flex;flex-direction:column;gap:6px}
+.door .hi{font-size:16px;font-weight:700;color:#E3A73B}
+.door h3{font-size:28px}
+.door p{font-size:16px;color:#E8E2D8}
+.door .go{font-weight:700;margin-top:6px}
+.door:hover img,.door:focus-visible img{transform:scale(1.07)}
+.card{background:#FFFDF8;border:1px solid #E7DDCC;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-size:23px}
+.card .tag{font-size:15px;font-weight:700;color:#9C2F1F}
+.card .body{font-size:16px;color:#4A3F36}
+.pcard{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E7DDCC;border-radius:24px;overflow:hidden}
+.pcard .photo{border-radius:0;height:240px}
+.pcard .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#FFF7EC;font-weight:700;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23FFF7EC' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23FFF7EC' fill-opacity='.5'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23FFF7EC' fill-opacity='.35'/%3E%3C/svg%3E")}
+.bar{height:10px;border-radius:999px;background:#EFE5D3;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#9C2F1F,#E3A73B)}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.split .photo{min-height:460px}
+.figcap{font-size:13px;color:#7A6E62;margin-top:8px}
+.night .figcap{color:#9FB2A8}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+.su a.chip{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* big numbers */
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.count{font-family:Martel,serif;font-weight:800;font-size:clamp(80px,12vw,160px);line-height:1;color:#E3A73B;counter-reset:n var(--n);animation:count 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.count::after{content:counter(n)}
+.count.c734{--to:734}.count.c186{--to:186}
+@keyframes count{from{--n:0}to{--n:var(--to)} }
+/* footer */
+.foot{background:#0E2620;color:#CFDAD3;font-size:15px}
+.foot .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+.foot strong{color:#fff;font-family:Martel,serif;font-size:20px}
+.foot a{color:#E3A73B}
+.foot .credits{font-size:13px;color:#9FB2A8;line-height:1.6}
+/* form */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:16px;font-weight:700}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border:1px solid #CDBFA8;border-radius:14px;background:#fff;color:#1F1A16;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #E3A73B;outline-offset:1px;border-color:#9C2F1F}
+/* motion on scroll, where the browser supports it */
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.hero .bg{animation:px linear both;animation-timeline:scroll();animation-range:0 900px}
+.count{animation:count linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.photo.slow img{animation:pan linear both;animation-timeline:view()}
+}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none} }
+@keyframes px{to{transform:translateY(16%)} }
+@keyframes pan{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)} }
+@media (prefers-reduced-motion:reduce){.su *,.su *::before,.su *::after{animation:none!important;transition:none!important}.count{--n:var(--to)} }
+@media (max-width:600px){.door{min-height:300px}.split .photo{min-height:300px}.hero .in{padding-top:90px} }
+</style>
+<style>#su-root{display:contents}</style>
+</head>
+<body>
+<div id="su-root">
+<div class="su">
+
+<header style="background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#9C2F1F"></circle><circle cx="19" cy="19" r="13" fill="none" stroke="#FFF7EC" stroke-width="1.2" stroke-dasharray="2 2.6"></circle><path d="M8 26 L15 15 L19 20 L23 14 L30 26 Z" fill="#FFF7EC"></path><circle cx="25.5" cy="11" r="2.2" fill="#E3A73B"></circle></svg>
+Save Uttarakhand</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+
+
+<a href="Culture.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Culture</a>
+
+<a href="Challenges.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B">Challenges</a>
+
+
+
+<a href="Jobs.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Jobs</a>
+
+
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Projects</a>
+
+
+<a href="Festivals.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Daily Status</a>
+
+
+<a href="Involved.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Get involved</a>
+
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="Language / भाषा" style="display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px">
+<span aria-current="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700">EN</span><a href="Challenges-hi.html" lang="hi" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">हिंदी</a>
+
+</div>
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700">Donate</a>
+</div>
+</nav>
+</header>
+
+<header class="hero short">
+<div class="bg"><img src="img/joshimath.jpg" alt="Joshimath town built in dense layers down a steep mountain slope, with bare ridges and snow peaks behind"/></div>
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="in"><div class="wrap">
+<p class="kicker">चुनौतियाँ</p>
+<h1>The hills are not broken. But they are under strain.</h1>
+<p class="sub">Six problems, told honestly, with what ordinary people can do about each one. None of this is hopeless. All of it needs us.</p>
+</div></div>
+<p class="credit">Joshimath, Chamoli</p>
+</header>
+<div class="aipan" aria-hidden="true"></div>
+<section class="band night" aria-labelledby="pal-h">
+<div class="wrap split">
+<div class="reveal"><p class="count c734" role="img" aria-label="734"></p><p class="lede" style="margin-top: 8px">villages left with no one living in them after 2011</p><figure class="photo" style="margin: 26px 0 0; min-height: 340px; border-radius: 20px"><img src="img/p-toughlife.jpg" alt="A hill woman carrying a huge bundle of dry fodder on her back at sunset"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">Those who stay carry more of the work.</figcaption></figure></div>
+<div class="stack reveal">
+<p class="kicker">पलायन</p>
+<h2 id="pal-h" class="h2">Palayan: the slow leaving</h2>
+<p class="lede">People don't leave because they stop loving the hills. They leave for a salary, a good school and a hospital within reach. Pauri district alone counted 186 such villages. Behind every number is a locked door, a dry field, and a grandparent waiting for a phone call.</p>
+<p class="figcap">Source: Uttarakhand Rural Development and Migration Commission report, December 2018.</p>
+</div>
+</div>
+</section>
+<section class="band paper" aria-labelledby="six-h">
+<div class="wrap stack">
+<p class="kicker">What the hills are facing</p>
+<h2 id="six-h" class="h2">Five more strains, and what we can do</h2>
+<div class="grid" style="margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))">
+<figure class="photo reveal" style="margin: 0; min-height: 360px"><img src="img/naula.jpg" alt="An old blue-painted stone naula, a covered spring, in Khola village"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">A naula in Khola village, Pauri Garhwal. Springs like this fed villages for centuries.</figcaption></figure>
+
+<article class="card reveal">
+<p class="tag">Every summer</p>
+<h3>Forest fires · वनाग्नि</h3>
+<p class="body">Dry chir pine needles carpet the slopes and catch fire easily. Fires burn oak forests, wildlife and the grass villages depend on, and leave the soil bare before the rains.</p>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 15px; font-weight: 700; color: #9C2F1F">What we can do</p>
+<p style="font-size: 15px; color: #3A3028">Support village fire lines and needle collection, and back local crews who clear the forest floor before the dry months.</p>
+</div>
+</article>
+
+<article class="card reveal">
+<p class="tag">Slowly, then suddenly</p>
+<h3>Drying springs · सूखते नौले-धारे</h3>
+<p class="body">Naulas and dharas, the stone-lined springs that watered villages for centuries, are running thin or drying as recharge areas are cleared and paved.</p>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 15px; font-weight: 700; color: #9C2F1F">What we can do</p>
+<p style="font-size: 15px; color: #3A3028">Restore spring catchments with trenches and native trees, and clean and repair old naulas with the village.</p>
+</div>
+</article>
+
+<article class="card reveal">
+<p class="tag">Every monsoon</p>
+<h3>Landslides and fragile building</h3>
+<p class="body">Roads and buildings cut into steep, young mountains weaken the slopes. Each monsoon brings landslides, blocked roads and cut-off villages.</p>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 15px; font-weight: 700; color: #9C2F1F">What we can do</p>
+<p style="font-size: 15px; color: #3A3028">Ask for safe construction rules to be followed, and fund drainage and retaining work that villages choose themselves.</p>
+</div>
+</article>
+
+<article class="card reveal">
+<p class="tag">In the fields</p>
+<h3>Empty terraces</h3>
+<p class="body">Once people leave, terraced fields go wild. Monkeys and wild boar then damage what remains, and the families who stay give up farming too.</p>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 15px; font-weight: 700; color: #9C2F1F">What we can do</p>
+<p style="font-size: 15px; color: #3A3028">Buy hill grains directly, support shared fencing, and help young farmers sell millets at a fair price.</p>
+</div>
+</article>
+
+<article class="card reveal">
+<p class="tag">Close to home</p>
+<h3>Schools and health care</h3>
+<p class="body">Small village schools lose teachers and students. A hospital can be hours away on a hill road, which is often the moment a family decides to move.</p>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px">
+<p style="font-size: 15px; font-weight: 700; color: #9C2F1F">What we can do</p>
+<p style="font-size: 15px; color: #3A3028">Fund libraries and learning kits, support tele-health camps, and mentor students preparing for exams.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+<section class="band" style="background: #F2E9DA" aria-labelledby="mem-h">
+<div class="wrap split">
+<figure style="margin: 0" class="reveal"><div class="photo slow" style="min-height: 480px"><img src="img/kedarnath.jpg" alt="Kedarnath temple in 2014, surrounded by boulders and flood debris, under snow-covered peaks"/></div><figcaption class="figcap">Kedarnath in 2014, a year after the floods. The boulders are still there.</figcaption></figure>
+<div class="stack reveal">
+<p class="kicker">हम याद रखते हैं</p>
+<h2 id="mem-h" class="h2">We remember</h2>
+<p class="lede">In June 2013, cloudbursts and floods swept through Kedarnath and the Mandakini valley, and thousands of lives were lost. In January 2023, cracks opened in the homes and roads of Joshimath as the ground beneath the town sank, and families had to leave.</p>
+<p class="lede">These were warnings. Building with the mountain, not against it, is how we honour them.</p>
+</div>
+</div>
+</section>
+<section class="band geru" aria-labelledby="cta-h">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between">
+<div class="stack reveal" style="flex: 1 1 520px"><h2 id="cta-h" class="h2">Problems are big. Our projects are small on purpose.</h2><p class="lede" style="color: #FFF1E2">One spring, one library, one family at a time, where we can show you every rupee.</p></div>
+<a class="btn gold" href="Projects.html">See the projects</a>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<div class="row"><strong>Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।</strong><a href="index.html">Back to home</a></div>
+<p class="credits">Photos from Wikimedia Commons, cropped: Panoramic view of Joshimath by Rohanshah657; Naula in Khola village by RachnaChaudhary1; Kedarnath Temple in 2014 by Kiranmadhu.e; Tough life by Digvijay singh janoti (all CC BY-SA 4.0).</p>
+</div>
+</footer>
+</div>
+</div>
+<script src="assets/preact.min.js"></script>
+<script src="assets/su-runtime.js"></script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"challenges","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/joshimath.jpg","alt":"Joshimath town built in dense layers down a steep mountain slope, with bare ridges and snow peaks behind"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["चुनौतियाँ"]],"\n",["h1",{},["The hills are not broken. But they are under strain."]],"\n",["p",{"class":"sub"},["Six problems, told honestly, with what ordinary people can do about each one. None of this is hopeless. All of it needs us."]],"\n"]]]],"\n",["p",{"class":"credit"},["Joshimath, Chamoli"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"class":"band night","aria-labelledby":"pal-h"},["\n",["div",{"class":"wrap split"},["\n",["div",{"class":"reveal"},[["p",{"class":"count c734","role":"img","aria-label":"734"},[]],["p",{"class":"lede","style":"margin-top: 8px"},["villages left with no one living in them after 2011"]],["figure",{"class":"photo","style":"margin: 26px 0 0; min-height: 340px; border-radius: 20px"},[["img",{"src":"img/p-toughlife.jpg","alt":"A hill woman carrying a huge bundle of dry fodder on her back at sunset"},[]],["figcaption",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px"},["Those who stay carry more of the work."]]]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["पलायन"]],"\n",["h2",{"id":"pal-h","class":"h2"},["Palayan: the slow leaving"]],"\n",["p",{"class":"lede"},["People don't leave because they stop loving the hills. They leave for a salary, a good school and a hospital within reach. Pauri district alone counted 186 such villages. Behind every number is a locked door, a dry field, and a grandparent waiting for a phone call."]],"\n",["p",{"class":"figcap"},["Source: Uttarakhand Rural Development and Migration Commission report, December 2018."]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band paper","aria-labelledby":"six-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["What the hills are facing"]],"\n",["h2",{"id":"six-h","class":"h2"},["Five more strains, and what we can do"]],"\n",["div",{"class":"grid","style":"margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))"},["\n",["figure",{"class":"photo reveal","style":"margin: 0; min-height: 360px"},[["img",{"src":"img/naula.jpg","alt":"An old blue-painted stone naula, a covered spring, in Khola village"},[]],["figcaption",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px"},["A naula in Khola village, Pauri Garhwal. Springs like this fed villages for centuries."]]]],"\n",["sc-for",{"list":"{{issues}}","as":"i","hint-placeholder-count":"5"},["\n",["article",{"class":"card reveal"},["\n",["p",{"class":"tag"},["{{i.tag}}"]],"\n",["h3",{},["{{i.name}}"]],"\n",["p",{"class":"body"},["{{i.text}}"]],"\n",["div",{"style":"margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F4ECDD; display: flex; flex-direction: column; gap: 4px"},["\n",["p",{"style":"font-size: 15px; font-weight: 700; color: #9C2F1F"},["What we can do"]],"\n",["p",{"style":"font-size: 15px; color: #3A3028"},["{{i.act}}"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band","style":"background: #F2E9DA","aria-labelledby":"mem-h"},["\n",["div",{"class":"wrap split"},["\n",["figure",{"style":"margin: 0","class":"reveal"},[["div",{"class":"photo slow","style":"min-height: 480px"},[["img",{"src":"img/kedarnath.jpg","alt":"Kedarnath temple in 2014, surrounded by boulders and flood debris, under snow-covered peaks"},[]]]],["figcaption",{"class":"figcap"},["Kedarnath in 2014, a year after the floods. The boulders are still there."]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["हम याद रखते हैं"]],"\n",["h2",{"id":"mem-h","class":"h2"},["We remember"]],"\n",["p",{"class":"lede"},["In June 2013, cloudbursts and floods swept through Kedarnath and the Mandakini valley, and thousands of lives were lost. In January 2023, cracks opened in the homes and roads of Joshimath as the ground beneath the town sank, and families had to leave."]],"\n",["p",{"class":"lede"},["These were warnings. Building with the mountain, not against it, is how we honour them."]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band geru","aria-labelledby":"cta-h"},["\n",["div",{"class":"wrap","style":"display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between"},["\n",["div",{"class":"stack reveal","style":"flex: 1 1 520px"},[["h2",{"id":"cta-h","class":"h2"},["Problems are big. Our projects are small on purpose."]],["p",{"class":"lede","style":"color: #FFF1E2"},["One spring, one library, one family at a time, where we can show you every rupee."]]]],"\n",["a",{"class":"btn gold","href":"Projects.html"},["See the projects"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।"]],["a",{"href":"index.html"},["Back to home"]]]],"\n",["p",{"class":"credits"},["Photos from Wikimedia Commons, cropped: Panoramic view of Joshimath by Rohanshah657; Naula in Khola village by RachnaChaudhary1; Kedarnath Temple in 2014 by Kiranmadhu.e; Tough life by Digvijay singh janoti (all CC BY-SA 4.0)."]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-nav">["\n",["header",{"style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n{{brand}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"6"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script>
+(function () {
+  var NavLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.current ?? 'home';
+const hi = this.props.lang === 'hi';
+const file = { home: 'index', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', involved: 'Involved' };
+const href = (id, h) => file[id] + (h ? '-hi' : '') + '.html';
+const items = [
+{ id: 'culture', en: 'Culture', hi: 'संस्कृति' },
+{ id: 'challenges', en: 'Challenges', hi: 'चुनौतियाँ' },
+{ id: 'jobs', en: 'Jobs', hi: 'रोज़गार' },
+{ id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
+{ id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
+{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
+];
+return {
+brand: 'Save Uttarakhand',
+donate: hi ? 'दान करें' : 'Donate',
+homeHref: href('home', hi),
+donateHref: href('projects', hi),
+enHref: href(cur, false),
+hiHref: href(cur, true),
+isEn: !hi,
+isHi: hi,
+links: items.map((i) => ({
+label: hi ? i.hi : i.en,
+href: href(i.id, hi),
+active: i.id === cur,
+inactive: i.id !== cur
+}))
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var PageLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+return {
+issues: [
+{ tag: 'Every summer', name: 'Forest fires · वनाग्नि', text: 'Dry chir pine needles carpet the slopes and catch fire easily. Fires burn oak forests, wildlife and the grass villages depend on, and leave the soil bare before the rains.', act: 'Support village fire lines and needle collection, and back local crews who clear the forest floor before the dry months.' },
+{ tag: 'Slowly, then suddenly', name: 'Drying springs · सूखते नौले-धारे', text: 'Naulas and dharas, the stone-lined springs that watered villages for centuries, are running thin or drying as recharge areas are cleared and paved.', act: 'Restore spring catchments with trenches and native trees, and clean and repair old naulas with the village.' },
+{ tag: 'Every monsoon', name: 'Landslides and fragile building', text: 'Roads and buildings cut into steep, young mountains weaken the slopes. Each monsoon brings landslides, blocked roads and cut-off villages.', act: 'Ask for safe construction rules to be followed, and fund drainage and retaining work that villages choose themselves.' },
+{ tag: 'In the fields', name: 'Empty terraces', text: 'Once people leave, terraced fields go wild. Monkeys and wild boar then damage what remains, and the families who stay give up farming too.', act: 'Buy hill grains directly, support shared fencing, and help young farmers sell millets at a fair price.' },
+{ tag: 'Close to home', name: 'Schools and health care', text: 'Small village schools lose teachers and students. A hospital can be hours away on a hill road, which is often the moment a family decides to move.', act: 'Fund libraries and learning kits, support tele-health camps, and mentor students preparing for exams.' }
+]
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var tree = JSON.parse(document.getElementById('su-tree').textContent);
+  var navTree = JSON.parse(document.getElementById('su-nav').textContent);
+  SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } });
+})();
+</script>
+</body>
+</html>

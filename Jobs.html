@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs and livelihoods</title>
+<meta name="description" content="Real ways people earn in the hills today, the government support that exists, and a job board for openings close to home.">
+<link rel="canonical" href="https://saveuttarakhand.org/Jobs.html">
+<link rel="alternate" hreflang="en" href="https://saveuttarakhand.org/Jobs.html">
+<link rel="alternate" hreflang="hi" href="https://saveuttarakhand.org/Jobs-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://saveuttarakhand.org/Jobs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Save Uttarakhand">
+<meta property="og:title" content="Jobs and livelihoods">
+<meta property="og:description" content="Real ways people earn in the hills today, the government support that exists, and a job board for openings close to home.">
+<meta property="og:url" content="https://saveuttarakhand.org/Jobs.html">
+<meta property="og:image" content="https://saveuttarakhand.org/img/isoti.jpg">
+<meta name="theme-color" content="#0E2620">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&amp;family=Martel:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud and tender, like a letter home to the village
+   IDEA: a pahadi courtyard: Aipan drawn in rice paste on geru-red earth, slate, morning mist
+   PICTURE: real photos of the hills, full-bleed, with slow drifting mist and parallax
+   COLOUR and TYPE: geru #9C2F1F, rice white #FAF5EC, pine night #0E2620, haldi #E3A73B; Martel 800 + Mukta
+   LAYOUT: full-bleed photo bands alternating with paper sections, Aipan borders between */
+body{margin:0;background:#FAF5EC}
+.su{font-family:Mukta,system-ui,sans-serif;color:#1F1A16;background:#FAF5EC;font-size:17px;line-height:1.6;overflow-x:clip}
+.su *{box-sizing:border-box;min-width:0}
+.su a{color:#9C2F1F}
+.su h1,.su h2,.su h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+.su p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:clamp(56px,7vw,104px) 0}
+.paper{background:#FAF5EC}.night{background:#0E2620;color:#F3EEE4}.geru{background:#9C2F1F;color:#FFF7EC}
+.kicker{font-size:17px;font-weight:700;color:#9C2F1F}
+.night .kicker,.geru .kicker,.hero .kicker{color:#E3A73B}
+.lede{font-size:clamp(19px,1.6vw,21px);line-height:1.6;color:#4A3F36;max-width:720px}
+.night .lede{color:#CFDAD3}
+.h2{font-size:clamp(30px,3.6vw,46px)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.aipan{height:30px;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 15 L15 5 L30 15 L45 5 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='2'/%3E%3Cpath d='M0 15 L15 25 L30 15 L45 25 L60 15' fill='none' stroke='%23FFF7EC' stroke-width='1' stroke-dasharray='2 3'/%3E%3Ccircle cx='15' cy='15' r='2.4' fill='%23FFF7EC'/%3E%3Ccircle cx='45' cy='15' r='2.4' fill='%23E3A73B'/%3E%3C/svg%3E") repeat-x center}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0E2620}
+.hero.short{min-height:min(70vh,560px)}
+.hero .bg{position:absolute;inset:-8% 0 0 0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,38,32,.15) 0%,rgba(14,38,32,.25) 40%,rgba(14,38,32,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vw,96px);padding-top:120px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:950px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero.short h1{font-size:clamp(36px,4.8vw,58px)}
+.hero .sub{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:720px;color:#F1EDE4;margin-top:16px}
+.hero .credit{position:absolute;right:14px;bottom:10px;z-index:3;font-size:13px;color:rgba(255,255,255,.75)}
+.mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.mist i{position:absolute;width:70%;height:45%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(8px);opacity:.55}
+.mist i:nth-child(1){left:-30%;top:38%;animation:drift 46s linear infinite}
+.mist i:nth-child(2){left:-60%;top:55%;animation:drift 62s linear infinite;animation-delay:-20s;opacity:.4}
+.mist i:nth-child(3){left:-40%;top:22%;width:50%;animation:drift 80s linear infinite;animation-delay:-45s;opacity:.3}
+.cue{display:inline-flex;margin-top:26px;width:30px;height:48px;border:2px solid rgba(255,255,255,.7);border-radius:20px;justify-content:center;padding-top:8px}
+.cue::before{content:"";width:4px;height:10px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)} }
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(230%)} }
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0} }
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;cursor:pointer}
+.su a.btn{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn:focus-visible,.su a:focus-visible{outline:3px solid #E3A73B;outline-offset:3px}
+.btn.geru{background:#9C2F1F}.su a.btn.gold,.btn.gold{background:#E3A73B;color:#1F1A16}
+.btn.ghost{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+.btn.pine{background:#0E2620}
+/* photo cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#2A3A33}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door{position:relative;display:flex;align-items:flex-end;min-height:380px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#2A3A33}
+.su a.door{color:#fff}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(14,38,32,.92) 100%)}
+.door .t{position:relative;z-index:2;padding:26px;display:flex;flex-direction:column;gap:6px}
+.door .hi{font-size:16px;font-weight:700;color:#E3A73B}
+.door h3{font-size:28px}
+.door p{font-size:16px;color:#E8E2D8}
+.door .go{font-weight:700;margin-top:6px}
+.door:hover img,.door:focus-visible img{transform:scale(1.07)}
+.card{background:#FFFDF8;border:1px solid #E7DDCC;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-size:23px}
+.card .tag{font-size:15px;font-weight:700;color:#9C2F1F}
+.card .body{font-size:16px;color:#4A3F36}
+.pcard{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E7DDCC;border-radius:24px;overflow:hidden}
+.pcard .photo{border-radius:0;height:240px}
+.pcard .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#FFF7EC;font-weight:700;background:#9C2F1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23FFF7EC' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23FFF7EC' fill-opacity='.5'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23FFF7EC' fill-opacity='.35'/%3E%3C/svg%3E")}
+.bar{height:10px;border-radius:999px;background:#EFE5D3;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#9C2F1F,#E3A73B)}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.split .photo{min-height:460px}
+.figcap{font-size:13px;color:#7A6E62;margin-top:8px}
+.night .figcap{color:#9FB2A8}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+.su a.chip{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* big numbers */
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.count{font-family:Martel,serif;font-weight:800;font-size:clamp(80px,12vw,160px);line-height:1;color:#E3A73B;counter-reset:n var(--n);animation:count 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.count::after{content:counter(n)}
+.count.c734{--to:734}.count.c186{--to:186}
+@keyframes count{from{--n:0}to{--n:var(--to)} }
+/* footer */
+.foot{background:#0E2620;color:#CFDAD3;font-size:15px}
+.foot .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+.foot strong{color:#fff;font-family:Martel,serif;font-size:20px}
+.foot a{color:#E3A73B}
+.foot .credits{font-size:13px;color:#9FB2A8;line-height:1.6}
+/* form */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:16px;font-weight:700}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border:1px solid #CDBFA8;border-radius:14px;background:#fff;color:#1F1A16;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #E3A73B;outline-offset:1px;border-color:#9C2F1F}
+/* motion on scroll, where the browser supports it */
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.hero .bg{animation:px linear both;animation-timeline:scroll();animation-range:0 900px}
+.count{animation:count linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.photo.slow img{animation:pan linear both;animation-timeline:view()}
+}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none} }
+@keyframes px{to{transform:translateY(16%)} }
+@keyframes pan{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)} }
+@media (prefers-reduced-motion:reduce){.su *,.su *::before,.su *::after{animation:none!important;transition:none!important}.count{--n:var(--to)} }
+@media (max-width:600px){.door{min-height:300px}.split .photo{min-height:300px}.hero .in{padding-top:90px} }
+</style>
+<style>#su-root{display:contents}</style>
+</head>
+<body>
+<div id="su-root">
+<div class="su">
+
+<header style="background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#9C2F1F"></circle><circle cx="19" cy="19" r="13" fill="none" stroke="#FFF7EC" stroke-width="1.2" stroke-dasharray="2 2.6"></circle><path d="M8 26 L15 15 L19 20 L23 14 L30 26 Z" fill="#FFF7EC"></path><circle cx="25.5" cy="11" r="2.2" fill="#E3A73B"></circle></svg>
+Save Uttarakhand</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+
+
+<a href="Culture.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Culture</a>
+
+
+<a href="Challenges.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Challenges</a>
+
+<a href="Jobs.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B">Jobs</a>
+
+
+
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Projects</a>
+
+
+<a href="Festivals.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Daily Status</a>
+
+
+<a href="Involved.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Get involved</a>
+
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="Language / भाषा" style="display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px">
+<span aria-current="true" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700">EN</span><a href="Jobs-hi.html" lang="hi" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">हिंदी</a>
+
+</div>
+<a href="Projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700">Donate</a>
+</div>
+</nav>
+</header>
+
+<header class="hero short">
+<div class="bg"><img src="img/isoti.jpg" alt="Terraced green fields and scattered houses of Isoti village in Pauri Garhwal"/></div>
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="in"><div class="wrap">
+<p class="kicker">रोज़गार</p>
+<h1>Staying should not mean giving up a good living.</h1>
+<p class="sub">Real ways people earn in the hills today, the government support that exists, and a job board for openings close to home.</p>
+</div></div>
+<p class="credit">Isoti, Pauri Garhwal</p>
+</header>
+<div class="aipan" aria-hidden="true"></div>
+<section class="band paper" aria-labelledby="home-h">
+<div class="wrap split">
+<div class="stack reveal">
+<p class="kicker">Spotlight · होमस्टे</p>
+<h2 id="home-h" class="h2">Turn the family house into a homestay</h2>
+<p class="lede">An empty ancestral house can earn again. Travellers want a real hill home, local food and a host who knows the trails. The state's Deen Dayal Upadhyaya Grah Aawas (homestay) scheme helps with the cost of fixing it up.</p>
+</div>
+<div class="stack reveal">
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr))">
+<div class="card" style="background: #0E2620; color: #F3EEE4; border: 0"><p style="font-family: Martel, serif; font-weight: 800; font-size: 54px; line-height: 1; color: #E3A73B">33%</p><p style="font-size: 16px; color: #CFDAD3">capital subsidy in hill areas, up to ₹10 lakh</p></div>
+<div class="card" style="background: #9C2F1F; color: #FFF7EC; border: 0"><p style="font-family: Martel, serif; font-weight: 800; font-size: 54px; line-height: 1; color: #FFE2B0">50%</p><p style="font-size: 16px; color: #FFE9D6">of loan interest, up to ₹1.5 lakh a year for 5 years</p></div>
+</div>
+<p class="figcap" style="font-size: 14px">Plains areas get 25% (up to ₹7.5 lakh) and up to ₹1 lakh a year. Figures as reported in September 2024; check current terms with the district tourism office before applying.</p>
+</div>
+</div>
+</section>
+<section class="band" style="background: #F2E9DA" aria-labelledby="ways-h">
+<div class="wrap stack">
+<p class="kicker">Ways people earn in the hills</p>
+<h2 id="ways-h" class="h2">From mandua fields to a laptop on the porch</h2>
+<div class="grid" style="margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))">
+<figure class="photo reveal" style="margin: 0; min-height: 340px"><img src="img/p-winnow.jpg" alt="A woman winnowing grain with a basket held above her head, terraced fields behind"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">Hill grains like red rice and mandua now find buyers in cities.</figcaption></figure>
+<figure class="photo reveal" style="margin: 0; min-height: 340px"><img src="img/p-rope.jpg" alt="Villagers twisting dry grass into rope on a slope above a hill village"/><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px">Grass rope made by hand in Gangnani, Uttarkashi. Old skills can still earn.</figcaption></figure>
+
+<article class="card reveal"><h3>Millets and hill produce</h3><p class="body">Mandua, jhangora, rajma, pahadi dal and wild honey sell at a premium in cities when they reach buyers directly.</p><p style="margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F">Start with: a village producer group and an online store</p></article>
+
+<article class="card reveal"><h3>Fruit and horticulture</h3><p class="body">Apples, kiwi, malta, walnuts and mushrooms grow well at the right altitude, and processing into jams and juices keeps more money in the village.</p><p style="margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F">Start with: the district horticulture office</p></article>
+
+<article class="card reveal"><h3>Trekking and tourism</h3><p class="body">Guides, porters, cooks and drivers who know the routes are in demand on popular treks and pilgrim trails every season.</p><p style="margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F">Start with: a certified guide or mountaineering course</p></article>
+
+<article class="card reveal"><h3>Crafts that travel</h3><p class="body">Aipan art, ringaal products, woollens and copperware find buyers far beyond the hills when design and packaging meet modern taste.</p><p style="margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F">Start with: a craft cluster and a good photographer</p></article>
+
+<article class="card reveal"><h3>Work from the hills</h3><p class="body">With a reliable connection, designers, coders, writers and accountants can earn a city salary while living near family.</p><p style="margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F">Start with: towns with good broadband and a co-working space</p></article>
+
+</div>
+</div>
+</section>
+<section class="band paper" aria-labelledby="board-h">
+<div class="wrap stack">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between">
+<h2 id="board-h" class="h2">Job board · पहाड़ में नौकरी</h2>
+</div>
+<div class="stack" style="gap: 10px; margin-top: 8px">
+<div class="card" style="padding: 20px 24px"><p style="font-size: 18px">No openings are listed yet. If you know of a job in the hills, we would love to hear about it once sign-ups open.</p></div>
+</div>
+</div>
+</section>
+<section class="band night" aria-labelledby="mentor-h">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between">
+<div class="stack reveal" style="flex: 1 1 520px"><h2 id="mentor-h" class="h2">Already working in a city? Mentor someone back home.</h2><p class="lede">One video call a month with a student from your district can change what they think is possible.</p></div>
+<a class="btn gold" href="Involved.html">Become a mentor</a>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<div class="row"><strong>Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।</strong><a href="index.html">Back to home</a></div>
+<p class="credits">Photos from Wikimedia Commons, cropped: Isoti Village in Pauri Garhwal by Botsaroj; Rice winnowing, Uttarakhand by Yann; Grass rope making by Schwiki (all CC BY-SA 4.0).</p>
+</div>
+</footer>
+</div>
+</div>
+<script src="assets/preact.min.js"></script>
+<script src="assets/su-runtime.js"></script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"jobs","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/isoti.jpg","alt":"Terraced green fields and scattered houses of Isoti village in Pauri Garhwal"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["रोज़गार"]],"\n",["h1",{},["Staying should not mean giving up a good living."]],"\n",["p",{"class":"sub"},["Real ways people earn in the hills today, the government support that exists, and a job board for openings close to home."]],"\n"]]]],"\n",["p",{"class":"credit"},["Isoti, Pauri Garhwal"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"class":"band paper","aria-labelledby":"home-h"},["\n",["div",{"class":"wrap split"},["\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker"},["Spotlight · होमस्टे"]],"\n",["h2",{"id":"home-h","class":"h2"},["Turn the family house into a homestay"]],"\n",["p",{"class":"lede"},["An empty ancestral house can earn again. Travellers want a real hill home, local food and a host who knows the trails. The state's Deen Dayal Upadhyaya Grah Aawas (homestay) scheme helps with the cost of fixing it up."]],"\n"]],"\n",["div",{"class":"stack reveal"},["\n",["div",{"class":"grid","style":"grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr))"},["\n",["div",{"class":"card","style":"background: #0E2620; color: #F3EEE4; border: 0"},[["p",{"style":"font-family: Martel, serif; font-weight: 800; font-size: 54px; line-height: 1; color: #E3A73B"},["33%"]],["p",{"style":"font-size: 16px; color: #CFDAD3"},["capital subsidy in hill areas, up to ₹10 lakh"]]]],"\n",["div",{"class":"card","style":"background: #9C2F1F; color: #FFF7EC; border: 0"},[["p",{"style":"font-family: Martel, serif; font-weight: 800; font-size: 54px; line-height: 1; color: #FFE2B0"},["50%"]],["p",{"style":"font-size: 16px; color: #FFE9D6"},["of loan interest, up to ₹1.5 lakh a year for 5 years"]]]],"\n"]],"\n",["p",{"class":"figcap","style":"font-size: 14px"},["Plains areas get 25% (up to ₹7.5 lakh) and up to ₹1 lakh a year. Figures as reported in September 2024; check current terms with the district tourism office before applying."]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band","style":"background: #F2E9DA","aria-labelledby":"ways-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["Ways people earn in the hills"]],"\n",["h2",{"id":"ways-h","class":"h2"},["From mandua fields to a laptop on the porch"]],"\n",["div",{"class":"grid","style":"margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))"},["\n",["figure",{"class":"photo reveal","style":"margin: 0; min-height: 340px"},[["img",{"src":"img/p-winnow.jpg","alt":"A woman winnowing grain with a basket held above her head, terraced fields behind"},[]],["figcaption",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px"},["Hill grains like red rice and mandua now find buyers in cities."]]]],"\n",["figure",{"class":"photo reveal","style":"margin: 0; min-height: 340px"},[["img",{"src":"img/p-rope.jpg","alt":"Villagers twisting dry grass into rope on a slope above a hill village"},[]],["figcaption",{"style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(180deg, transparent, rgba(14,38,32,.9)); color: #fff; font-size: 15px"},["Grass rope made by hand in Gangnani, Uttarkashi. Old skills can still earn."]]]],"\n",["sc-for",{"list":"{{ways}}","as":"w","hint-placeholder-count":"5"},["\n",["article",{"class":"card reveal"},[["h3",{},["{{w.name}}"]],["p",{"class":"body"},["{{w.text}}"]],["p",{"style":"margin-top: auto; font-size: 15px; font-weight: 700; color: #9C2F1F"},["{{w.start}}"]]]],"\n"]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band paper","aria-labelledby":"board-h"},["\n",["div",{"class":"wrap stack"},["\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between"},["\n",["h2",{"id":"board-h","class":"h2"},["Job board · पहाड़ में नौकरी"]],"\n"]],"\n",["div",{"class":"stack","style":"gap: 10px; margin-top: 8px"},["\n",["div",{"class":"card","style":"padding: 20px 24px"},[["p",{"style":"font-size: 18px"},["No openings are listed yet. If you know of a job in the hills, we would love to hear about it once sign-ups open."]]]],"\n"]],"\n"]],"\n"]],"\n",["section",{"class":"band night","aria-labelledby":"mentor-h"},["\n",["div",{"class":"wrap","style":"display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between"},["\n",["div",{"class":"stack reveal","style":"flex: 1 1 520px"},[["h2",{"id":"mentor-h","class":"h2"},["Already working in a city? Mentor someone back home."]],["p",{"class":"lede"},["One video call a month with a student from your district can change what they think is possible."]]]],"\n",["a",{"class":"btn gold","href":"Involved.html"},["Become a mentor"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।"]],["a",{"href":"index.html"},["Back to home"]]]],"\n",["p",{"class":"credits"},["Photos from Wikimedia Commons, cropped: Isoti Village in Pauri Garhwal by Botsaroj; Rice winnowing, Uttarakhand by Yann; Grass rope making by Schwiki (all CC BY-SA 4.0)."]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-nav">["\n",["header",{"style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n{{brand}}"]],"\n",["div",{"style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"6"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script>
+(function () {
+  var NavLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.current ?? 'home';
+const hi = this.props.lang === 'hi';
+const file = { home: 'index', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', involved: 'Involved' };
+const href = (id, h) => file[id] + (h ? '-hi' : '') + '.html';
+const items = [
+{ id: 'culture', en: 'Culture', hi: 'संस्कृति' },
+{ id: 'challenges', en: 'Challenges', hi: 'चुनौतियाँ' },
+{ id: 'jobs', en: 'Jobs', hi: 'रोज़गार' },
+{ id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
+{ id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
+{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
+];
+return {
+brand: 'Save Uttarakhand',
+donate: hi ? 'दान करें' : 'Donate',
+homeHref: href('home', hi),
+donateHref: href('projects', hi),
+enHref: href(cur, false),
+hiHref: href(cur, true),
+isEn: !hi,
+isHi: hi,
+links: items.map((i) => ({
+label: hi ? i.hi : i.en,
+href: href(i.id, hi),
+active: i.id === cur,
+inactive: i.id !== cur
+}))
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var PageLogic = (function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+return {
+ways: [
+{ name: 'Millets and hill produce', text: 'Mandua, jhangora, rajma, pahadi dal and wild honey sell at a premium in cities when they reach buyers directly.', start: 'Start with: a village producer group and an online store' },
+{ name: 'Fruit and horticulture', text: 'Apples, kiwi, malta, walnuts and mushrooms grow well at the right altitude, and processing into jams and juices keeps more money in the village.', start: 'Start with: the district horticulture office' },
+{ name: 'Trekking and tourism', text: 'Guides, porters, cooks and drivers who know the routes are in demand on popular treks and pilgrim trails every season.', start: 'Start with: a certified guide or mountaineering course' },
+{ name: 'Crafts that travel', text: 'Aipan art, ringaal products, woollens and copperware find buyers far beyond the hills when design and packaging meet modern taste.', start: 'Start with: a craft cluster and a good photographer' },
+{ name: 'Work from the hills', text: 'With a reliable connection, designers, coders, writers and accountants can earn a city salary while living near family.', start: 'Start with: towns with good broadband and a co-working space' }
+],
+jobs: []
+};
+}
+}
+
+  ;return Component; })(SU.DCLogic);
+  var tree = JSON.parse(document.getElementById('su-tree').textContent);
+  var navTree = JSON.parse(document.getElementById('su-nav').textContent);
+  SU.boot({ tree: tree, Logic: PageLogic }, { Nav: { tree: navTree, Logic: NavLogic } });
+})();
+</script>
+</body>
+</html>
