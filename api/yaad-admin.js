@@ -1,5 +1,6 @@
 // Approval desk for the memory wall. Every call needs the YAAD_ADMIN_KEY password in the x-yaad-key header.
 import { list, del } from '@vercel/blob';
+import { aiReady } from './_ai.js';
 import { json, ready, adminOk, adminWant, readJson, readWall, writeWall, body, publicItem, PENDING, MEDIA } from './_yaad.js';
 
 const off = () => json({ error: 'off', blob: ready(), key: !!process.env.YAAD_ADMIN_KEY }, 503);
@@ -24,7 +25,7 @@ export async function GET(request) {
     const old = media.blobs.filter((b) => !used.has(b.url) && Date.now() - new Date(b.uploadedAt).getTime() > 86400000).map((b) => b.url);
     if (old.length) { await del(old); tidied = old.length; }
   } catch (e) { /* tidying is optional */ }
-  return json({ pending, wall: wall.items, tidied });
+  return json({ pending, wall: wall.items, tidied, ai: aiReady() });
 }
 
 export async function POST(request) {

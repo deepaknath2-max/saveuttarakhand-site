@@ -756,7 +756,8 @@ media = up && up.url ? up.url : '';
 }
 const webEl = document.getElementById('m-web');
 const r = await fetch('/api/yaadein', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: m.id, d: m.d, village: m.village, name: m.name, text: m.text, lang: LANG, media, website: webEl ? webEl.value : '' }) });
-this.setShare(id, r.ok ? 'sent' : (r.status === 503 ? 'off' : 'fail'));
+let live = false; if (r.ok) { try { live = !!(await r.json()).live; } catch (e) { /* older reply */ } }
+this.setShare(id, r.ok ? (live ? 'live' : 'sent') : (r.status === 503 ? 'off' : 'fail'));
 } catch (e) { this.setShare(id, 'fail'); }
 }
 resetPicker() { try { const el = document.getElementById('m-media'); if (el) el.value = ''; } catch (e) { /* ignore */ } }
@@ -812,7 +813,7 @@ const resultTitle = t['res' + lvl];
 const quizLink = SITE + '#quiz';
 const memAll = SEED.map((m) => ({ id: m.id, d: m.d, place: m[L][0], text: m[L][1], who: t.mExample, mine: false, img: m.img ? 'img/' + m.img + '.jpg' : '', vid: '', alt: m.img ? SEED_ALT[m.img][L] : '' }));
 const pubCids = {}; st.pub.forEach((p) => { pubCids[p.cid] = 1; });
-const mine = st.mine.map((m) => ({ id: m.id, d: m.d, place: m.village + ', ' + dist[m.d], text: m.text, who: (m.name || t.mYouW) + ' · ' + this.ago(m.at, t), mine: true, img: m.kind === 'img' ? m.url : '', vid: m.kind === 'video' ? m.url : '', alt: fill(t.mMediaAlt, { place: m.village }), remove: () => this.removeMemory(m.id), status: m.share === 'sending' ? t.mSending : (m.share === 'sent' ? (pubCids[m.id] ? t.mLive : t.mSent) : (m.share === 'fail' ? t.mShareFail : (m.share === 'off' ? t.mShareOff : ''))), canRetry: m.share === 'fail' || (!!st.wallOn && !m.share), retryLbl: m.share === 'fail' ? t.mRetry : t.mShareBtn, retry: () => this.shareMemory(m.id) }));
+const mine = st.mine.map((m) => ({ id: m.id, d: m.d, place: m.village + ', ' + dist[m.d], text: m.text, who: (m.name || t.mYouW) + ' · ' + this.ago(m.at, t), mine: true, img: m.kind === 'img' ? m.url : '', vid: m.kind === 'video' ? m.url : '', alt: fill(t.mMediaAlt, { place: m.village }), remove: () => this.removeMemory(m.id), status: m.share === 'sending' ? t.mSending : m.share === 'live' ? t.mLive : (m.share === 'sent' ? (pubCids[m.id] ? t.mLive : t.mSent) : (m.share === 'fail' ? t.mShareFail : (m.share === 'off' ? t.mShareOff : ''))), canRetry: m.share === 'fail' || (!!st.wallOn && !m.share), retryLbl: m.share === 'fail' ? t.mRetry : t.mShareBtn, retry: () => this.shareMemory(m.id) }));
 const mineIds = {}; st.mine.forEach((m) => { mineIds[m.id] = 1; });
 const pubItems = st.pub.filter((p) => !mineIds[p.cid]).map((p) => ({ id: p.id, d: p.d, place: p.village + ', ' + dist[p.d], text: p.text, who: p.name || t.mVisitor, mine: false, img: p.kind === 'img' ? p.media : '', vid: p.kind === 'video' ? p.media : '', alt: fill(t.mMediaAlt, { place: p.village }) }));
 const all = mine.slice().reverse().concat(pubItems, memAll);

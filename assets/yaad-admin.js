@@ -17,6 +17,8 @@
     c.appendChild(el('p', 'place', p.village + ', ' + (DIST[p.d] || '')));
     c.appendChild(el('p', '', p.text));
     c.appendChild(el('p', 'who', (p.name || 'No name') + ' · ' + new Date(p.at).toLocaleString('en-IN')));
+    if (p.aiWhy) c.appendChild(el('p', 'muted', p.aiWhy));
+    if (p.ai) c.appendChild(el('p', 'muted', 'AI ne apne aap approve kiya.'));
     var row = el('div', 'row');
     buttons.forEach(function (b) {
       var btn = el('button', b.cls || '', b.label); btn.type = 'button';
@@ -44,6 +46,7 @@
       var pe = $('pending'), wa = $('wall');
       pe.textContent = ''; wa.textContent = '';
       $('pend-h').textContent = 'Waiting for approval (' + j.pending.length + ')';
+      var aiS = $('ai-state'); if (aiS) aiS.textContent = j.ai ? 'AI jaanch chalu hai: saaf yaadein apne aap website par lagti hain, baaki yahan aati hain.' : 'AI jaanch band hai: har yaad yahan aapki approval ka intezaar karti hai.';
       if (!j.pending.length) pe.appendChild(el('p', 'muted', 'Abhi koi nayi yaad nahi hai.'));
       j.pending.forEach(function (p) {
         pe.appendChild(card(p, [

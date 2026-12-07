@@ -1,6 +1,10 @@
-// GET: approved memories for everyone. POST: a visitor sends a memory, which waits for approval.
+// GET: approved memories for everyone. POST: a visitor sends a memory. When the AI check is set up and
+// finds it clearly fine, it goes straight to the wall; otherwise it waits on the approval page.
 import { head, put } from '@vercel/blob';
-import { json, ready, readWall, body, PENDING, MEDIA, PHOTO_MAX, VIDEO_MAX } from './_yaad.js';
+import { json, ready, readWall, writeWall, publicItem, body, PENDING, MEDIA, PHOTO_MAX, VIDEO_MAX } from './_yaad.js';
+import { aiReady, aiCheck, AUTO_PER_HOUR } from './_ai.js';
+
+const DIST = ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'];
 
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
@@ -38,6 +42,20 @@ export async function POST(request) {
   }
   const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   const rec = { id, cid, at: Date.now(), d, village, name, text, lang, kind, media };
+  if (aiReady()) {
+    const v = await aiCheck(rec, DIST[d]);
+    if (v.decision === 'approve') {
+      try {
+        const wall = await readWall(true);
+        const lastHour = wall.items.filter((x) => x.ai && Date.now() - x.at < 3600000).length;
+        if (lastHour < AUTO_PER_HOUR) {
+          await writeWall([Object.assign(publicItem(rec), { ai: 1 })].concat(wall.items.filter((x) => x.id !== id)));
+          return json({ ok: true, id, live: true });
+        }
+        rec.aiWhy = 'AI said fine, but over ' + AUTO_PER_HOUR + ' auto-approvals this hour';
+      } catch (e) { rec.aiWhy = 'AI said fine, but the wall could not be saved'; }
+    } else rec.aiWhy = 'AI held it: ' + (v.reason || 'unsure');
+  }
   await put(PENDING + id + '.json', JSON.stringify(rec), { access: 'public', addRandomSuffix: false, contentType: 'application/json' });
   return json({ ok: true, id });
 }
