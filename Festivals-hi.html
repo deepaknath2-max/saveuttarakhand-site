@@ -782,6 +782,51 @@ const readBuf = (f) => (f.arrayBuffer ? f.arrayBuffer() : new Promise((res, rej)
 const decodeAudio = (ac, ab) => new Promise((res, rej) => { try { const p = ac.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
 const micOk = () => { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined'); } catch (e) { return false; } };
 const newAC = () => { const AC = window.AudioContext || window.webkitAudioContext; return new AC(); };
+
+// A WhatsApp-ready MP4: H.264 video and AAC sound, a fixed 30 frames a second and the full 15 seconds written in the file.
+const VW = 720, VH = 1280, FPS = 30;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const isSafari = () => { try { return /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent); } catch (e) { return false; } };
+const pickVideo = async () => {
+try {
+if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+for (const codec of ['avc1.42001f', 'avc1.4d001f', 'avc1.42002a', 'avc1.4d0028', 'avc1.640028']) {
+for (const hw of ['prefer-hardware', 'no-preference']) {
+const cfg = { codec, width: VW, height: VH, bitrate: 4000000, framerate: FPS, hardwareAcceleration: hw, avc: { format: 'avc' } };
+try { const r = await VideoEncoder.isConfigSupported(cfg); if (r && r.supported) return cfg; } catch (e) { /* try the next */ }
+}
+}
+} catch (e) { /* none */ }
+return null;
+};
+const pickAudio = async () => {
+try {
+if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined' || typeof OfflineAudioContext === 'undefined') return null;
+for (const sampleRate of [48000, 44100]) {
+const cfg = { codec: 'mp4a.40.2', sampleRate, numberOfChannels: 2, bitrate: 128000 };
+try { const r = await AudioEncoder.isConfigSupported(cfg); if (r && r.supported) return cfg; } catch (e) { /* try the next */ }
+}
+} catch (e) { /* none */ }
+return null;
+};
+let muxP = null;
+const loadMuxer = () => muxP || (muxP = new Promise((res, rej) => {
+if (window.Mp4Muxer) { res(window.Mp4Muxer); return; }
+const sc = document.createElement('script'); sc.src = 'assets/mp4-muxer.js'; sc.async = true;
+sc.onload = () => (window.Mp4Muxer ? res(window.Mp4Muxer) : rej(new Error('no muxer')));
+sc.onerror = () => { muxP = null; rej(new Error('muxer did not load')); };
+document.head.appendChild(sc);
+}));
+// For ?check=1 only: what the finished file holds.
+const mp4Facts = (ab) => {
+const u = new Uint8Array(ab), d = new DataView(ab), top = [];
+let o = 0;
+while (o + 8 <= u.length && top.length < 20) { let sz = d.getUint32(o); const ty = String.fromCharCode(u[o + 4], u[o + 5], u[o + 6], u[o + 7]); if (sz === 1) sz = Number(d.getBigUint64(o + 8)); if (sz < 8) break; top.push(ty); o += sz; }
+const find = (str, from) => { outer: for (let i = from || 0; i < Math.min(u.length, 4000000) - 4; i++) { for (let j = 0; j < 4; j++) if (u[i + j] !== str.charCodeAt(j)) continue outer; return i; } return -1; };
+const mv = find('mvhd'); let dur = 0;
+if (mv > 0) { const v = u[mv + 4]; dur = v === 1 ? Number(d.getBigUint64(mv + 28)) / d.getUint32(mv + 24) : d.getUint32(mv + 20) / d.getUint32(mv + 16); }
+return top.join('>') + ' | ' + dur.toFixed(2) + 's | ' + (find('avc1') > 0 ? 'h264' : 'no-h264') + ' ' + (find('mp4a') > 0 ? 'aac' : 'no-aac') + ' | ' + (find('moof') > 0 ? 'fragmented' : 'plain') + ' | ' + (u.length / 1048576).toFixed(1) + 'MB';
+};
 // Background music for the status. Three tunes made here in the browser, so there is no recording and no licence to worry about.
 // Sa is D4. Notes are steps of the pahadi pentatonic scale: Sa Re Ga Pa Dha.
 const SA = 293.66;
@@ -882,7 +927,11 @@ componentDidMount() {
 try { if (window.claude && window.claude.use) this.dlP = window.claude.use('downloads'); } catch (e) { this.dlP = null; }
 this.vidMime = videoMime();
 this.lastMode = 'photo';
-if (this.vidMime) this.setState({ vidOk: true, musicOk: audioOk() && !!audioMime() });
+if (this.vidMime) this.setState({ vidOk: true, musicOk: typeof VideoEncoder === 'undefined' && audioOk() && !!audioMime() });
+Promise.all([pickVideo(), pickAudio()]).then(([v, a]) => {
+this.wcV = v; this.wcA = a;
+if (v) this.setState({ vidOk: true, musicOk: !!a || (isSafari() && audioOk() && !!audioMime()) });
+}).catch(() => { /* keep the older way */ });
 this.lastKey = this.drawKey();
 this.draw();
 }
@@ -1087,6 +1136,7 @@ this.raf = requestAnimationFrame(loop);
 async makeVideo() {
 const t = T[LANG];
 if (this.recordingNow) return;
+if (this.wcV && (this.state.music === 'none' || this.wcA)) { await this.makeVideoWC(); return; }
 const base = this.vidMime || videoMime();
 if (!base) { this.setState({ shareMsg: t.vidNo }); return; }
 const still = this.state.mode !== 'video';
@@ -1156,6 +1206,84 @@ if (aborted || !blob.size) { this.setState({ recording: false, shareMsg: aborted
 this.videoBlob = blob;
 this.setState({ recording: false, recPct: 100, videoReady: true, shareMsg: t.vidDone });
 this.afterRec();
+}
+async makeVideoWC() {
+const t = T[LANG];
+const still = this.state.mode !== 'video';
+const wantMusic = this.state.music !== 'none';
+const check = /[?&]check=1/.test(location.search);
+this.stopListen();
+this.recordingNow = true;
+if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+this.videoBlob = null;
+this.setState({ recording: true, recPct: 0, videoReady: false, shareMsg: '' });
+let venc = null, aenc = null, err = null, musicBad = false, info = '';
+try {
+let dc = null;
+if (wantMusic) { try { dc = new OfflineAudioContext(2, 44100, 44100); } catch (e) { dc = null; } }
+const got = await Promise.all([loadMuxer(), dc ? this.musicBuffer(dc) : null]);
+const M = got[0], buf = got[1];
+if (wantMusic && !buf) { musicBad = true; throw new Error('music'); }
+for (let i = 0; i < 30 && this.sc && !this.bgImage(this.sc.bg); i++) await sleep(100);
+const sc = this.sc; if (!sc) throw new Error('no picture');
+const vcfg = this.wcV, acfg = buf ? this.wcA : null;
+const target = new M.ArrayBufferTarget();
+const muxer = new M.Muxer({ target, video: { codec: 'avc', width: VW, height: VH, frameRate: FPS }, audio: acfg ? { codec: 'aac', numberOfChannels: 2, sampleRate: acfg.sampleRate } : undefined, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+if (acfg) {
+const sr = acfg.sampleRate, n = sr * DUR;
+const oc = new OfflineAudioContext(2, n, sr);
+const src = oc.createBufferSource(); src.buffer = buf;
+const g = oc.createGain(); src.connect(g); g.connect(oc.destination);
+g.gain.setValueAtTime(1, 0); g.gain.setValueAtTime(1, DUR - 1.2); g.gain.linearRampToValueAtTime(0, DUR);
+src.start(0);
+const ab = await oc.startRendering();
+aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { err = e; } });
+aenc.configure(acfg);
+const L = ab.getChannelData(0), R = ab.numberOfChannels > 1 ? ab.getChannelData(1) : L;
+for (let s0 = 0; s0 < n; s0 += 4096) {
+const m = Math.min(4096, n - s0), pl = new Float32Array(m * 2);
+pl.set(L.subarray(s0, s0 + m), 0); pl.set(R.subarray(s0, s0 + m), m);
+const ad = new AudioData({ format: 'f32-planar', sampleRate: sr, numberOfFrames: m, numberOfChannels: 2, timestamp: Math.round(s0 / sr * 1e6), data: pl });
+aenc.encode(ad); ad.close();
+if (err) throw err;
+}
+await aenc.flush(); if (err) throw err;
+aenc.close(); aenc = null;
+}
+const c = document.createElement('canvas'); c.width = VW; c.height = VH;
+const k = VW / 1080, x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0);
+this.mount(c, t.videoAlt);
+venc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: (e) => { err = e; } });
+venc.configure(vcfg);
+const N = DUR * FPS, us = 1e6 / FPS;
+let last = -5;
+for (let i = 0; i < N; i++) {
+if (err) throw err;
+if (!still || i === 0) this.renderFrame(x, sc, still ? null : i / FPS, k);
+const f = new VideoFrame(c, { timestamp: Math.round(i * us), duration: Math.round(us) });
+venc.encode(f, { keyFrame: i % (FPS * 2) === 0 }); f.close();
+while (venc.encodeQueueSize > 6) await sleep(4);
+if (i % 5 === 0) await sleep(0);
+const pct = Math.floor(i / N * 97);
+if (pct - last >= 3) { last = pct; this.setState({ recPct: pct }); }
+}
+await venc.flush(); if (err) throw err;
+venc.close(); venc = null;
+muxer.finalize();
+const out = target.buffer;
+if (!out || !out.byteLength) throw new Error('empty');
+if (check) { try { info = ' [check] ' + vcfg.codec + (acfg ? ' + aac ' + acfg.sampleRate : '') + ' | ' + mp4Facts(out); } catch (e) { info = ' [check] ' + e.message; } }
+this.videoBlob = new Blob([out], { type: 'video/mp4' });
+this.recordingNow = false;
+this.setState({ recording: false, recPct: 100, videoReady: true, shareMsg: t.vidDone + info });
+this.afterRec();
+} catch (e) {
+try { if (venc && venc.state !== 'closed') venc.close(); } catch (e2) { /* fine */ }
+try { if (aenc && aenc.state !== 'closed') aenc.close(); } catch (e2) { /* fine */ }
+this.recordingNow = false;
+this.setState({ recording: false, shareMsg: (musicBad ? t.musicFail : t.vidFail) + (check ? ' [check] ' + (e && e.message) : '') });
+this.afterRec();
+}
 }
 afterRec() { if (this.state.mode === 'video') this.startPreview(); else if (this.canvas) this.mount(this.canvas); }
 async musicBuffer(ac) {
