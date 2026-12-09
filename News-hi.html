@@ -302,7 +302,7 @@ try { d = new URLSearchParams(location.search).get('zila') || localStorage.getIt
 if (d !== '' && !(Number(d) >= 0 && Number(d) <= 12)) d = '';
 if (d) this.setState({ dist: d });
 if (typeof fetch !== 'function') return;
-fetch('/api/news').then((r) => (r.ok ? r.json() : null)).then((j) => {
+fetch(/\.vercel\.app$/.test(location.hostname) ? 'https://saveuttarakhand.org/api/news' : '/api/news').then((r) => (r.ok ? r.json() : null)).then((j) => {
 if (!j || !j.on || !Array.isArray(j.items)) { this.setState({ status: 'off' }); return; }
 const items = j.items.filter((x) => x && x.link && /^https:\/\//.test(x.link) && x.t && x.s && x.s[LANG]);
 this.setState({ items, waiting: j.waiting || 0, status: items.length ? 'ok' : 'off' });

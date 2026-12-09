@@ -29,7 +29,7 @@ const SLUG = {
 };
 
 const json = (data, status, cache) => new Response(JSON.stringify(data), {
-  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'x-robots-tag': 'noindex' }
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'x-robots-tag': 'noindex', 'access-control-allow-origin': '*' }
 });
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
@@ -204,7 +204,7 @@ const publicList = (cache) => ({
 export async function GET(request) {
   const url = new URL(request.url);
   const debug = url.searchParams.get('debug');
-  if (debug) return diagnose(debug === '2');
+  if (debug) return diagnose();
   if (!r2Ready() || !aiReady()) return json({ on: false, items: [] }, 200, 'public, s-maxage=300');
   const start = Date.now();
   let cache;
@@ -221,9 +221,8 @@ export async function GET(request) {
   return json(publicList(cache), 200, 'public, s-maxage=300, stale-while-revalidate=86400');
 }
 
-// /api/news?debug=1 shows whether the feeds and story pages can be read from here; ?debug=2 also writes one brief
-// (not saved). Nothing secret is shown.
-async function diagnose(withAi) {
+// /api/news?debug=1 shows whether the feeds and story pages can be read from here. Nothing secret is shown.
+async function diagnose() {
   const out = { r2: r2Ready(), ai: aiReady(), feeds: [] };
   let first = null;
   for (const f of FEEDS) {
@@ -238,7 +237,6 @@ async function diagnose(withAi) {
       const body = r.ok ? articleText(await r.text()) : '';
       out.sample.textLength = body.length;
       out.sample.textStart = body.slice(0, 120);
-      if (withAi && out.ai) out.sample.brief = await brief(first, body.length >= 200 ? body : '');
     } catch (e) { out.sample.pageError = String(e.message || e); }
   }
   try { const c = out.r2 ? await r2GetJson(KEY) : null; out.cache = c ? { items: c.items.length, checked: c.checked, used: c.used, waiting: c.waiting, feedErr: c.feedErr } : null; }
