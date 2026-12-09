@@ -98,7 +98,7 @@ Rules:
 - Do not copy sentences or phrases from the story; rewrite them plainly. No quotes.
 - Hindi brief: 55 to 65 words (count them), 3 or 4 complete sentences in simple everyday Hindi in Devanagari, ending each sentence with "।". Most important fact first, then the details that matter: who, where, when, what happens next.
 - English brief: 55 to 65 words, plain English, the same facts.
-- Keep names of people and places exactly as the story spells them; in English, use the spelling the story's English web address shows when it has the name, else transliterate carefully.
+- Keep names of people and places exactly as the story spells them. In English, use the spelling the story's web address shows only when it holds the whole name; for well-known people and places use their usual English spelling (for example Pushkar Singh Dhami, Chief Minister Dhami); else transliterate carefully.
 - Titles: at most 10 words each, your own wording, no clickbait, no colon prefix with a place name.
 - Never name a victim of a sexual crime or a child who is a victim or accused.
 - district: the Uttarakhand district the story is mainly about, exactly one of: ${DIST.join(', ')}; or "Uttarakhand" when it is about the whole state, the state government in general, or several districts, even if the dateline is Dehradun.
@@ -175,6 +175,9 @@ async function pool(list, n, fn) {
   return out;
 }
 
+// Round-ups of many stories in one article make muddled briefs, so they are left out.
+const ROUNDUP = /top news|top-news|टॉप न्यूज|बड़ी खबरें|खबरें एक नजर|news-bulletin|news bulletin/i;
+
 async function refresh(cache, deadline) {
   const stories = [], links = new Set();
   const feedErr = [];
@@ -185,7 +188,7 @@ async function refresh(cache, deadline) {
   const now = Date.now(), today = istDay(now);
   if (cache.today !== today) { cache.today = today; cache.used = 0; }
   const have = new Set(cache.items.map((x) => x.link));
-  const fresh = stories.filter((s) => !have.has(s.link) && (cache.fails[s.link] || 0) < 2 && (!s.day || s.day >= istDay(now - 86400000)));
+  const fresh = stories.filter((s) => !ROUNDUP.test(s.title + ' ' + s.link) && !have.has(s.link) && (cache.fails[s.link] || 0) < 2 && (!s.day || s.day >= istDay(now - 86400000)));
   const todo = fresh.slice(0, Math.max(0, Math.min(PER_RUN, PER_DAY - cache.used)));
   let made = 0;
   await pool(todo, 3, async (s) => {
@@ -197,7 +200,7 @@ async function refresh(cache, deadline) {
     else cache.fails[s.link] = (cache.fails[s.link] || 0) + (r.skip ? 2 : 1);
   });
   const oldest = istDay(now - KEEP_DAYS * 86400000);
-  cache.items = cache.items.filter((x) => x.day >= oldest).sort((a, b) => b.seen - a.seen).slice(0, KEEP_MAX);
+  cache.items = cache.items.filter((x) => x.day >= oldest && !ROUNDUP.test(x.link)).sort((a, b) => b.seen - a.seen).slice(0, KEEP_MAX);
   for (const k of Object.keys(cache.fails)) if (!links.has(k)) delete cache.fails[k];
   cache.checked = now;
   cache.waiting = Math.max(0, fresh.length - made);
