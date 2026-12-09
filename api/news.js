@@ -10,9 +10,17 @@ export const maxDuration = 60;
 
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 const KEY = 'news/items-v3.json';
-const FEEDS = ['https://www.amarujala.com/rss/uttarakhand.xml', 'https://www.amarujala.com/rss/dehradun.xml'];
-const SOURCE = { hi: 'अमर उजाला', en: 'Amar Ujala' };
-const LINK_OK = /^https:\/\/www\.amarujala\.com\/[a-z0-9\-\/]+$/;
+// Amar Ujala's state feed and one feed for every district and big town, plus Khabar Uttarakhand.
+const AU = ['uttarakhand', 'dehradun', 'almora', 'bageshwar', 'chamoli', 'champawat', 'haridwar', 'nainital', 'pauri', 'pithoragarh',
+  'rudraprayag', 'tehri', 'udham-singh-nagar', 'uttarkashi', 'rishikesh', 'kotdwar', 'roorkee'];
+const SRC = {
+  au: { name: { hi: 'अमर उजाला', en: 'Amar Ujala' }, ok: /^https:\/\/www\.amarujala\.com\/[a-z0-9\-\/]+$/ },
+  ku: { name: { hi: 'खबर उत्तराखंड', en: 'Khabar Uttarakhand' }, ok: /^https:\/\/khabaruttarakhand\.com\/[a-z0-9\-]+\/?$/ }
+};
+const FEEDS = AU.map((n) => ({ url: 'https://www.amarujala.com/rss/' + n + '.xml', src: 'au' }))
+  .concat([{ url: 'https://khabaruttarakhand.com/feed/', src: 'ku' }]);
+// Khabar Uttarakhand also posts national and film news: keep a story only when one of its categories is about Uttarakhand.
+const UK_CAT = /uttarakhand|उत्तराखंड|dehradun|haridwar|roorkee|rishikesh|nainital|haldwani|almora|bageshwar|chamoli|champawat|pauri|kotdwar|pithoragarh|rudraprayag|tehri|udham singh nagar|rudrapur|kashipur|uttarkashi|kumaon|garhwal|char ?dham|kedarnath|badrinath/i;
 const UA = 'Mozilla/5.0 (compatible; SaveUttarakhandNews/1.0; +https://saveuttarakhand.org/News-hi.html)';
 const REFRESH_MS = 5 * 60 * 1000;   // look at the feeds at most this often
 const PER_RUN = 8;                  // new briefs per refresh
@@ -50,15 +58,22 @@ async function get(url, ms, accept) {
   finally { clearTimeout(timer); }
 }
 
-async function readFeed(url) {
+const allTags = (block, name) => [...block.matchAll(new RegExp('<' + name + '[^>]*>([\\s\\S]*?)</' + name + '>', 'gi'))].map((m) => text(m[1]));
+
+async function readFeed(feed) {
+  const { url, src } = feed;
   const r = await get(url, 10000, 'application/rss+xml, application/xml, text/xml');
   if (!r.ok) throw new Error('feed ' + r.status);
   const xml = await r.text();
   const out = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const link = tag(m[1], 'link') || tag(m[1], 'guid');
-    if (!LINK_OK.test(link)) continue;
-    out.push({ link, title: tag(m[1], 'title'), desc: tag(m[1], 'description'), day: dayOf(tag(m[1], 'pubDate')), by: tag(m[1], 'dc:creator') });
+    if (!SRC[src].ok.test(link) || /\/video(-shots)?\//.test(link)) continue;
+    const cats = allTags(m[1], 'category');
+    if (src === 'ku' && !cats.some((c) => UK_CAT.test(c))) continue;
+    const desc = tag(m[1], 'description').replace(/The post .*? appeared first on .*$/, '').trim();
+    const body = src === 'ku' ? tag(m[1], 'content:encoded').replace(/The post .*? appeared first on .*$/, '').trim() : '';
+    out.push({ link, src, cats, title: tag(m[1], 'title'), desc, body, day: dayOf(tag(m[1], 'pubDate')), by: tag(m[1], 'dc:creator') });
   }
   return out;
 }
@@ -67,6 +82,17 @@ async function readFeed(url) {
 function slugDistrict(link) {
   const p = new URL(link).pathname.split('/').filter(Boolean);
   if (p[0] === 'uttarakhand' && p.length > 2 && p[1] in SLUG) return SLUG[p[1]];
+  return -2;
+}
+
+// Khabar Uttarakhand files district stories under "<Place> News" categories.
+function catDistrict(cats) {
+  for (const c of cats || []) {
+    const m = /^(.+?) news$/i.exec(c.trim());
+    if (!m) continue;
+    const k = m[1].trim().toLowerCase().replace(/\s+/g, '-');
+    if (k in SLUG) return SLUG[k];
+  }
   return -2;
 }
 
@@ -155,17 +181,17 @@ async function brief1(story, body, opts, extra) {
 }
 
 async function makeItem(story, seen) {
-  let body = '';
-  try {
+  let body = story.body ? story.body.slice(0, 3500) : '';
+  if (body.length < 200) try {
     const r = await get(story.link, 9000, 'text/html');
     if (r.ok) body = articleText(await r.text());
   } catch (e) { /* use the headline and standfirst */ }
   if (body.length < 200) body = '';
   const b = await brief(story, body);
   if (b.error || b.skip) return b;
-  const sd = slugDistrict(story.link);
+  const sd = story.src === 'ku' ? catDistrict(story.cats) : slugDistrict(story.link);
   const d = sd >= 0 ? sd : (b.aiD >= 0 ? b.aiD : -1);
-  return { item: { id: story.link.split('/').pop().slice(-90), link: story.link, src: SOURCE, d, day: story.day || istDay(seen), seen, t: b.t, s: b.s, full: !!body } };
+  return { item: { id: story.link.split('/').filter(Boolean).pop().slice(-90), link: story.link, src: SRC[story.src].name, d, day: story.day || istDay(seen), seen, t: b.t, s: b.s, full: !!body } };
 }
 
 async function pool(list, n, fn) {
@@ -176,15 +202,27 @@ async function pool(list, n, fn) {
 }
 
 // Round-ups of many stories in one article make muddled briefs, so they are left out.
-const ROUNDUP = /top news|top-news|टॉप न्यूज|बड़ी खबरें|खबरें एक नजर|news-bulletin|news bulletin/i;
+const ROUNDUP = /top news|top-news|टॉप न्यूज|बड़ी खबरें|खबरें एक नजर|news-bulletin|news bulletin|सिटी में आज|city-mein-aaj|aaj-ka-rashifal|राशिफल/i;
+
+// Takes stories from each feed in turn, so every district gets its share of the day's briefs.
+function interleave(lists) {
+  const out = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+}
 
 async function refresh(cache, deadline) {
   const stories = [], links = new Set();
   const feedErr = [];
-  for (const res of await Promise.allSettled(FEEDS.map(readFeed))) {
-    if (res.status !== 'fulfilled') { feedErr.push(String(res.reason && res.reason.message || res.reason)); continue; }
-    for (const s of res.value) if (!links.has(s.link)) { links.add(s.link); stories.push(s); }
+  const lists = [];
+  const results = await pool(FEEDS, 6, (f) => readFeed(f).then((v) => ({ v }), (e) => ({ e: f.url.split('/').pop() + ': ' + String(e && e.message || e) })));
+  for (const res of results) {
+    if (res.e) { feedErr.push(res.e); continue; }
+    const l = [];
+    for (const s of res.v) if (!links.has(s.link)) { links.add(s.link); l.push(s); }
+    lists.push(l);
   }
+  stories.push(...interleave(lists));
   const now = Date.now(), today = istDay(now);
   if (cache.today !== today) { cache.today = today; cache.used = 0; }
   const have = new Set(cache.items.map((x) => x.link));
@@ -237,10 +275,10 @@ export async function GET(request) {
 async function diagnose() {
   const out = { r2: r2Ready(), ai: aiReady(), feeds: [] };
   let first = null;
-  for (const f of FEEDS) {
-    try { const items = await readFeed(f); out.feeds.push({ url: f, items: items.length }); first = first || items[0]; }
-    catch (e) { out.feeds.push({ url: f, error: String(e.message || e) }); }
-  }
+  await pool(FEEDS, 6, async (f) => {
+    try { const items = await readFeed(f); out.feeds.push({ url: f.url, items: items.length }); if (f.src === 'ku') out.ku = items.slice(0, 3).map((x) => ({ title: x.title, d: catDistrict(x.cats), body: x.body.length })); first = first || items[0]; }
+    catch (e) { out.feeds.push({ url: f.url, error: String(e.message || e) }); }
+  });
   if (first) {
     out.sample = { link: first.link, title: first.title, day: first.day, slugDistrict: slugDistrict(first.link) };
     try {
