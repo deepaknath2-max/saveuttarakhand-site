@@ -98,7 +98,7 @@ Rules:
 - Do not copy sentences or phrases from the story; rewrite them plainly. No quotes.
 - Hindi brief: 55 to 65 words (count them), 3 or 4 complete sentences in simple everyday Hindi in Devanagari, ending each sentence with "।". Most important fact first, then the details that matter: who, where, when, what happens next.
 - English brief: 55 to 65 words, plain English, the same facts.
-- Keep names of people and places exactly as the story spells them; in English, transliterate them carefully (do not change letters).
+- Keep names of people and places exactly as the story spells them; in English, use the spelling the story's English web address shows when it has the name, else transliterate carefully.
 - Titles: at most 10 words each, your own wording, no clickbait, no colon prefix with a place name.
 - Never name a victim of a sexual crime or a child who is a victim or accused.
 - district: the Uttarakhand district the story is mainly about, exactly one of: ${DIST.join(', ')}; or "Uttarakhand" when it is about the whole state, the state government in general, or several districts, even if the dateline is Dehradun.
@@ -127,7 +127,7 @@ async function brief1(story, body, opts, extra) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), opts.timeout || 30000);
   try {
-    const user = extra + `\nHeadline: ${story.title}\nStandfirst: ${story.desc}\nByline: ${story.by}\nStory:\n${body || '(only the headline and standfirst are available; keep the brief shorter rather than inventing anything)'}`;
+    const user = extra + `\nWeb address: ${story.link}\nHeadline: ${story.title}\nStandfirst: ${story.desc}\nByline: ${story.by}\nStory:\n${body || '(only the headline and standfirst are available; keep the brief shorter rather than inventing anything)'}`;
     const url = 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(String(process.env.CF_ACCOUNT_ID).trim()) + '/ai/v1/chat/completions';
     const r = await fetch(url, {
       method: 'POST', signal: ctl.signal,
