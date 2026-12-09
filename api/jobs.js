@@ -54,7 +54,7 @@ export function kindOf(t) {
   const s = String(t || '').toLowerCase();
   if (/प्रवेश ?पत्र|admit ?card|e-?admit|call letter/.test(s)) return 'admit';
   if (/परिणाम|result|चयन सूची|चयनित|select(ion|ed) list|merit|मेरिट|उत्तर ?कुंजी|answer ?key|अंतिम उत्तर|cut ?off|कट ?ऑफ|संस्तुति|recommend/.test(s)) return 'result';
-  if (/परीक्षा (की )?(तिथि|कार्यक्रम)|exam(ination)? (date|schedule|programme|program)|लिखित परीक्षा|शारीरिक|physical|interview|साक्षात्कार|counsell?ing|काउंसलिंग|सन्निरीक्षा|document verification|अभिलेख सत्यापन|syllabus|पाठ्यक्रम/.test(s)) return 'exam';
+  if (/परीक्षा (की )?(तिथि|कार्यक्रम)|exam(ination)? (date|schedule|programme|program)|लिखित परीक्षा|शारीरिक|physical|interview|साक्षात्कार|counsell?ing|काउंसलिंग|सन्निरीक्षा|टंकण|आशुलेखन|typing|steno|परीक्षा|document verification|अभिलेख सत्यापन|syllabus|पाठ्यक्रम/.test(s)) return 'exam';
   if (/संशोधन|corrigendum|निरस्त|cancel|स्थगित|postpone|extension|बढ़ा|विस्तार/.test(s)) return 'notice';
   if (/विज्ञापन|advertisement|advt|vacanc|रिक्त|भर्ती|recruitment|आवेदन|apply|application|notification|अधिसूचना/.test(s)) return 'new';
   return 'notice';
@@ -159,12 +159,15 @@ export async function build() {
   const list = items.filter((x) => x.day >= oldest && x.day <= today)
     .map((x) => {
       const l = LABEL(x.src);
-      return { id: hashId(x.link + x.title), title: x.title, day: x.day, link: x.link, kind: x.src === 'news' ? 'news' : kindOf(x.title), src: { hi: l.hi, en: l.en }, official: x.src !== 'news' };
+      return { id: hashId(x.link + x.title), title: x.title, day: x.day, link: x.link, kind: x.src === 'news' ? 'news' : kindOf(x.title + ' ' + fileWords(x.link)), src: { hi: l.hi, en: l.en }, official: x.src !== 'news' };
     })
     .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0))
     .slice(0, KEEP_MAX);
   return { items: list, status };
 }
+
+// The words in a notice's file name, such as Result-2026.pdf, help tell what kind of notice it is.
+const fileWords = (link) => { const f = link.split('/').pop() || ''; let w = f; try { w = decodeURIComponent(f); } catch (e) { /* keep as is */ } return w.replace(/[-_.]/g, ' '); };
 
 function hashId(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); }
 
