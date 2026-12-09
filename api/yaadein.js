@@ -3,6 +3,7 @@
 import { head, put } from '@vercel/blob';
 import { json, ready, readWall, writeWall, publicItem, body, PENDING, MEDIA, PHOTO_MAX, VIDEO_MAX } from './_yaad.js';
 import { aiReady, aiCheck, AUTO_PER_HOUR } from './_ai.js';
+import { r2Ready, r2Key, r2Head, r2Delete } from './_r2.js';
 
 const DIST = ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'];
 
@@ -31,13 +32,24 @@ export async function POST(request) {
   if (b.media) {
     let u;
     try { u = new URL(String(b.media)); } catch (e) { return json({ error: 'media' }, 400); }
-    if (u.protocol !== 'https:' || !u.hostname.endsWith('.public.blob.vercel-storage.com') || !u.pathname.startsWith('/' + MEDIA) || u.search || u.hash) return json({ error: 'media' }, 400);
+    const key = r2Key(u.href);
     let h;
-    try { h = await head(u.href); } catch (e) { return json({ error: 'media' }, 400); }
+    if (key) {
+      if (!r2Ready()) return json({ error: 'media' }, 400);
+      try { h = await r2Head(key); } catch (e) { h = null; }
+      if (!h) return json({ error: 'media' }, 400);
+      h.url = u.href;
+    } else {
+      if (u.protocol !== 'https:' || !u.hostname.endsWith('.public.blob.vercel-storage.com') || !u.pathname.startsWith('/' + MEDIA) || u.search || u.hash) return json({ error: 'media' }, 400);
+      try { h = await head(u.href); } catch (e) { return json({ error: 'media' }, 400); }
+    }
     const ct = (h && h.contentType) || '';
     if (ct.startsWith('image/') && h.size <= PHOTO_MAX) kind = 'img';
     else if (ct.startsWith('video/') && h.size <= VIDEO_MAX) kind = 'video';
-    else return json({ error: 'media' }, 400);
+    else {
+      if (key) { try { await r2Delete(key); } catch (e) { /* tidied later */ } }
+      return json({ error: 'media' }, 400);
+    }
     media = h.url;
   }
   const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);

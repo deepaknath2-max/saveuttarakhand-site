@@ -1,6 +1,14 @@
 // Approval desk for the memory wall. Every call needs the YAAD_ADMIN_KEY password in the x-yaad-key header.
 import { list, del } from '@vercel/blob';
 import { aiReady } from './_ai.js';
+import { r2Key, r2Delete } from './_r2.js';
+
+// Removes stored files: R2 links from R2, everything else from Vercel Blob.
+async function delFiles(urls) {
+  const blob = [];
+  for (const u of urls) { const k = r2Key(u); if (k) { try { await r2Delete(k); } catch (e) { /* ignore */ } } else blob.push(u); }
+  if (blob.length) await del(blob);
+}
 import { json, ready, adminOk, adminWant, readJson, readWall, writeWall, body, publicItem, PENDING, MEDIA } from './_yaad.js';
 
 const off = () => json({ error: 'off', blob: ready(), key: !!process.env.YAAD_ADMIN_KEY }, 503);
@@ -45,7 +53,7 @@ export async function POST(request) {
       await writeWall(items);
       await del(path);
     } else {
-      await del(p.media ? [path, p.media] : [path]);
+      await delFiles(p.media ? [path, p.media] : [path]);
     }
     return json({ ok: true });
   }
@@ -54,7 +62,7 @@ export async function POST(request) {
     const it = wall.items.find((x) => x.id === id);
     if (!it) return json({ error: 'gone' }, 404);
     await writeWall(wall.items.filter((x) => x.id !== id));
-    if (it.media) await del(it.media);
+    if (it.media) await delFiles([it.media]);
     return json({ ok: true });
   }
   return json({ error: 'bad' }, 400);
