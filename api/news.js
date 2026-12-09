@@ -9,7 +9,7 @@ import { aiReady } from './_ai.js';
 export const maxDuration = 60;
 
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
-const KEY = 'news/items-v2.json';
+const KEY = 'news/items-v3.json';
 const FEEDS = ['https://www.amarujala.com/rss/uttarakhand.xml', 'https://www.amarujala.com/rss/dehradun.xml'];
 const SOURCE = { hi: 'अमर उजाला', en: 'Amar Ujala' };
 const LINK_OK = /^https:\/\/www\.amarujala\.com\/[a-z0-9\-\/]+$/;
