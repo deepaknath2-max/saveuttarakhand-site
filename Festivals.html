@@ -180,6 +180,16 @@ body{margin:0;background:#FAF5EC}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .acts .btn{font:inherit;font-weight:700;font-size:17px;border:0;cursor:pointer;color:#fff}
 .note{font-size:15px;color:#4A3F36;max-width:340px;text-align:center}
+.mode{display:inline-flex;background:#FFFDF8;border:2px solid #0E2620;border-radius:999px;padding:3px;gap:3px}
+.mode button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:transparent;color:#0E2620;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mode button.on{background:#0E2620;color:#FFF7EC}
+.mode button:focus-visible{outline:3px solid #E3A73B;outline-offset:2px}
+.mode .new{font-size:11px;font-weight:800;letter-spacing:.04em;background:#E3A73B;color:#1F1A16;border-radius:999px;padding:2px 7px}
+.rec{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#4A3F36;text-align:center}
+.rec progress{width:240px;height:12px;accent-color:#9C2F1F}
+.rec .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C62828;margin-right:6px;animation:recblink 1s infinite}
+@keyframes recblink{50%{opacity:.25}}
+.vhint{font-size:14px;color:#5A4E44;max-width:320px;text-align:center;margin:0}
 .walink{font-weight:700;color:#1E7A46;font-size:16px}
 .how ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px;color:#4A3F36}
 @media (max-width:860px){.maker{grid-template-columns:1fr}.preview{position:static}.ev{grid-template-columns:72px 1fr}.ev .btn{grid-column:1/-1;justify-self:start}.edate{width:72px;height:72px}.edate .ed{font-size:28px}.today{grid-template-columns:1fr}.two{grid-template-columns:1fr} }
@@ -481,11 +491,16 @@ body{margin:0;background:#FAF5EC}
 <p class="privacy">Your photo stays on your phone. Nothing is uploaded.</p>
 </div>
 <div class="preview">
+<div class="mode" role="group" aria-label="Kind of status"><button type="button" class="on" aria-pressed="true">Photo status</button><button type="button" class aria-pressed="false">Video status <span class="new">NEW</span></button></div>
 <div class="phone"><div id="st-cv" class="cv"></div><span class="wait">Making your status…</span></div>
 <div class="acts">
 <button type="button" class="btn geru">Download image</button>
 <button type="button" class="btn pine">Share</button>
 </div>
+
+
+
+
 
 <a class="walink" href="https://wa.me/?text=I%20made%20my%20pahadi%20WhatsApp%20status%20for%20our%20festivals.%20Make%20yours%20with%20your%20photo%20here%3A%20https%3A%2F%2Fsaveuttarakhand.org%2Findex-en.html" target="_blank" rel="noopener">Ask friends to make theirs on WhatsApp</a>
 </div>
@@ -506,7 +521,7 @@ body{margin:0;background:#FAF5EC}
 </div>
 <script src="assets/preact.min.js"></script>
 <script src="assets/su-runtime.js"></script>
-<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"festivals","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/pl-valley.jpg","alt":"{{t.heroAlt}}"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["{{t.kicker}}"]],"\n",["h1",{},["{{t.h1}}"]],"\n",["p",{"class":"sub"},["{{t.sub}}"]],"\n",["nav",{"class":"chips","aria-label":"{{t.onPage}}"},[["a",{"class":"chip","href":"#today"},["{{t.chipToday}}"]],["a",{"class":"chip","href":"#calendar"},["{{t.chipCal}}"]],["a",{"class":"chip","href":"#status"},["{{t.chipStatus}}"]]]],"\n"]]]],"\n",["p",{"class":"credit"},["{{t.heroCredit}}"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"today","class":"band night","aria-labelledby":"today-h"},["\n",["div",{"class":"wrap today"},["\n",["div",{"class":"datebox reveal","aria-hidden":"true"},[["span",{"class":"dn"},["{{todayDay}}"]],["span",{"class":"dm"},["{{todayMonth}}"]],["span",{"class":"dw"},["{{todayWeek}}"]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker","id":"today-h"},["{{t.todayKicker}}"]],"\n",["sc-if",{"value":"{{hasToday}}","hint-placeholder-val":"{{ false }}"},["\n",["h2",{"class":"h2"},["{{todayName}}"]],"\n",["p",{"class":"lede"},["{{todayDesc}}"]],"\n"]],"\n",["sc-if",{"value":"{{noToday}}","hint-placeholder-val":"{{ true }}"},["\n",["h2",{"class":"h2"},["{{t.noToday}}"]],"\n",["p",{"class":"lede"},["{{nextLine}}"]],"\n"]],"\n",["div",{"class":"btns","style":"margin-top: 10px"},[["a",{"class":"btn gold","href":"#status","onClick":"{{pickToday}}"},["{{t.makeToday}}"]],["a",{"class":"btn ghost","href":"#calendar"},["{{t.seeAll}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"calendar","class":"band paper","aria-labelledby":"cal-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.calKicker}}"]],"\n",["h2",{"id":"cal-h","class":"h2"},["{{t.calTitle}}"]],"\n",["p",{"class":"lede"},["{{t.calLede}}"]],"\n",["div",{"class":"months","role":"group","aria-label":"{{t.monthLabel}}"},["\n",["sc-for",{"list":"{{months}}","as":"m","hint-placeholder-count":"13"},[["button",{"type":"button","class":"{{m.cls}}","aria-pressed":"{{m.on}}","onClick":"{{m.pick}}"},["{{m.label}}"]]]],"\n"]],"\n",["div",{"class":"evlist"},["\n",["sc-for",{"list":"{{shown}}","as":"e","hint-placeholder-count":"6"},["\n",["article",{"class":"{{e.cls}}"},["\n",["div",{"class":"edate","aria-hidden":"true"},[["span",{"class":"ed"},["{{e.day}}"]],["span",{"class":"em"},["{{e.mon}}"]]]],"\n",["div",{"class":"ebody"},["\n",["p",{"class":"etag"},[["span",{"class":"{{e.kindCls}}"},["{{e.kind}}"]],["span",{},["{{e.when}}"]],["span",{},["{{e.region}}"]]]],"\n",["h3",{},["{{e.name}}"]],"\n",["p",{"class":"body"},["{{e.desc}}"]],"\n",["p",{"class":"greet","lang":"hi"},["{{e.greet}}"]],"\n"]],"\n",["a",{"class":"btn geru sm","href":"#status","onClick":"{{e.pick}}"},["{{t.makeThis}}"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"card rajjat reveal"},["\n",["p",{"class":"tag"},["{{t.rjTag}}"]],"\n",["h3",{},["{{t.rjTitle}}"]],"\n",["p",{"class":"body"},["{{t.rjText}}"]],"\n"]],"\n",["p",{"class":"figcap"},["{{t.disclaimer}}"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"status","class":"band","style":"background: #F2E9DA","aria-labelledby":"st-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.stKicker}}"]],"\n",["h2",{"id":"st-h","class":"h2"},["{{t.stTitle}}"]],"\n",["p",{"class":"lede"},["{{t.stLede}}"]],"\n",["div",{"class":"maker"},["\n",["div",{"class":"card sform","role":"group"},["\n",["div",{"class":"field"},[["label",{"for":"s-occ"},["{{t.fOcc}}"]],["select",{"id":"s-occ","value":"{{occ}}","onChange":"{{onOcc}}"},[["sc-for",{"list":"{{occOptions}}","as":"o","hint-placeholder-count":"18"},[["option",{"value":"{{o.id}}"},["{{o.label}}"]]]]]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fBg}}"]],["button",{"type":"button","class":"btn sm bgbtn","onClick":"{{nextBg}}"},["{{t.bgBtn}}"]],["span",{"class":"hint"},["{{bgHint}}"]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fPhoto}}"]],["label",{"class":"upl","for":"s-photo","onDrop":"{{onDrop}}","onDragOver":"{{onDragOver}}"},[["span",{"class":"upl-i","aria-hidden":"true"},["+"]],["span",{},["{{photoState}}"]]]],["input",{"id":"s-photo","class":"upl-in","type":"file","accept":"image/*","onChange":"{{onPhoto}}"},[]],["span",{"class":"hint"},["{{t.photoHint}}"]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-name"},["{{t.fName}}"]],["input",{"type":"text","id":"s-name","maxlength":"28","autocomplete":"name","value":"{{sName}}","onChange":"{{onName}}","placeholder":"{{t.fNamePh}}"},[]]]],"\n",["div",{"class":"two"},["\n",["div",{"class":"field"},[["label",{"for":"s-vil"},["{{t.fVillage}}"]],["input",{"type":"text","id":"s-vil","maxlength":"28","value":"{{sVillage}}","onChange":"{{onVillage}}","placeholder":"{{t.fVillagePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-dist"},["{{t.fDist}}"]],["select",{"id":"s-dist","value":"{{sDist}}","onChange":"{{onDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d.v}}"},["{{d.label}}"]]]]]]]],"\n"]],"\n",["div",{"class":"field"},[["label",{"for":"s-msg"},["{{t.fMsg}}"]],["textarea",{"id":"s-msg","maxlength":"90","value":"{{sMsg}}","onChange":"{{onMsg}}","placeholder":"{{t.fMsgPh}}","style":"min-height: 90px"},[]],["span",{"class":"hint"},["{{msgCount}}"]]]],"\n",["p",{"class":"privacy"},["{{t.privacy}}"]],"\n"]],"\n",["div",{"class":"preview"},["\n",["div",{"class":"phone"},[["div",{"id":"st-cv","class":"cv","ref":"{{hostRef}}"},[]],["sc-if",{"value":"{{hasImg}}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{statusUrl}}","alt":"{{t.previewAlt}}"},[]]]],["sc-if",{"value":"{{noImg}}","hint-placeholder-val":"{{ true }}"},[["span",{"class":"wait"},["{{t.making}}"]]]]]],"\n",["div",{"class":"acts"},["\n",["button",{"type":"button","class":"btn geru","onClick":"{{download}}"},["{{t.download}}"]],"\n",["button",{"type":"button","class":"btn pine","onClick":"{{share}}"},["{{t.share}}"]],"\n"]],"\n",["sc-if",{"value":"{{shareNote}}","hint-placeholder-val":"{{ false }}"},[["p",{"class":"note","role":"status"},["{{shareMsg}}"]]]],"\n",["a",{"class":"walink","href":"{{waInvite}}","target":"_blank","rel":"noopener"},["{{t.invite}}"]],"\n"]],"\n"]],"\n",["div",{"class":"card how reveal"},["\n",["h3",{},["{{t.howTitle}}"]],"\n",["ol",{},[["li",{},["{{t.how1}}"]],["li",{},["{{t.how2}}"]],["li",{},["{{t.how3}}"]],["li",{},["{{t.how4}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["{{t.footBrand}}"]],["a",{"href":"{{culHref}}"},["{{t.footLink}}"]]]],"\n",["p",{"class":"credits"},["{{t.credits}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
+<script type="application/json" id="su-tree">["\n",["div",{"class":"su"},["\n",["dc-import",{"name":"Nav","current":"festivals","hint-size":"100%,70px"},[]],"\n",["header",{"class":"hero short"},["\n",["div",{"class":"bg"},[["img",{"src":"img/pl-valley.jpg","alt":"{{t.heroAlt}}"},[]]]],"\n",["div",{"class":"mist","aria-hidden":"true"},[["i",{},[]],["i",{},[]],["i",{},[]]]],"\n",["div",{"class":"in"},[["div",{"class":"wrap"},["\n",["p",{"class":"kicker"},["{{t.kicker}}"]],"\n",["h1",{},["{{t.h1}}"]],"\n",["p",{"class":"sub"},["{{t.sub}}"]],"\n",["nav",{"class":"chips","aria-label":"{{t.onPage}}"},[["a",{"class":"chip","href":"#today"},["{{t.chipToday}}"]],["a",{"class":"chip","href":"#calendar"},["{{t.chipCal}}"]],["a",{"class":"chip","href":"#status"},["{{t.chipStatus}}"]]]],"\n"]]]],"\n",["p",{"class":"credit"},["{{t.heroCredit}}"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"today","class":"band night","aria-labelledby":"today-h"},["\n",["div",{"class":"wrap today"},["\n",["div",{"class":"datebox reveal","aria-hidden":"true"},[["span",{"class":"dn"},["{{todayDay}}"]],["span",{"class":"dm"},["{{todayMonth}}"]],["span",{"class":"dw"},["{{todayWeek}}"]]]],"\n",["div",{"class":"stack reveal"},["\n",["p",{"class":"kicker","id":"today-h"},["{{t.todayKicker}}"]],"\n",["sc-if",{"value":"{{hasToday}}","hint-placeholder-val":"{{ false }}"},["\n",["h2",{"class":"h2"},["{{todayName}}"]],"\n",["p",{"class":"lede"},["{{todayDesc}}"]],"\n"]],"\n",["sc-if",{"value":"{{noToday}}","hint-placeholder-val":"{{ true }}"},["\n",["h2",{"class":"h2"},["{{t.noToday}}"]],"\n",["p",{"class":"lede"},["{{nextLine}}"]],"\n"]],"\n",["div",{"class":"btns","style":"margin-top: 10px"},[["a",{"class":"btn gold","href":"#status","onClick":"{{pickToday}}"},["{{t.makeToday}}"]],["a",{"class":"btn ghost","href":"#calendar"},["{{t.seeAll}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["section",{"id":"calendar","class":"band paper","aria-labelledby":"cal-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.calKicker}}"]],"\n",["h2",{"id":"cal-h","class":"h2"},["{{t.calTitle}}"]],"\n",["p",{"class":"lede"},["{{t.calLede}}"]],"\n",["div",{"class":"months","role":"group","aria-label":"{{t.monthLabel}}"},["\n",["sc-for",{"list":"{{months}}","as":"m","hint-placeholder-count":"13"},[["button",{"type":"button","class":"{{m.cls}}","aria-pressed":"{{m.on}}","onClick":"{{m.pick}}"},["{{m.label}}"]]]],"\n"]],"\n",["div",{"class":"evlist"},["\n",["sc-for",{"list":"{{shown}}","as":"e","hint-placeholder-count":"6"},["\n",["article",{"class":"{{e.cls}}"},["\n",["div",{"class":"edate","aria-hidden":"true"},[["span",{"class":"ed"},["{{e.day}}"]],["span",{"class":"em"},["{{e.mon}}"]]]],"\n",["div",{"class":"ebody"},["\n",["p",{"class":"etag"},[["span",{"class":"{{e.kindCls}}"},["{{e.kind}}"]],["span",{},["{{e.when}}"]],["span",{},["{{e.region}}"]]]],"\n",["h3",{},["{{e.name}}"]],"\n",["p",{"class":"body"},["{{e.desc}}"]],"\n",["p",{"class":"greet","lang":"hi"},["{{e.greet}}"]],"\n"]],"\n",["a",{"class":"btn geru sm","href":"#status","onClick":"{{e.pick}}"},["{{t.makeThis}}"]],"\n"]],"\n"]],"\n"]],"\n",["div",{"class":"card rajjat reveal"},["\n",["p",{"class":"tag"},["{{t.rjTag}}"]],"\n",["h3",{},["{{t.rjTitle}}"]],"\n",["p",{"class":"body"},["{{t.rjText}}"]],"\n"]],"\n",["p",{"class":"figcap"},["{{t.disclaimer}}"]],"\n"]],"\n"]],"\n",["div",{"class":"aipan","aria-hidden":"true"},[]],"\n",["section",{"id":"status","class":"band","style":"background: #F2E9DA","aria-labelledby":"st-h"},["\n",["div",{"class":"wrap stack"},["\n",["p",{"class":"kicker"},["{{t.stKicker}}"]],"\n",["h2",{"id":"st-h","class":"h2"},["{{t.stTitle}}"]],"\n",["p",{"class":"lede"},["{{t.stLede}}"]],"\n",["div",{"class":"maker"},["\n",["div",{"class":"card sform","role":"group"},["\n",["div",{"class":"field"},[["label",{"for":"s-occ"},["{{t.fOcc}}"]],["select",{"id":"s-occ","value":"{{occ}}","onChange":"{{onOcc}}"},[["sc-for",{"list":"{{occOptions}}","as":"o","hint-placeholder-count":"18"},[["option",{"value":"{{o.id}}"},["{{o.label}}"]]]]]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fBg}}"]],["button",{"type":"button","class":"btn sm bgbtn","onClick":"{{nextBg}}"},["{{t.bgBtn}}"]],["span",{"class":"hint"},["{{bgHint}}"]]]],"\n",["div",{"class":"field"},[["span",{"class":"flabel"},["{{t.fPhoto}}"]],["label",{"class":"upl","for":"s-photo","onDrop":"{{onDrop}}","onDragOver":"{{onDragOver}}"},[["span",{"class":"upl-i","aria-hidden":"true"},["+"]],["span",{},["{{photoState}}"]]]],["input",{"id":"s-photo","class":"upl-in","type":"file","accept":"image/*","onChange":"{{onPhoto}}"},[]],["span",{"class":"hint"},["{{t.photoHint}}"]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-name"},["{{t.fName}}"]],["input",{"type":"text","id":"s-name","maxlength":"28","autocomplete":"name","value":"{{sName}}","onChange":"{{onName}}","placeholder":"{{t.fNamePh}}"},[]]]],"\n",["div",{"class":"two"},["\n",["div",{"class":"field"},[["label",{"for":"s-vil"},["{{t.fVillage}}"]],["input",{"type":"text","id":"s-vil","maxlength":"28","value":"{{sVillage}}","onChange":"{{onVillage}}","placeholder":"{{t.fVillagePh}}"},[]]]],"\n",["div",{"class":"field"},[["label",{"for":"s-dist"},["{{t.fDist}}"]],["select",{"id":"s-dist","value":"{{sDist}}","onChange":"{{onDist}}"},[["option",{"value":""},["{{t.fDistPh}}"]],["sc-for",{"list":"{{districts}}","as":"d","hint-placeholder-count":"13"},[["option",{"value":"{{d.v}}"},["{{d.label}}"]]]]]]]],"\n"]],"\n",["div",{"class":"field"},[["label",{"for":"s-msg"},["{{t.fMsg}}"]],["textarea",{"id":"s-msg","maxlength":"90","value":"{{sMsg}}","onChange":"{{onMsg}}","placeholder":"{{t.fMsgPh}}","style":"min-height: 90px"},[]],["span",{"class":"hint"},["{{msgCount}}"]]]],"\n",["p",{"class":"privacy"},["{{t.privacy}}"]],"\n"]],"\n",["div",{"class":"preview"},["\n",["div",{"class":"mode","role":"group","aria-label":"{{t.modeLabel}}"},[["button",{"type":"button","class":"{{photoCls}}","aria-pressed":"{{photoOn}}","onClick":"{{toPhoto}}"},["{{t.modePhoto}}"]],["button",{"type":"button","class":"{{videoCls}}","aria-pressed":"{{videoOn}}","onClick":"{{toVideo}}"},["{{t.modeVideo}} ",["span",{"class":"new"},["{{t.newTag}}"]]]]]],"\n",["div",{"class":"phone"},[["div",{"id":"st-cv","class":"cv","ref":"{{hostRef}}"},[]],["sc-if",{"value":"{{hasImg}}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{statusUrl}}","alt":"{{t.previewAlt}}"},[]]]],["sc-if",{"value":"{{noImg}}","hint-placeholder-val":"{{ true }}"},[["span",{"class":"wait"},["{{t.making}}"]]]]]],"\n",["sc-if",{"value":"{{isPhoto}}","hint-placeholder-val":"{{ true }}"},[["div",{"class":"acts"},["\n",["button",{"type":"button","class":"btn geru","onClick":"{{download}}"},["{{t.download}}"]],"\n",["button",{"type":"button","class":"btn pine","onClick":"{{share}}"},["{{t.share}}"]],"\n"]]]],"\n",["sc-if",{"value":"{{isVideo}}","hint-placeholder-val":"{{ false }}"},[["p",{"class":"vhint"},["{{t.vidHint}}"]]]],"\n",["sc-if",{"value":"{{showRec}}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"rec","role":"status"},[["span",{},[["span",{"class":"dot","aria-hidden":"true"},[]],"{{recLabel}}"]],["progress",{"max":"100","value":"{{recPct}}"},["{{recPct}}%"]],["span",{},["{{t.recKeep}}"]]]]]],"\n",["sc-if",{"value":"{{canMake}}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"acts"},[["button",{"type":"button","class":"btn geru","onClick":"{{makeVideo}}"},["{{makeLabel}}"]]]]]],"\n",["sc-if",{"value":"{{hasVideo}}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"acts"},["\n",["button",{"type":"button","class":"btn pine","onClick":"{{dlVideo}}"},["{{t.dlVid}}"]],"\n",["button",{"type":"button","class":"btn pine","onClick":"{{shareVideo}}"},["{{t.share}}"]],"\n"]]]],"\n",["sc-if",{"value":"{{shareNote}}","hint-placeholder-val":"{{ false }}"},[["p",{"class":"note","role":"status"},["{{shareMsg}}"]]]],"\n",["a",{"class":"walink","href":"{{waInvite}}","target":"_blank","rel":"noopener"},["{{t.invite}}"]],"\n"]],"\n"]],"\n",["div",{"class":"card how reveal"},["\n",["h3",{},["{{t.howTitle}}"]],"\n",["ol",{},[["li",{},["{{t.how1}}"]],["li",{},["{{t.how2}}"]],["li",{},["{{t.how3}}"]],["li",{},["{{t.how4}}"]]]],"\n"]],"\n"]],"\n"]],"\n",["footer",{"class":"foot"},["\n",["div",{"class":"wrap"},["\n",["div",{"class":"row"},[["strong",{},["{{t.footBrand}}"]],["a",{"href":"{{culHref}}"},["{{t.footLink}}"]]]],"\n",["p",{"class":"credits"},["{{t.credits}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
 <script type="application/json" id="su-nav">["\n",["header",{"class":"sunav","style":"background: #0E2620; border-bottom: 3px solid #9C2F1F; font-family: Mukta, system-ui, sans-serif; color: #F3EEE4"},["\n",["nav",{"aria-label":"Main","style":"max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px"},["\n",["a",{"href":"{{homeHref}}","style":"display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-family: Martel, serif; font-weight: 800; font-size: 20px; min-height: 48px"},["\n",["svg",{"width":"38","height":"38","viewBox":"0 0 38 38","aria-hidden":"true"},[["circle",{"cx":"19","cy":"19","r":"18","fill":"#9C2F1F"},[]],["circle",{"cx":"19","cy":"19","r":"13","fill":"none","stroke":"#FFF7EC","stroke-width":"1.2","stroke-dasharray":"2 2.6"},[]],["path",{"d":"M8 26 L15 15 L19 20 L23 14 L30 26 Z","fill":"#FFF7EC"},[]],["circle",{"cx":"25.5","cy":"11","r":"2.2","fill":"#E3A73B"},[]]]],"\n",["span",{"class":"sunav-name"},["{{brand}}"]]]],"\n",["div",{"class":"sunav-links","style":"display: flex; flex-wrap: wrap; gap: 2px 18px; flex: 1 1 auto; font-size: 16px; font-weight: 500"},["\n",["sc-for",{"list":"{{links}}","as":"l","hint-placeholder-count":"7"},["\n",["sc-if",{"value":"{{l.active}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{l.href}}","aria-current":"page","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E3A73B; font-weight: 700; border-bottom: 3px solid #E3A73B"},["{{l.label}}"]]]],"\n",["sc-if",{"value":"{{l.inactive}}","hint-placeholder-val":"{{ true }}"},[["a",{"href":"{{l.href}}","style":"display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8"},["{{l.label}}"]]]],"\n"]],"\n"]],"\n",["div",{"class":"sunav-end","style":"display: flex; align-items: center; gap: 12px"},["\n",["div",{"role":"group","aria-label":"Language / भाषा","style":"display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px"},["\n",["sc-if",{"value":"{{isEn}}","hint-placeholder-val":"{{ true }}"},[["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["EN"]],["a",{"href":"{{hiHref}}","lang":"hi","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["हिंदी"]]]],"\n",["sc-if",{"value":"{{isHi}}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{enHref}}","lang":"en","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none"},["EN"]],["span",{"aria-current":"true","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #E3A73B; color: #1F1A16; font-weight: 700"},["हिंदी"]]]],"\n"]],"\n",["a",{"href":"{{donateHref}}","style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #9C2F1F; color: #FFFFFF; text-decoration: none; font-weight: 700"},["{{donate}}"]],"\n"]],"\n"]],"\n"]],"\n"]</script>
 <script>
 (function () {
@@ -591,7 +606,8 @@ privacy: 'Your photo stays on your phone. Nothing is uploaded.', previewAlt: 'Pr
 shareFail: 'This browser can’t send the picture straight to WhatsApp. Tap Download image, or take a screenshot of the status above.', shareDone: 'Done! Choose WhatsApp and then My status.', dlDone: 'Saved! Now open WhatsApp, go to Status and pick this picture.', dlTried: 'If no download started, tap Share, or take a screenshot of the status above and post that.', dlNo: 'Download is not allowed here. Tap Share, or take a screenshot of the status above.', drawFail: 'The status picture could not be made in this browser. Please open the page in Chrome or Safari.', photoFail: 'That photo could not be opened. Try another one, a JPG or PNG works best.', photoBtn: 'Choose photo', photoOk: 'Photo added', pickerTip: 'In the Claude phone app the photo button may not open. Open claude.ai in Chrome or Safari, sign in, and open this page there. On a computer you can also drag a photo onto the button.',
 howTitle: 'How to post it as your WhatsApp status', how1: 'Tap Download image and allow the save. If it does not work, take a screenshot of the status.', how2: 'Open WhatsApp and go to Updates.', how3: 'Tap the camera or pencil next to My status and pick the picture.', how4: 'Tap send. Make a new one tomorrow, the line changes every day.',
 footBrand: 'Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।', footLink: 'Read about our festivals and songs →', credits: 'Photo from Wikimedia Commons, cropped: Valley of Flowers National Park by Rohit Sharma (CC BY-SA 4.0). Dates checked in December 2026 from published panchang calendars and news reports.',
-inviteText: 'I made my pahadi WhatsApp status for our festivals. Make yours with your photo here: '
+inviteText: 'I made my pahadi WhatsApp status for our festivals. Make yours with your photo here: ',
+modeLabel: 'Kind of status', modePhoto: 'Photo status', modeVideo: 'Video status', newTag: 'NEW', vidHint: 'A 15-second moving status: the hills drift slowly, petals fall, and your photo and name appear one by one.', makeVid: 'Make the video (15 seconds)', remakeVid: 'Make the video again', recFmt: 'Making your video… {n}%', recKeep: 'Keep this screen open until it finishes.', dlVid: 'Download video', videoAlt: 'Moving preview of your WhatsApp video status', vidNo: 'This phone’s browser can’t make a video. The photo status works on every phone, so make that one.', vidFail: 'The video could not be made. Please try again, or make the photo status.', vidStopped: 'The screen went off, so the video stopped. Tap Make the video again and keep the screen on.', vidDone: 'Your video is ready! Tap Download video or Share, then post it as your WhatsApp status.', vidShareFail: 'This browser can’t send the video straight to WhatsApp. Tap Download video, then post it from WhatsApp.', vidDlDone: 'Saved! Now open WhatsApp, go to Status and pick this video.'
 },
 hi: {
 heroAlt: 'जंगल से ढकी ढलानों के बीच हरी घाटी, बादलों में बर्फ़ीली चोटियाँ', kicker: 'त्योहार और मेले', h1: 'पहाड़ों में हर मौसम का अपना त्योहार है।', sub: 'उत्तराखंड के त्योहारों, मेलों और यात्राओं का कैलेंडर, और एक स्टेटस मेकर, ताकि आप रोज़ अपनी फ़ोटो के साथ अपनों को शुभकामनाएँ भेज सकें।', onPage: 'इस पेज पर', chipToday: 'आज', chipCal: 'कैलेंडर', chipStatus: 'व्हाट्सऐप स्टेटस बनाएँ', heroCredit: 'फूलों की घाटी, चमोली',
@@ -607,7 +623,8 @@ privacy: 'आपकी फ़ोटो आपके फ़ोन में ह�
 shareFail: 'आपका ब्राउज़र सीधे व्हाट्सऐप पर तस्वीर नहीं भेज पा रहा। तस्वीर डाउनलोड कीजिए, फिर व्हाट्सऐप से लगाइए।', shareDone: 'हो गया! व्हाट्सऐप चुनिए, फिर माय स्टेटस।', dlDone: 'सेव हो गई! अब व्हाट्सऐप खोलिए, स्टेटस में जाकर यही तस्वीर चुनिए।', dlTried: 'अगर डाउनलोड शुरू न हो, तो शेयर दबाइए, या ऊपर बने स्टेटस का स्क्रीनशॉट लेकर वही लगाइए।', dlNo: 'यहाँ डाउनलोड की अनुमति नहीं है। शेयर दबाइए, या ऊपर बने स्टेटस का स्क्रीनशॉट लीजिए।', drawFail: 'इस ब्राउज़र में स्टेटस तस्वीर नहीं बन पाई। कृपया पेज Chrome या Safari में खोलिए।', photoFail: 'यह फ़ोटो नहीं खुल पाई। कोई दूसरी फ़ोटो चुनिए, JPG या PNG सबसे अच्छी रहती है।', photoBtn: 'फ़ोटो चुनें', photoOk: 'फ़ोटो लग गई', pickerTip: 'Claude फ़ोन ऐप में फ़ोटो वाला बटन शायद न खुले। Chrome या Safari में claude.ai खोलिए, साइन इन कीजिए और वहीं यह पेज खोलिए। कंप्यूटर पर फ़ोटो को बटन पर खींचकर भी डाल सकते हैं।',
 howTitle: 'व्हाट्सऐप स्टेटस पर कैसे लगाएँ', how1: 'तस्वीर डाउनलोड करें पर टैप कीजिए और सेव की अनुमति दीजिए। न चले तो स्टेटस का स्क्रीनशॉट ले लीजिए।', how2: 'व्हाट्सऐप खोलिए और अपडेट्स में जाइए।', how3: 'माय स्टेटस के पास कैमरा या पेंसिल पर टैप करके तस्वीर चुनिए।', how4: 'भेजिए। कल फिर नया बनाइए, लाइन रोज़ बदलती है।',
 footBrand: 'Save Uttarakhand · हमारे पहाड़, हमारी ज़िम्मेदारी।', footLink: 'हमारे त्योहारों और गीतों के बारे में पढ़िए →', credits: 'तस्वीर विकिमीडिया कॉमन्स से, काट-छाँट के साथ: Valley of Flowers National Park — Rohit Sharma (CC BY-SA 4.0)। तिथियाँ दिसंबर 2026 में प्रकाशित पंचांग और समाचारों से जाँची गईं।',
-inviteText: 'मैंने अपने त्योहारों के लिए पहाड़ी व्हाट्सऐप स्टेटस बनाया। आप भी अपनी फ़ोटो के साथ यहाँ बनाइए: '
+inviteText: 'मैंने अपने त्योहारों के लिए पहाड़ी व्हाट्सऐप स्टेटस बनाया। आप भी अपनी फ़ोटो के साथ यहाँ बनाइए: ',
+modeLabel: 'स्टेटस का प्रकार', modePhoto: 'फ़ोटो स्टेटस', modeVideo: 'वीडियो स्टेटस', newTag: 'नया', vidHint: '15 सेकंड का चलता स्टेटस: पहाड़ धीरे-धीरे सरकते हैं, फूल गिरते हैं, और आपकी फ़ोटो व नाम एक-एक करके आते हैं।', makeVid: 'वीडियो बनाइए (15 सेकंड)', remakeVid: 'वीडियो फिर से बनाइए', recFmt: 'आपका वीडियो बन रहा है… {n}%', recKeep: 'पूरा होने तक यही स्क्रीन खुली रखिए।', dlVid: 'वीडियो डाउनलोड करें', videoAlt: 'आपके व्हाट्सऐप वीडियो स्टेटस की चलती झलक', vidNo: 'इस फ़ोन का ब्राउज़र वीडियो नहीं बना पा रहा। फ़ोटो स्टेटस हर फ़ोन पर चलता है, वही बनाइए।', vidFail: 'वीडियो नहीं बन पाया। फिर से कोशिश कीजिए, या फ़ोटो स्टेटस बनाइए।', vidStopped: 'स्क्रीन बंद हो गई, इसलिए वीडियो रुक गया। वीडियो फिर से बनाइए पर टैप कीजिए और स्क्रीन चालू रखिए।', vidDone: 'आपका वीडियो तैयार है! वीडियो डाउनलोड करें या शेयर करें, फिर व्हाट्सऐप स्टेटस पर लगाइए।', vidShareFail: 'आपका ब्राउज़र सीधे व्हाट्सऐप पर वीडियो नहीं भेज पा रहा। वीडियो डाउनलोड कीजिए, फिर व्हाट्सऐप से लगाइए।', vidDlDone: 'सेव हो गया! अब व्हाट्सऐप खोलिए, स्टेटस में जाकर यही वीडियो चुनिए।'
 }
 };
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? ''));
@@ -735,26 +752,41 @@ if (maxLines && lines.length > maxLines) { const out = lines.slice(0, maxLines);
 return lines;
 };
 
+// Video status: 15 seconds of gentle motion, recorded as MP4 in the visitor's own browser. Nothing is uploaded.
+const DUR = 15;
+const ease = (p) => { const q = p < 0 ? 0 : p > 1 ? 1 : p; return 1 - Math.pow(1 - q, 3); };
+const PETALS = ['#F6A623', '#E8742B', '#F2C14E', '#D94F2B', '#FFD27A'];
+const videoMime = () => {
+try {
+if (typeof MediaRecorder === 'undefined' || typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return '';
+for (const m of ['video/mp4;codecs=avc1.42E01F', 'video/mp4;codecs=avc1', 'video/mp4']) { if (MediaRecorder.isTypeSupported(m)) return m; }
+} catch (e) { /* no video recording in this browser */ }
+return '';
+};
+
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 const today = keyOf(new Date());
 const cur = EV.find((e) => e.d === today || (e.end && e.d <= today && today <= e.end));
-this.state = { month: 'all', occ: cur ? cur.id : 'daily', sName: '', sVillage: '', sDist: '', sMsg: '', statusUrl: '', shareMsg: '', photoTick: 0, bgN: 0, cvOk: false, hasPhoto: false };
+this.state = { month: 'all', occ: cur ? cur.id : 'daily', sName: '', sVillage: '', sDist: '', sMsg: '', statusUrl: '', shareMsg: '', photoTick: 0, bgN: 0, cvOk: false, hasPhoto: false, mode: 'photo', vidOk: false, recording: false, recPct: 0, videoReady: false };
 this.hostRef = (el) => { if (el) { this.host = el; if (this.canvas && this.canvas.parentNode !== el) this.mount(this.canvas); } };
 this.photo = null;
 this.blob = null;
 }
 componentDidMount() {
 try { if (window.claude && window.claude.use) this.dlP = window.claude.use('downloads'); } catch (e) { this.dlP = null; }
+this.vidMime = videoMime();
+this.lastMode = 'photo';
+if (this.vidMime) this.setState({ vidOk: true });
 this.lastKey = this.drawKey();
 this.draw();
 }
-mount(c) {
+mount(c, label) {
 const host = this.host || document.getElementById('st-cv');
 if (!host) return false;
 while (host.firstChild) host.removeChild(host.firstChild);
-c.setAttribute('role', 'img'); c.setAttribute('aria-label', T[LANG].previewAlt);
+c.setAttribute('role', 'img'); c.setAttribute('aria-label', label || T[LANG].previewAlt);
 host.appendChild(c);
 return true;
 }
@@ -763,14 +795,20 @@ const s = this.state || {};
 return [s.occ, s.sName, s.sVillage, s.sDist, s.sMsg, s.photoTick, s.bgN].join('|');
 }
 componentDidUpdate() {
+if (this.state.mode !== this.lastMode) {
+this.lastMode = this.state.mode;
+if (this.state.mode === 'video') this.startPreview();
+else if (this.canvas) this.mount(this.canvas);
+}
 const k = this.drawKey();
 if (k !== this.lastKey) {
 this.lastKey = k;
+if (this.state.videoReady && !this.recordingNow) { this.videoBlob = null; this.setState({ videoReady: false }); }
 clearTimeout(this.timer);
 this.timer = setTimeout(() => this.draw(), 200);
 }
 }
-componentWillUnmount() { clearTimeout(this.timer); }
+componentWillUnmount() { clearTimeout(this.timer); if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; if (this.io) this.io.disconnect(); }
 async draw() {
 this.paint();
 if (!this.fontsDone && document.fonts && document.fonts.load) {
@@ -780,37 +818,51 @@ await Promise.race([Promise.all([document.fonts.load('800 100px Martel'), docume
 this.paint();
 }
 }
-paint() {
-try {
+// What goes on the status, laid out once, so the photo status and every video frame match.
+scene() {
 const s = this.state;
 const ev = EV.find((e) => e.id === s.occ);
-const W = 1080, H = 1920;
-const c = document.createElement('canvas'); c.width = W; c.height = H;
-const x = c.getContext('2d');
-const th = this.paintBg(x, W, H, ev);
-x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 14;
-// header
-x.fillStyle = '#E3A73B'; x.font = '700 40px Mukta, sans-serif';
-x.fillText('SAVE UTTARAKHAND · सेव उत्तराखंड', W / 2, 160);
+const W = 1080;
+const m = this.measure || (this.measure = document.createElement('canvas').getContext('2d'));
+const items = [];
+const add = (txt, font, color, y, at, fx) => items.push({ txt, font, color, y, at, fx });
+add('SAVE UTTARAKHAND · सेव उत्तराखंड', '700 40px Mukta, sans-serif', '#E3A73B', 160, 0.2, 'fade');
 const dt = ev ? parse(ev.d) : new Date();
 const dateLine = ev && ev.wHi ? ev.wHi + ' ' + dt.getFullYear() : dt.getDate() + ' ' + MON.hi[dt.getMonth()] + ' ' + dt.getFullYear() + ', ' + WEEK.hi[dt.getDay()];
-x.fillStyle = 'rgba(255,247,236,0.85)'; x.font = '500 40px Mukta, sans-serif';
-x.fillText(dateLine, W / 2, 222);
-// title
+add(dateLine, '500 40px Mukta, sans-serif', 'rgba(255,247,236,0.85)', 222, 0.5, 'fade');
 const title = ev ? ev.hi : 'आज का पहाड़ी संदेश';
-x.fillStyle = '#FFF7EC'; x.font = '800 104px Martel, serif';
-let tl = wrapLines(x, title, 900, 2);
-if (tl.length > 1) { x.font = '800 86px Martel, serif'; tl = wrapLines(x, title, 900, 2); }
-let y = 360; tl.forEach((l) => { x.fillText(l, W / 2, y); y += 112; });
-// greeting
-const dayIdx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
-const greet = ev ? ev.g : DAILY[dayIdx % DAILY.length];
-x.fillStyle = '#F6C766'; x.font = '700 54px Mukta, sans-serif';
-wrapLines(x, greet, 900, 2).forEach((l) => { x.fillText(l, W / 2, y + 10); y += 70; });
-// photo, blended softly into the background with no ring around it
-if (this.photo) {
-const pcx = W / 2, pcy = 1010, rw = 430, rh = 480;
+let tf = '800 104px Martel, serif'; m.font = tf;
+let tl = wrapLines(m, title, 900, 2);
+if (tl.length > 1) { tf = '800 86px Martel, serif'; m.font = tf; tl = wrapLines(m, title, 900, 2); }
+let y = 360; tl.forEach((l, i) => { add(l, tf, '#FFF7EC', y, 0.9 + i * 0.35, 'title'); y += 112; });
+const greet = ev ? ev.g : DAILY[dayOfYear() % DAILY.length];
+const gf = '700 54px Mukta, sans-serif'; m.font = gf;
+wrapLines(m, greet, 900, 2).forEach((l, i) => { add(l, gf, '#F6C766', y + 10, 1.8 + i * 0.3, 'up'); y += 70; });
+const photo = this.photoLayer();
+if (photo) items.push({ photo, at: 2.6 });
+y = 1450;
+const name = (s.sName || '').trim();
+const dRow = DIST.find((d) => d.split('|')[0] === s.sDist);
+const place = [(s.sVillage || '').trim(), dRow ? dRow.split('|')[1] : ''].filter(Boolean).join(', ');
+if (name) { const f = '800 76px Martel, serif'; m.font = f; add(wrapLines(m, name, 900, 1)[0], f, '#FFF7EC', y, 3.5, 'pop'); y += 70; }
+if (place) { const f = '500 46px Mukta, sans-serif'; m.font = f; add(wrapLines(m, place, 900, 1)[0], f, 'rgba(255,247,236,0.88)', y, 3.9, 'up'); y += 60; }
+const msg = (s.sMsg || '').trim();
+if (msg) { const f = '500 48px Mukta, sans-serif'; m.font = f; y += 20; wrapLines(m, msg, 880, 2).forEach((l, i) => { add(l, f, '#FFF7EC', y, 4.3 + i * 0.3, 'up'); y += 62; }); }
+add('हमारे पहाड़, हमारी ज़िम्मेदारी', '700 42px Mukta, sans-serif', 'rgba(255,247,236,0.9)', 1770, 5.0, 'up');
+add('saveuttarakhand.org', '700 38px Mukta, sans-serif', '#E3A73B', 1826, 5.3, 'fade');
+const th = ev ? (THEME[ev.th] || THEME.pine) : THEME.pine;
+return { ev, th, bg: this.bgNameOf(ev), items, seed: hashOf((ev ? ev.id : 'daily') + '|' + (s.bgN || 0)) };
+}
+bgNameOf(ev) {
+const n = this.state.bgN || 0;
+if (ev) { const first = FEST_BG[ev.id] || DAILY_BG[hashOf(ev.id) % DAILY_BG.length]; const list = [first].concat(DAILY_BG.filter((d) => d !== first)); return list[n % list.length]; }
+return DAILY_BG[(dayOfYear() + n) % DAILY_BG.length];
+}
+// The visitor's photo, blended softly into the background with no ring around it. Made once per photo.
+photoLayer() {
+if (!this.photo) return null;
+if (this.pc && this.pcTick === this.state.photoTick) return this.pc;
+const rw = 430, rh = 480;
 const pc = document.createElement('canvas'); pc.width = rw * 2; pc.height = rh * 2;
 const p = pc.getContext('2d'); const im = this.photo;
 const sc = Math.max(pc.width / im.width, pc.height / im.height), w = im.width * sc, h = im.height * sc;
@@ -819,43 +871,165 @@ p.globalCompositeOperation = 'destination-in';
 p.save(); p.translate(rw, rh); p.scale(1, rh / rw);
 const fg = p.createRadialGradient(0, 0, 0, 0, 0, rw); fg.addColorStop(0, 'rgba(0,0,0,1)'); fg.addColorStop(0.42, 'rgba(0,0,0,1)'); fg.addColorStop(0.75, 'rgba(0,0,0,0.55)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
 p.fillStyle = fg; p.fillRect(-rw, -rw, rw * 2, rw * 2); p.restore();
-x.shadowBlur = 0; x.drawImage(pc, pcx - rw, pcy - rh);
+this.pc = pc; this.pcTick = this.state.photoTick;
+return pc;
 }
-x.shadowBlur = 14;
-// name and place
-y = 1450;
-const name = (s.sName || '').trim();
-const dRow = DIST.find((d) => d.split('|')[0] === s.sDist);
-const place = [(s.sVillage || '').trim(), dRow ? dRow.split('|')[1] : ''].filter(Boolean).join(', ');
-if (name) { x.fillStyle = '#FFF7EC'; x.font = '800 76px Martel, serif'; x.fillText(wrapLines(x, name, 900, 1)[0], W / 2, y); y += 70; }
-if (place) { x.fillStyle = 'rgba(255,247,236,0.88)'; x.font = '500 46px Mukta, sans-serif'; x.fillText(wrapLines(x, place, 900, 1)[0], W / 2, y); y += 60; }
-const msg = (s.sMsg || '').trim();
-if (msg) { x.fillStyle = '#FFF7EC'; x.font = '500 48px Mukta, sans-serif'; y += 20; wrapLines(x, msg, 880, 2).forEach((l) => { x.fillText(l, W / 2, y); y += 62; }); }
-// footer
-x.fillStyle = 'rgba(255,247,236,0.9)'; x.font = '700 42px Mukta, sans-serif';
-x.fillText('हमारे पहाड़, हमारी ज़िम्मेदारी', W / 2, 1770);
-x.fillStyle = '#E3A73B'; x.font = '700 38px Mukta, sans-serif';
-x.fillText('saveuttarakhand.org', W / 2, 1826);
+// One frame in 1080 by 1920 units. tm is seconds into the video, or null for the still photo status. k is the canvas scale, for shadows.
+renderFrame(x, sc, tm, k) {
+const W = 1080, H = 1920, still = tm == null, th = sc.th;
+x.save();
+x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.shadowBlur = 0;
+const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th[0]); g.addColorStop(1, th[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+const im = this.bgImage(sc.bg);
+if (im) {
+let z = 1, dx = 0, dy = 0;
+if (!still) { const p = Math.min(1, Math.max(0, tm / DUR)); const dir = sc.seed % 2 ? 1 : -1; z = 1.06 + 0.1 * p; dx = dir * (p - 0.5) * 50; dy = (0.5 - p) * 40; }
+const s2 = Math.max(W / im.width, H / im.height) * z, w = im.width * s2, h = im.height * s2;
+x.drawImage(im, (W - w) / 2 + dx, (H - h) / 2 + dy, w, h);
+}
+if (sc.ev) { x.globalAlpha = 0.28; const tg = x.createLinearGradient(0, 0, 0, H); tg.addColorStop(0, th[0]); tg.addColorStop(1, th[1]); x.fillStyle = tg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+const top = x.createLinearGradient(0, 0, 0, 820); top.addColorStop(0, 'rgba(6,14,10,0.78)'); top.addColorStop(1, 'rgba(6,14,10,0)'); x.fillStyle = top; x.fillRect(0, 0, W, 820);
+const bot = x.createLinearGradient(0, 1250, 0, H); bot.addColorStop(0, 'rgba(6,14,10,0)'); bot.addColorStop(1, 'rgba(6,14,10,0.86)'); x.fillStyle = bot; x.fillRect(0, 1250, W, H - 1250);
+if (!still) {
+if (tm < 0.7) { x.globalAlpha = 0.65 * (1 - tm / 0.7); x.fillStyle = '#06100C'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+this.particles(x, sc, tm);
+}
+x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+x.shadowColor = 'rgba(0,0,0,0.55)';
+for (const it of sc.items) {
+const p = still ? 1 : ease((tm - it.at) / (it.photo ? 1.2 : 0.8));
+if (p <= 0) continue;
+x.globalAlpha = p;
+if (it.photo) {
+x.shadowBlur = 0;
+const pc = it.photo, z = still ? 1 : 0.9 + 0.1 * p, fl = still ? 0 : Math.sin(Math.max(0, tm - it.at) * 1.3) * 6;
+x.save(); x.translate(W / 2, 1010 + fl); x.scale(z, z); x.drawImage(pc, -pc.width / 2, -pc.height / 2); x.restore();
+continue;
+}
+x.shadowBlur = 14 * k;
+x.fillStyle = it.color; x.font = it.font;
+if (still || p >= 1 || it.fx === 'fade') { x.fillText(it.txt, W / 2, it.y); continue; }
+const off = 1 - p;
+if (it.fx === 'title' || it.fx === 'pop') {
+const z = it.fx === 'title' ? 1 + 0.12 * off : 0.85 + 0.15 * p;
+x.save(); x.translate(W / 2, it.y + off * 20); x.scale(z, z); x.fillText(it.txt, 0, 0); x.restore();
+} else x.fillText(it.txt, W / 2, it.y + off * 40);
+}
+x.globalAlpha = 1; x.shadowBlur = 0;
+if (!still) {
+// a soft band of light passes over the picture twice
+for (const s0 of [6.5, 11]) {
+const p = (tm - s0) / 1.4;
+if (p > 0 && p < 1) {
+const cx = -500 + p * 2080;
+const gg = x.createLinearGradient(cx - 220, 0, cx + 220, 260);
+gg.addColorStop(0, 'rgba(255,236,190,0)'); gg.addColorStop(0.5, 'rgba(255,236,190,0.16)'); gg.addColorStop(1, 'rgba(255,236,190,0)');
+x.globalCompositeOperation = 'lighter'; x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+}
+}
+}
+x.restore();
+}
+// Falling marigold petals for a festival, light snow for the daily status.
+particles(x, sc, tm) {
+const R = rng(sc.seed ^ 0x5bd1e995);
+const fest = !!sc.ev, fade = Math.min(1, tm / 1.5);
+x.save(); x.shadowBlur = 0;
+for (let i = 0; i < 32; i++) {
+const x0 = R() * 1080, y0 = R() * 1920, sp = (fest ? 60 : 35) + R() * 60, sw = 18 + R() * 36, f = 0.5 + R() * 0.8, ph = R() * TAU, sz = 8 + R() * 10, a = 0.45 + R() * 0.45, spin = (R() - 0.5) * 2.4;
+const py = ((y0 + sp * tm) % 2040) - 60, px = x0 + Math.sin(tm * f + ph) * sw;
+x.globalAlpha = a * fade;
+if (fest) {
+x.save(); x.translate(px, py); x.rotate(ph + tm * spin); x.fillStyle = PETALS[i % PETALS.length];
+x.beginPath(); x.ellipse(0, 0, sz, sz * 0.55, 0, 0, TAU); x.fill(); x.restore();
+} else {
+x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(px, py, sz * 0.35, 0, TAU); x.fill();
+}
+}
+x.restore();
+}
+paint() {
+try {
+const sc = this.scene(); this.sc = sc;
+const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+this.renderFrame(c.getContext('2d'), sc, null, 1);
 this.canvas = c;
+if (this.state.mode === 'video') { if (!this.recordingNow) { this.t0 = performance.now(); this.startPreview(); } return; }
 if (this.mount(c)) { if (!this.state.cvOk) this.setState({ cvOk: true }); }
 else { let url = ''; try { url = c.toDataURL('image/jpeg', 0.9); } catch (e) { url = ''; } this.setState({ statusUrl: url }); }
 } catch (err) {
 this.setState({ shareMsg: T[LANG].drawFail });
 }
 }
-paintBg(x, W, H, ev) {
-const n = this.state.bgN || 0;
-const th = ev ? (THEME[ev.th] || THEME.pine) : THEME.pine;
-const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th[0]); g.addColorStop(1, th[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-let name;
-if (ev) { const first = FEST_BG[ev.id] || DAILY_BG[hashOf(ev.id) % DAILY_BG.length]; const list = [first].concat(DAILY_BG.filter((d) => d !== first)); name = list[n % list.length]; }
-else name = DAILY_BG[(dayOfYear() + n) % DAILY_BG.length];
-const im = this.bgImage(name);
-if (im) { const sc = Math.max(W / im.width, H / im.height), w = im.width * sc, h = im.height * sc; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
-if (ev) { x.globalAlpha = 0.28; const tg = x.createLinearGradient(0, 0, 0, H); tg.addColorStop(0, th[0]); tg.addColorStop(1, th[1]); x.fillStyle = tg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
-const top = x.createLinearGradient(0, 0, 0, 820); top.addColorStop(0, 'rgba(6,14,10,0.78)'); top.addColorStop(1, 'rgba(6,14,10,0)'); x.fillStyle = top; x.fillRect(0, 0, W, 820);
-const bot = x.createLinearGradient(0, 1250, 0, H); bot.addColorStop(0, 'rgba(6,14,10,0)'); bot.addColorStop(1, 'rgba(6,14,10,0.86)'); x.fillStyle = bot; x.fillRect(0, 1250, W, H - 1250);
-return th;
+// While video status is picked, the phone frame plays the video on a loop.
+startPreview() {
+if (this.recordingNow) return;
+if (!this.pv) { this.pv = document.createElement('canvas'); this.pv.width = 540; this.pv.height = 960; }
+if (this.mount(this.pv, T[LANG].videoAlt) && !this.state.cvOk) this.setState({ cvOk: true });
+if (!this.io && this.host && typeof IntersectionObserver !== 'undefined') { this.io = new IntersectionObserver((es) => { this.offscreen = !es[0].isIntersecting; }); this.io.observe(this.host); }
+if (this.raf) return;
+if (!this.t0) this.t0 = performance.now();
+const loop = (now) => {
+if (this.state.mode !== 'video' || this.recordingNow) { this.raf = 0; return; }
+this.raf = requestAnimationFrame(loop);
+if (this.offscreen || !this.sc) return;
+const tm = Math.max(0, (now - this.t0) / 1000) % (DUR + 2);
+const x = this.pv.getContext('2d'); x.setTransform(0.5, 0, 0, 0.5, 0, 0);
+this.renderFrame(x, this.sc, Math.min(tm, DUR), 0.5);
+};
+this.raf = requestAnimationFrame(loop);
+}
+async makeVideo() {
+const t = T[LANG];
+if (this.recordingNow) return;
+const mime = this.vidMime || videoMime();
+if (!mime) { this.setState({ shareMsg: t.vidNo }); return; }
+// wait a moment for the background photo, so the video doesn't start on plain colour
+for (let i = 0; i < 30 && this.sc && !this.bgImage(this.sc.bg); i++) await new Promise((r) => setTimeout(r, 100));
+const sc = this.sc; if (!sc) return;
+const k = 720 / 1080;
+const c = document.createElement('canvas'); c.width = 720; c.height = 1280;
+const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0);
+this.renderFrame(x, sc, 0, k);
+let stream, rec;
+const chunks = [];
+try {
+stream = c.captureStream(30);
+rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+} catch (e) { this.setState({ shareMsg: t.vidFail }); return; }
+rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+const stopped = new Promise((res) => { rec.onstop = res; rec.onerror = res; });
+let aborted = false, finish;
+const ran = new Promise((res) => { finish = res; });
+const onHide = () => { if (document.hidden) { aborted = true; finish(); } };
+document.addEventListener('visibilitychange', onHide);
+this.recordingNow = true;
+if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+this.videoBlob = null;
+this.mount(c, t.videoAlt);
+this.setState({ recording: true, recPct: 0, videoReady: false, shareMsg: '' });
+try { rec.start(1000); } catch (e) { aborted = true; finish(); }
+const t0 = performance.now(); let last = -5;
+const step = (now) => {
+if (aborted) return;
+const tm = (now - t0) / 1000;
+this.renderFrame(x, sc, Math.min(tm, DUR), k);
+const pct = Math.min(100, Math.floor(tm / DUR * 100));
+if (pct - last >= 5) { last = pct; this.setState({ recPct: pct }); }
+if (tm < DUR + 0.4) requestAnimationFrame(step); else finish();
+};
+requestAnimationFrame(step);
+await ran;
+try { if (rec.state !== 'inactive') rec.stop(); } catch (e) { /* already stopped */ }
+await Promise.race([stopped, new Promise((r) => setTimeout(r, 4000))]);
+try { stream.getTracks().forEach((tr) => tr.stop()); } catch (e) { /* fine */ }
+document.removeEventListener('visibilitychange', onHide);
+this.recordingNow = false;
+const blob = new Blob(chunks, { type: 'video/mp4' });
+if (aborted || !blob.size) { this.setState({ recording: false, shareMsg: aborted ? t.vidStopped : t.vidFail }); this.startPreview(); return; }
+this.videoBlob = blob;
+this.setState({ recording: false, recPct: 100, videoReady: true, shareMsg: t.vidDone });
+this.startPreview();
 }
 bgImage(name) {
 this.bgCache = this.bgCache || {};
@@ -883,17 +1057,20 @@ rd.onerror = () => this.setState({ shareMsg: t.photoFail });
 rd.readAsDataURL(file);
 } catch (e) { this.setState({ shareMsg: t.photoFail }); }
 }
-async download() {
+async download(video) {
 const t = T[LANG];
+let name, blob = null;
+if (video) { blob = this.videoBlob; name = (this.fileName || 'pahadi-status.jpg').replace(/\.jpg$/, '.mp4'); }
+else {
 const c = this.canvas; if (!c) return;
-const name = this.fileName || 'pahadi-status.jpg';
-let blob = null;
+name = this.fileName || 'pahadi-status.jpg';
 try { blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92)); } catch (e) { blob = null; }
+}
 if (!blob) { this.setState({ shareMsg: t.dlNo }); return; }
 let dl = null;
 try { if (this.dlP) dl = await Promise.race([this.dlP, new Promise((r) => setTimeout(() => r(null), 4000))]); } catch (e) { dl = null; }
 if (dl && dl.save) {
-try { await dl.save({ filename: name, data: blob }); this.setState({ shareMsg: t.dlDone }); }
+try { await dl.save({ filename: name, data: blob }); this.setState({ shareMsg: video ? t.vidDlDone : t.dlDone }); }
 catch (e) { this.setState({ shareMsg: e && e.code === 'declined' ? '' : t.dlNo }); }
 return;
 }
@@ -902,20 +1079,25 @@ const u = URL.createObjectURL(blob);
 const a = document.createElement('a'); a.href = u; a.download = name; a.rel = 'noopener';
 document.body.appendChild(a); a.click(); a.remove();
 setTimeout(() => URL.revokeObjectURL(u), 10000);
-this.setState({ shareMsg: t.dlTried });
+this.setState({ shareMsg: video ? t.vidDlDone : t.dlTried });
 } catch (e) { this.setState({ shareMsg: t.dlNo }); }
 }
-async share() {
+async share(video) {
 const t = T[LANG];
+const fail = video ? t.vidShareFail : t.shareFail;
 try {
+let file;
+if (video) { if (!this.videoBlob) return; file = new File([this.videoBlob], 'pahadi-status.mp4', { type: 'video/mp4' }); }
+else {
 const c = this.canvas; if (!c) return;
 const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.9));
-const file = new File([blob], 'pahadi-status.jpg', { type: 'image/jpeg' });
+file = new File([blob], 'pahadi-status.jpg', { type: 'image/jpeg' });
+}
 if (navigator.canShare && navigator.canShare({ files: [file] })) {
 await navigator.share({ files: [file] });
 this.setState({ shareMsg: t.shareDone });
-} else { this.setState({ shareMsg: t.shareFail }); }
-} catch (err) { this.setState({ shareMsg: t.shareFail }); }
+} else { this.setState({ shareMsg: fail }); }
+} catch (err) { if (!(err && err.name === 'AbortError')) this.setState({ shareMsg: fail }); }
 }
 renderVals() {
 const t = T[LANG];
@@ -967,9 +1149,17 @@ onVillage: (e) => this.setState({ sVillage: e.target.value }),
 onDist: (e) => this.setState({ sDist: e.target.value }),
 onMsg: (e) => this.setState({ sMsg: e.target.value }),
 noSubmit: (e) => e.preventDefault(),
-statusUrl: s.statusUrl, hasImg: !s.cvOk && !!s.statusUrl, noImg: !s.cvOk && !s.statusUrl, hostRef: this.hostRef, download: () => this.download(), onDrop: (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) this.loadPhoto(f); }, onDragOver: (e) => e.preventDefault(), photoState: s.hasPhoto ? t.photoOk : t.photoBtn,
+statusUrl: s.statusUrl, hasImg: !s.cvOk && !!s.statusUrl, noImg: !s.cvOk && !s.statusUrl, hostRef: this.hostRef, download: () => this.download(false), onDrop: (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) this.loadPhoto(f); }, onDragOver: (e) => e.preventDefault(), photoState: s.hasPhoto ? t.photoOk : t.photoBtn,
 fileName: this.fileName,
-share: () => this.share(),
+share: () => this.share(false),
+isPhoto: s.mode !== 'video', isVideo: s.mode === 'video',
+photoCls: s.mode !== 'video' ? 'on' : '', videoCls: s.mode === 'video' ? 'on' : '',
+photoOn: s.mode !== 'video' ? 'true' : 'false', videoOn: s.mode === 'video' ? 'true' : 'false',
+toPhoto: () => { if (!this.recordingNow) this.setState({ mode: 'photo', shareMsg: '' }); },
+toVideo: () => this.setState({ mode: 'video', shareMsg: s.vidOk ? '' : t.vidNo }),
+showRec: s.mode === 'video' && s.recording, recPct: String(s.recPct), recLabel: fill(t.recFmt, { n: s.recPct }),
+canMake: s.mode === 'video' && s.vidOk && !s.recording, makeLabel: s.videoReady ? t.remakeVid : t.makeVid, makeVideo: () => this.makeVideo(),
+hasVideo: s.mode === 'video' && s.videoReady && !s.recording, dlVideo: () => this.download(true), shareVideo: () => this.share(true),
 shareNote: !!s.shareMsg, shareMsg: s.shareMsg,
 waInvite: 'https://wa.me/?text=' + enc(t.inviteText + SITE),
 culHref: L === 'hi' ? 'Culture-hi.html' : 'Culture.html'
