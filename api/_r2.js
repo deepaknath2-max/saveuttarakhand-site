@@ -40,3 +40,17 @@ export function r2Key(url) {
   const key = u.pathname.slice(1);
   return /^yaad\/media\/m\d{10,14}-[a-z0-9]{6,16}\.[a-z0-9]{2,4}$/.test(key) ? key : '';
 }
+
+// Small JSON files the site keeps for itself (for example the news cache), read and written with the same keys.
+export async function r2GetJson(key) {
+  const r = await aws().fetch(endpoint(key), { method: 'GET' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('r2 get ' + r.status);
+  try { return JSON.parse(await r.text()); } catch (e) { return null; }
+}
+
+export async function r2PutJson(key, obj) {
+  const r = await aws().fetch(endpoint(key), { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(obj) });
+  if (!r.ok) throw new Error('r2 put ' + r.status);
+  return true;
+}
