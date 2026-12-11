@@ -18,7 +18,7 @@ export const R = {
 };
 
 // Per network address, per hour.
-const LIMITS = { ans: 60, suggest: 10, say: 10 };
+const LIMITS = { ans: 60, suggest: 10, say: 10, visit: 300 };
 export async function allowedRoz(request, kind) {
   const key = 'r:rl:' + kind + ':' + ipTag(request) + ':' + Math.floor(Date.now() / 3600000);
   const [n] = await redis([['INCR', key], ['EXPIRE', key, 3700]]);

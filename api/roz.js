@@ -115,6 +115,19 @@ async function say(request, b) {
   return json({ ok: true, held: true });
 }
 
+// Site visitors, shown in every page's footer. Each phone or computer counts once in all and once a
+// day (a HyperLogLog, so the count stays small however many come). Pages call this once a session.
+const VK = 'su:visit:all', VD = (d) => 'su:visit:d:' + d;
+async function visit(request, b) {
+  if (!devOk(b.dev)) return json({ error: 'bad' }, 400);
+  const kd = VD(dayNo());
+  const add = await allowedRoz(request, 'visit');
+  const cmds = add ? [['PFADD', VK, b.dev], ['PFADD', kd, b.dev], ['EXPIRE', kd, 259200]] : [];
+  const out = await redis(cmds.concat([['PFCOUNT', VK], ['PFCOUNT', kd]]));
+  const total = Number(out[out.length - 2]) || 0, today = Number(out[out.length - 1]) || 0;
+  return json({ ok: true, total, today }, 200, { 'cache-control': 'no-store' });
+}
+
 export async function POST(request) {
   if (!dbReady()) return json({ error: 'off' }, 503);
   const b = await body(request, 3000);
@@ -124,6 +137,7 @@ export async function POST(request) {
       if (!(await allowedRoz(request, 'ans'))) return json({ error: 'slow' }, 429);
       return await answer(b);
     }
+    if (b.act === 'visit') return await visit(request, b);
     if (b.act === 'suggest') return await suggest(request, b);
     if (b.act === 'say') return await say(request, b);
     return json({ error: 'bad' }, 400);
