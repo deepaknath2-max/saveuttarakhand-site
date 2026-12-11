@@ -306,11 +306,20 @@ try { d = new URLSearchParams(location.search).get('zila') || localStorage.getIt
 if (d !== '' && !(Number(d) >= 0 && Number(d) <= 12)) d = '';
 if (d) this.setState({ dist: d });
 if (typeof fetch !== 'function') return;
-fetch(/\.vercel\.app$/.test(location.hostname) ? 'https://saveuttarakhand.org/api/news' : '/api/news').then((r) => (r.ok ? r.json() : null)).then((j) => {
-if (!j || !j.on || !Array.isArray(j.items)) { this.setState({ status: 'off' }); return; }
+// The last list this browser saw shows at once; the fresh one replaces it when it arrives.
+const use = (j, saved) => {
+if (!j || !j.on || !Array.isArray(j.items)) return false;
 const items = j.items.filter((x) => x && x.link && /^https:\/\//.test(x.link) && x.t && x.s && x.s[LANG]);
-this.setState({ items, waiting: j.waiting || 0, status: items.length ? 'ok' : 'off' });
-}).catch(() => this.setState({ status: 'off' }));
+if (!items.length) return false;
+this.setState({ items, waiting: saved ? 0 : (j.waiting || 0), status: 'ok' });
+return true;
+};
+let had = false;
+try { const c = JSON.parse(localStorage.getItem('su-news-last') || 'null'); if (c && Date.now() - c.t < 3 * 86400000) had = use(c.j, true); } catch (e) { /* ignore */ }
+fetch(/\.vercel\.app$/.test(location.hostname) ? 'https://saveuttarakhand.org/api/news' : '/api/news').then((r) => (r.ok ? r.json() : null)).then((j) => {
+if (use(j, false)) { try { localStorage.setItem('su-news-last', JSON.stringify({ t: Date.now(), j: { on: true, items: j.items } })); } catch (e) { /* ignore */ } }
+else if (!had) this.setState({ status: 'off' });
+}).catch(() => { if (!had) this.setState({ status: 'off' }); });
 }
 dateLabel(day) {
 if (!day) return '';

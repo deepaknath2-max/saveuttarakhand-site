@@ -54,3 +54,13 @@ export async function r2PutJson(key, obj) {
   if (!r.ok) throw new Error('r2 put ' + r.status);
   return true;
 }
+
+// Keeps slow work running after the answer has gone out, where Vercel allows it (its waitUntil).
+// Returns false where it can't, so the caller can do the work before answering instead.
+export function inBackground(promise) {
+  try {
+    const ctx = globalThis[Symbol.for('@vercel/request-context')]?.get?.();
+    if (ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(promise.catch(() => {})); return true; }
+  } catch (e) { /* not on Vercel */ }
+  return false;
+}

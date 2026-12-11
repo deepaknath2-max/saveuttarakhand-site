@@ -2,7 +2,11 @@
 // Read from the public notice lists of UKSSSC (sssc.uk.gov.in) and UKMSSB (ukmssb.org), plus job and recruitment
 // stories from Amar Ujala's public Uttarakhand RSS feeds. Nothing is stored and no keys are needed: the list is
 // rebuilt at most every 30 minutes and visitors get it through Vercel's CDN. A source that can't be read is skipped.
+import { r2Ready, r2GetJson, r2PutJson, inBackground } from './_r2.js';
+
 export const maxDuration = 30;
+const KEY = 'jobs/items.json';
+const REBUILD_MS = 30 * 60 * 1000;
 
 const UA = 'Mozilla/5.0 (compatible; SaveUttarakhandJobs/1.0; +https://saveuttarakhand.org/Jobs-hi.html)';
 const SOURCES = {
@@ -171,13 +175,38 @@ const fileWords = (link) => { const f = link.split('/').pop() || ''; let w = f; 
 
 function hashId(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); }
 
+// Reads the commission sites again and keeps the result in R2. If none of them could be read, the last good list
+// stays and the next try comes in five minutes.
+async function rebuild(prev) {
+  const out = await build();
+  const official = out.items.filter((x) => x.official).length;
+  const now = Date.now();
+  const next = official || !prev ? { checked: now, items: out.items } : { checked: now - REBUILD_MS + 5 * 60 * 1000, items: prev.items };
+  if (r2Ready()) await r2PutJson(KEY, next);
+  return next;
+}
+
 export async function GET(request) {
   const url = new URL(request.url);
-  let out;
-  try { out = await build(); } catch (e) { return json({ on: true, items: [] }, 200, 'public, s-maxage=120'); }
-  if (url.searchParams.get('debug')) return json({ status: out.status, count: out.items.length, sample: out.items.slice(0, 6) }, 200, 'no-store');
-  const official = out.items.filter((x) => x.official).length;
-  // A short cache when the official sites couldn't be read, so the next visitor tries them again soon.
-  const cache = official ? 'public, s-maxage=1800, stale-while-revalidate=86400' : 'public, s-maxage=300, stale-while-revalidate=3600';
-  return json({ on: true, checked: Date.now(), items: out.items }, 200, cache);
+  if (url.searchParams.get('debug')) {
+    let out;
+    try { out = await build(); } catch (e) { return json({ error: String(e.message || e) }, 200, 'no-store'); }
+    return json({ status: out.status, count: out.items.length, sample: out.items.slice(0, 6) }, 200, 'no-store');
+  }
+  // The stored list goes out at once; an old one is rebuilt after the answer has gone, so no visitor waits.
+  let saved = null;
+  if (r2Ready()) { try { saved = await r2GetJson(KEY); } catch (e) { saved = null; } }
+  if (saved && Array.isArray(saved.items) && saved.items.length) {
+    const now = Date.now();
+    if (now - (saved.checked || 0) > REBUILD_MS && now - (saved.lock || 0) > 60000) {
+      const work = (async () => { await r2PutJson(KEY, { ...saved, lock: now }); return rebuild(saved); })();
+      if (!inBackground(work)) { try { saved = (await work) || saved; } catch (e) { /* keep the stored list */ } }
+    }
+    return json({ on: true, checked: saved.checked, items: saved.items }, 200, 'public, s-maxage=300, stale-while-revalidate=86400');
+  }
+  let fresh;
+  try { fresh = await rebuild(null); } catch (e) { return json({ on: true, items: [] }, 200, 'public, s-maxage=120'); }
+  const official = fresh.items.filter((x) => x.official).length;
+  const cache = official ? 'public, s-maxage=300, stale-while-revalidate=86400' : 'public, s-maxage=120, stale-while-revalidate=3600';
+  return json({ on: true, checked: fresh.checked, items: fresh.items }, 200, cache);
 }

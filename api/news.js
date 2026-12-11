@@ -3,7 +3,7 @@
 // and Cloudflare Workers AI writes a ~60-word brief in its own words (Hindi and English). Briefs are kept in R2
 // (news/items.json), so each story costs one AI call, and visitors get the cached list through Vercel's CDN.
 // Needs CF_ACCOUNT_ID, CF_AI_TOKEN, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY, all already used by the memory wall.
-import { r2Ready, r2GetJson, r2PutJson } from './_r2.js';
+import { r2Ready, r2GetJson, r2PutJson, inBackground } from './_r2.js';
 import { aiReady } from './_ai.js';
 
 export const maxDuration = 60;
@@ -261,14 +261,18 @@ export async function GET(request) {
   try { cache = (await r2GetJson(KEY)) || null; } catch (e) { return json({ on: true, items: [], error: 'store' }, 200, 'public, s-maxage=30'); }
   if (!cache || !Array.isArray(cache.items)) cache = { items: [], fails: {}, used: 0, today: '', checked: 0 };
   cache.fails = cache.fails || {};
-  if (Date.now() - (cache.checked || 0) > REFRESH_MS) {
-    try {
-      const made = await refresh(cache, start + 38000);
+  // The stored list goes out at once; when it is older than REFRESH_MS the feeds are read and new briefs are
+  // written after the answer has gone, so no visitor waits for them. A lock stops two visits refreshing together.
+  const now = Date.now();
+  if (now - (cache.checked || 0) > REFRESH_MS && now - (cache.lock || 0) > 90000) {
+    const work = (async () => {
+      cache.lock = now;
       await r2PutJson(KEY, cache);
-      void made;
-    } catch (e) { /* show what we have */ }
+      try { await refresh(cache, now + 35000); } finally { delete cache.lock; await r2PutJson(KEY, cache); }
+    })();
+    if (!inBackground(work) || !cache.items.length) { try { await work; } catch (e) { /* show what we have */ } }
   }
-  return json(publicList(cache), 200, 'public, s-maxage=300, stale-while-revalidate=86400');
+  return json(publicList(cache), 200, 'public, s-maxage=120, stale-while-revalidate=86400');
 }
 
 // /api/news?debug=1 shows whether the feeds and story pages can be read from here. Nothing secret is shown.

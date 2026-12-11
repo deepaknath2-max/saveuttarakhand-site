@@ -340,11 +340,20 @@ this.state = { items: [], status: 'loading', kind: 'all', shown: PAGE };
 }
 componentDidMount() {
 if (typeof fetch !== 'function') return;
-fetch('/api/jobs').then((r) => (r.ok ? r.json() : null)).then((j) => {
-if (!j || !Array.isArray(j.items)) { this.setState({ status: 'off' }); return; }
+// The last list this browser saw shows at once; the fresh one replaces it when it arrives.
+const use = (j) => {
+if (!j || !Array.isArray(j.items)) return false;
 const items = j.items.filter((x) => x && x.link && /^https:\/\//.test(x.link) && x.title && KINDS.indexOf(x.kind) > 0);
-this.setState({ items, status: items.length ? 'ok' : 'off' });
-}).catch(() => this.setState({ status: 'off' }));
+if (!items.length) return false;
+this.setState({ items, status: 'ok' });
+return true;
+};
+let had = false;
+try { const c = JSON.parse(localStorage.getItem('su-jobs-last') || 'null'); if (c && Date.now() - c.t < 7 * 86400000) had = use(c.j); } catch (e) { /* ignore */ }
+fetch('/api/jobs').then((r) => (r.ok ? r.json() : null)).then((j) => {
+if (use(j)) { try { localStorage.setItem('su-jobs-last', JSON.stringify({ t: Date.now(), j: { items: j.items } })); } catch (e) { /* ignore */ } }
+else if (!had) this.setState({ status: 'off' });
+}).catch(() => { if (!had) this.setState({ status: 'off' }); });
 }
 dateLabel(day) {
 if (!day) return '';
