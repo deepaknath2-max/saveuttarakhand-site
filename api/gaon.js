@@ -7,9 +7,12 @@ import { G, MAX_PINS, TEXT_MAX, round3, inBox, publicPin, hashVals, redis, one }
 export const maxDuration = 60;
 const HIDE_AFTER = 3;
 
-export async function GET() {
+export async function GET(request) {
   if (!dbReady()) return json({ on: false, pins: [] }, 200, { 'cache-control': 'public, s-maxage=300' });
+  // ?count=1: just the number of villages on the map, for the home page.
+  const countOnly = request && new URL(request.url).searchParams.get('count') === '1';
   try {
+    if (countOnly) return json({ on: true, n: Number((await one(['HLEN', G.LIVE])) || 0) }, 200, { 'cache-control': 'public, s-maxage=120, stale-while-revalidate=600' });
     const pins = (await hashVals(G.LIVE)).sort((a, b) => b.at - a.at).slice(0, MAX_PINS).map(publicPin);
     return json({ on: true, pins }, 200, { 'cache-control': 'public, s-maxage=30, stale-while-revalidate=120' });
   } catch (e) {

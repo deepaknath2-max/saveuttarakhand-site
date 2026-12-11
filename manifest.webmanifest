@@ -1,0 +1,21 @@
+{
+  "name": "Save Uttarakhand",
+  "short_name": "पहाड़",
+  "description": "उत्तराखंड के लिए: रोज़ का पहाड़ी शब्द, क्विज़, पहाड़ी वॉल, अपना गाँव, ख़बरें और रोज़गार।",
+  "lang": "hi",
+  "start_url": "/?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#0E2620",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "रोज़ का पहाड़", "url": "/Roz-hi.html", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "पहाड़ी वॉल", "url": "/Wall-hi.html", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "अपना गाँव", "url": "/Gaon-hi.html", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

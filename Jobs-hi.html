@@ -17,6 +17,8 @@
 <meta property="og:image" content="https://saveuttarakhand.org/img/isoti.jpg">
 <meta name="theme-color" content="#0E2620">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/mukta-400-devanagari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/martel-800-devanagari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/isoti.webp" imagesrcset="img/isoti-800.webp 800w, img/isoti.webp 965w" imagesizes="(max-width: 800px) 100vw, 60vw" fetchpriority="high">
@@ -410,6 +412,9 @@ showMore: () => this.setState({ shown: st.shown + PAGE })
   // Keep the page's sticky parts and anchor jumps clear of the sticky menu, whatever its height.
   var navh = function () { var n = document.querySelector('.sunav'); if (n) document.documentElement.style.setProperty('--navh', (getComputedStyle(n).position === 'sticky' ? n.offsetHeight : 0) + 'px'); };
   navh(); addEventListener('resize', navh); addEventListener('load', navh); setTimeout(navh, 300);
+  // Keep the site on a phone like an app: remember the browser's install offer for the home page's button.
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.SUInstall = e; window.dispatchEvent(new Event('su-install')); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
 })();
 </script>
 </body>

@@ -31,6 +31,8 @@ export async function GET(request) {
   try {
     const list = await allWords();
     const w = wordOfDay(list, d);
+    // ?lite=1: only today's word, for the home page.
+    if (q.get('lite') === '1') return json({ on: true, day: d, word: w }, 200, { 'cache-control': 'public, s-maxage=300, stale-while-revalidate=600' });
     const idx = todayQs(d);
     const cmds = [['LRANGE', R.say(w.id), 0, 9]];
     if (devOk(dev)) cmds.push(['HGETALL', R.qz(d, dev)], ['HGETALL', R.pl(dev)], ['ZSCORE', R.lbp(wk), dev]);
