@@ -166,6 +166,12 @@ body{margin:0;background:#FAF5EC}
 <a href="Wall-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">पहाड़ी वॉल</a>
 
 
+<a href="Roz-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">रोज़ का पहाड़</a>
+
+
+<a href="Gaon-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">अपना गाँव</a>
+
+
 <a href="History-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">इतिहास</a>
 
 
@@ -220,7 +226,7 @@ body{margin:0;background:#FAF5EC}
 
 <div class="t" style="flex: 1 1 520px; padding: 30px 32px">
 <p class="kicker" style="font-size: 15px">पानी</p>
-<h3 style="font-size: 27px">पुराने नौले को फिर से जिलाएँ</h3>
+<h3 style="font-size: 27px">पुराने नौले को फिर से ज़िंदा करें</h3>
 <p class="body" style="font-size: 17px; color: #4A3F36">पीढ़ियों तक पानी देने वाला गाँव का जल-स्रोत कमज़ोर पड़ गया है। उसके आसपास की ज़मीन और पत्थर का काम ठीक करने से पानी फिर घर के पास आ सकता है।</p>
 <p style="font-size: 16px; color: #3A3028"><strong>आपका पैसा इसमें लगेगा:</strong> रिचार्ज खाइयाँ, स्थानीय पौधे, पत्थर की मरम्मत और गाँव की मज़दूरी।</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
@@ -308,7 +314,7 @@ class Component extends DCLogic {
 renderVals() {
 const cur = this.props.current ?? 'home';
 const hi = this.props.lang === 'hi';
-const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall' };
+const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall', roz: 'Roz', gaon: 'Gaon' };
 const href = (id, h) => id === 'home' ? (h ? '/' : 'index-en.html') : file[id] + (h ? '-hi' : '') + '.html';
 const items = [
 { id: 'culture', en: 'Culture', hi: 'संस्कृति' },
@@ -317,6 +323,8 @@ const items = [
 { id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
 { id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
 { id: 'wall', en: 'Pahadi Wall', hi: 'पहाड़ी वॉल' },
+{ id: 'roz', en: 'Daily quiz', hi: 'रोज़ का पहाड़' },
+{ id: 'gaon', en: 'Village map', hi: 'अपना गाँव' },
 { id: 'history', en: 'History', hi: 'इतिहास' },
 { id: 'news', en: 'News', hi: 'समाचार' },
 { id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
@@ -353,7 +361,7 @@ steps: [
 { n: '4', title: 'गाँव के हाथ', text: 'काम गाँव के लोग करते हैं और उन्हें मज़दूरी मिलती है। स्थानीय समिति काम को मंज़ूरी देती है।' }
 ],
 projects: [
-{ hasImg: true, noImg: false, img: 'img/naula.jpg', alt: 'पत्थर का पुराना नौला', place: 'पानी', name: 'पुराने नौले को फिर से जिलाएँ', photo: '', why: 'पीढ़ियों तक पानी देने वाला गाँव का जल-स्रोत कमज़ोर पड़ गया है। उसके आसपास की ज़मीन और पत्थर का काम ठीक करने से पानी फिर घर के पास आ सकता है।', pays: 'रिचार्ज खाइयाँ, स्थानीय पौधे, पत्थर की मरम्मत और गाँव की मज़दूरी।' },
+{ hasImg: true, noImg: false, img: 'img/naula.jpg', alt: 'पत्थर का पुराना नौला', place: 'पानी', name: 'पुराने नौले को फिर से ज़िंदा करें', photo: '', why: 'पीढ़ियों तक पानी देने वाला गाँव का जल-स्रोत कमज़ोर पड़ गया है। उसके आसपास की ज़मीन और पत्थर का काम ठीक करने से पानी फिर घर के पास आ सकता है।', pays: 'रिचार्ज खाइयाँ, स्थानीय पौधे, पत्थर की मरम्मत और गाँव की मज़दूरी।' },
 { hasImg: true, noImg: false, img: 'img/aipan.jpg', alt: '', place: 'शिक्षा', name: 'गाँव के स्कूल के लिए पुस्तकालय', photo: '', why: 'यहाँ बच्चों के पास पाठ्यपुस्तकों के अलावा पढ़ने को कुछ नहीं। हर हफ़्ते एक घंटे की पढ़ाई वाला छोटा पुस्तकालय वह आदत बनाता है जो परीक्षा में काम आती है।', pays: 'हिंदी और अंग्रेज़ी की किताबें, अलमारियाँ, और एक साल के लिए पढ़ाने वाला स्वयंसेवक।' },
 { hasImg: true, noImg: false, img: 'img/isoti.jpg', alt: 'पौड़ी गढ़वाल के एक गाँव में सीढ़ीदार खेतों के बीच घर', place: 'आजीविका', name: 'पाँच परिवारों के लिए होमस्टे प्रशिक्षण', photo: '', why: 'खाली कमरों वाले परिवार सैलानियों से कमा सकते हैं, अगर उन्हें मेहमाननवाज़ी, मेहमानों के लिए खाना और ऑनलाइन लिस्टिंग आती हो।', pays: 'मेहमाननवाज़ी का प्रशिक्षण, बिस्तर और बाथरूम की बुनियादी मरम्मत, और लिस्टिंग की फ़ोटो।' }
 ],

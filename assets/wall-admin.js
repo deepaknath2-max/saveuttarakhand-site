@@ -34,6 +34,7 @@
       else { i = el('img'); i.alt = 'Photo sent with this post'; }
       i.src = p.media; c.appendChild(i);
     }
+    if (p.tag === 'kahani' || p.tag === 'contest') c.appendChild(el('p', 'who', p.tag === 'kahani' ? 'Dadi-nani ki kahani / lokgeet' : 'Hafte ka photo muqabla'));
     c.appendChild(el('p', 'place', (p.place ? p.place + ', ' : '') + (DIST[Number(p.d)] || '')));
     c.appendChild(el('p', '', p.text));
     c.appendChild(el('p', 'who', (p.name || 'No name') + ' · ' + new Date(Number(p.at)).toLocaleString('en-IN') + ' · ' + (p.likes || 0) + ' likes · ' + (p.cc || 0) + ' comments'));

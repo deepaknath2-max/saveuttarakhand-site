@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaon map approvals · Save Uttarakhand</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#FBF6EE;color:#2A211B;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}
+p{margin:6px 0}.muted{color:#62574C}
+.card{background:#fff;border:1px solid #E5D9C6;border-radius:12px;padding:16px;margin:12px 0}
+.card img,.card video{display:block;width:100%;max-height:420px;object-fit:contain;background:#F2E9DA;border-radius:8px;margin-bottom:10px}
+.place{font-weight:700}.who{color:#62574C;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:700;border-radius:999px;padding:10px 18px;border:2px solid #9C2F1F;background:#fff;color:#9C2F1F;cursor:pointer}
+button.ok{background:#2F6B3A;border-color:#2F6B3A;color:#fff}button.go{background:#9C2F1F;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #E3A73B;outline-offset:2px}
+label{font-weight:700;display:block;margin-top:14px}
+input{font:inherit;padding:10px 12px;border:1px solid #B9A88F;border-radius:8px;width:100%;max-width:340px;box-sizing:border-box}
+.msg{font-weight:700;color:#9C2F1F}.good{color:#2F6B3A}
+</style>
+</head>
+<body>
+<main>
+<h1>Apna Gaon (naksha)</h1>
+<p class="muted">Logon ke naksha par lagaye gaon. Jo AI ne saaf theek paaye wo seedhe naksha par aa jaate hain; baaki yahan aapke approve karne ka intezaar karte hain.</p>
+<form id="login" class="card">
+<label for="key">Approval password</label>
+<input id="key" type="password" autocomplete="current-password" required>
+<div class="row"><button class="go" type="submit">Open</button></div>
+<p class="muted">Ye wahi password hai jo memory wall ke liye hai (Vercel mein YAAD_ADMIN_KEY). Is phone par yaad rahega.</p>
+</form>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<section id="desk" hidden>
+<div class="row"><button type="button" id="reload">Refresh</button><button type="button" id="logout">Forget password on this phone</button></div>
+<h2 id="pend-h">Manzoori ke liye</h2>
+<div id="pend"></div>
+<h2 id="live-h">Naksha par (naye)</h2>
+<div id="live"></div>
+</section>
+</main>
+<script src="assets/gaon-admin.js"></script>
+</body>
+</html>

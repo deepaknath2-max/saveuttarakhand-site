@@ -4,7 +4,8 @@
 import { aiReady, aiCheck } from './_ai.js';
 import {
   dbReady, redis, one, pairs, K, DIST, PAGE, TEXT_MAX, COMMENT_MAX, HIDE_AFTER_REPORTS,
-  clean, newId, idOk, devOk, allowed, mediaOk, publicPost, json, body, POST_RULES, COMMENT_RULES, autoOk
+  clean, newId, idOk, devOk, allowed, mediaOk, publicPost, json, body, POST_RULES, COMMENT_RULES, autoOk,
+  TAGS, THEMES, dayNo, weekNo, liveCmds, offCmds
 } from './_wall.js';
 
 // The AI check can take up to 25 seconds; give the function room so a slow check never cuts a post off.
@@ -37,6 +38,16 @@ export async function GET(request) {
     }
     const top = q.get('sort') === 'top';
     const o = Math.max(0, Math.min(2000, parseInt(q.get('o') || '0', 10) || 0));
+    const tag = q.get('tag');
+    if (tag === 'kahani' || tag === 'contest') {
+      const wk = weekNo(dayNo());
+      const key = tag === 'kahani' ? K.tag('kahani') : K.contest(wk);
+      const [ids2, prevIds] = await redis([['ZREVRANGE', key, o, o + PAGE - 1], ['ZREVRANGE', K.contest(wk - 1), 0, 2]]);
+      const items = await postsByIds(ids2 || []);
+      const out = { on: true, ai: aiReady(), items, more: (ids2 || []).length === PAGE, tag };
+      if (tag === 'contest') Object.assign(out, { wk, theme: wk % THEMES, prevTheme: (wk - 1) % THEMES, prev: o ? [] : await postsByIds(prevIds || []) });
+      return json(out, 200, { 'cache-control': 'public, s-maxage=15, stale-while-revalidate=60' });
+    }
     const ids = await one(['ZREVRANGE', top ? K.TOP : K.NEW, o, o + PAGE - 1]);
     const items = await postsByIds(ids || []);
     return json({ on: true, ai: aiReady(), items, more: (ids || []).length === PAGE }, 200, { 'cache-control': 'public, s-maxage=15, stale-while-revalidate=60' });
@@ -57,16 +68,19 @@ async function newPost(request, b) {
   if (!text || text.length < 2 || !Number.isInteger(d) || d < 0 || d >= DIST.length) return json({ error: 'bad' }, 400);
   let media = '', mk = '';
   if (b.media) { const m = await mediaOk(b.media); if (!m) return json({ error: 'media' }, 400); media = m.url; mk = m.kind; }
+  const tag = TAGS.includes(b.tag) ? b.tag : '';
+  if (tag === 'contest' && mk !== 'img') return json({ error: 'contest-photo' }, 400);
+  const wk = tag === 'contest' ? weekNo(dayNo()) : '';
   const id = newId(), at = Date.now();
   const rec = { name, village: place || DIST[d], text, kind: mk, media };
   const attached = mk === 'img' ? 'a photo (shown)' : mk === 'video' ? 'a video clip (not shown)' : mk === 'audio' ? 'an audio clip (not shown)' : 'nothing';
   // Saved first as waiting for approval, so the post is never lost if the AI check is slow or fails.
-  const fields = ['id', id, 'at', at, 'name', name, 'place', place, 'd', d, 'text', text, 'media', media, 'mk', mk, 'likes', 0, 'cc', 0, 'st', 'pend', 'why', 'AI check did not finish'];
+  const fields = ['id', id, 'at', at, 'name', name, 'place', place, 'd', d, 'text', text, 'media', media, 'mk', mk, 'likes', 0, 'cc', 0, 'tag', tag, 'wk', wk, 'st', 'pend', 'why', 'AI check did not finish'];
   await redis([['HSET', K.post(id)].concat(fields), ['ZADD', K.PEND, at, id]]);
-  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nPost: ${text}\nAttached: ${attached}`);
+  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nKind: ${tag === 'kahani' ? 'a story or folk song' : tag === 'contest' ? 'a photo for the weekly photo contest' : 'ordinary post'}\nPost: ${text}\nAttached: ${attached}`);
   const live = v.decision === 'approve' && (await autoOk());
   const why = live ? 'AI approved' : (v.decision === 'approve' ? 'AI said fine, but too many auto-approvals this hour' : (v.reason === 'video' || v.reason === 'audio' ? 'A person checks every ' + v.reason + ' clip' : 'AI held it: ' + (v.reason || 'unsure')));
-  if (live) await redis([['HSET', K.post(id), 'st', 'live', 'why', why], ['ZREM', K.PEND, id], ['ZADD', K.NEW, at, id], ['ZADD', K.TOP, 0, id]]);
+  if (live) await redis([['HSET', K.post(id), 'st', 'live', 'why', why], ['ZREM', K.PEND, id], ['ZADD', K.NEW, at, id], ['ZADD', K.TOP, 0, id]].concat(liveCmds({ id, at, tag, wk, likes: 0 })));
   else await redis([['HSET', K.post(id), 'why', why]]);
   return json({ ok: true, id, live });
 }
@@ -74,10 +88,14 @@ async function newPost(request, b) {
 async function like(request, b, on) {
   if (!idOk(b.id) || !devOk(b.dev)) return json({ error: 'bad' }, 400);
   if (!(await allowed(request, 'like'))) return json({ error: 'slow' }, 429);
-  const st = await one(['HGET', K.post(b.id), 'st']);
-  if (st !== 'live') return json({ error: 'gone' }, 404);
+  const p = pairs(await one(['HGETALL', K.post(b.id)]));
+  if (p.st !== 'live') return json({ error: 'gone' }, 404);
   const changed = await one([on ? 'SADD' : 'SREM', K.likes(b.id), b.dev]);
-  if (changed) await redis([['HINCRBY', K.post(b.id), 'likes', on ? 1 : -1], ['ZINCRBY', K.TOP, on ? 1 : -1, b.id]]);
+  if (changed) {
+    const cmds = [['HINCRBY', K.post(b.id), 'likes', on ? 1 : -1], ['ZINCRBY', K.TOP, on ? 1 : -1, b.id]];
+    if (p.tag === 'contest' && p.wk) cmds.push(['ZINCRBY', K.contest(p.wk), on ? 1 : -1, b.id]);
+    await redis(cmds);
+  }
   const n = await one(['HGET', K.post(b.id), 'likes']);
   return json({ ok: true, likes: Math.max(0, Number(n || 0)) });
 }
@@ -118,9 +136,10 @@ async function report(request, b) {
     }
     return json({ ok: true });
   }
-  const [, n, st] = await redis([['SADD', K.reports(b.id), b.dev], ['SCARD', K.reports(b.id)], ['HGET', K.post(b.id), 'st']]);
-  if (n >= HIDE_AFTER_REPORTS && st === 'live') {
-    await redis([['HSET', K.post(b.id), 'st', 'pend', 'why', n + ' reports from visitors'], ['ZREM', K.NEW, b.id], ['ZREM', K.TOP, b.id], ['ZADD', K.PEND, Date.now(), b.id]]);
+  const [, n, raw] = await redis([['SADD', K.reports(b.id), b.dev], ['SCARD', K.reports(b.id)], ['HGETALL', K.post(b.id)]]);
+  const p = pairs(raw);
+  if (n >= HIDE_AFTER_REPORTS && p.st === 'live') {
+    await redis([['HSET', K.post(b.id), 'st', 'pend', 'why', n + ' reports from visitors'], ['ZREM', K.NEW, b.id], ['ZREM', K.TOP, b.id], ['ZADD', K.PEND, Date.now(), b.id]].concat(offCmds(p)));
   }
   return json({ ok: true });
 }

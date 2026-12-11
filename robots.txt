@@ -5,4 +5,6 @@ Disallow: /yaadein-admin.html
 Disallow: /wall-admin.html
 Disallow: /volunteer-admin.html
 Disallow: /admin.html
+Disallow: /roz-admin.html
+Disallow: /gaon-admin.html
 Sitemap: https://saveuttarakhand.org/sitemap.xml

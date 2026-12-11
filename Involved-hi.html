@@ -168,6 +168,12 @@ button.btn{color:#fff}button.btn:disabled{opacity:.6;cursor:default;transform:no
 <a href="Wall-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">पहाड़ी वॉल</a>
 
 
+<a href="Roz-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">रोज़ का पहाड़</a>
+
+
+<a href="Gaon-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">अपना गाँव</a>
+
+
 <a href="History-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">इतिहास</a>
 
 
@@ -278,7 +284,7 @@ class Component extends DCLogic {
 renderVals() {
 const cur = this.props.current ?? 'home';
 const hi = this.props.lang === 'hi';
-const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall' };
+const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall', roz: 'Roz', gaon: 'Gaon' };
 const href = (id, h) => id === 'home' ? (h ? '/' : 'index-en.html') : file[id] + (h ? '-hi' : '') + '.html';
 const items = [
 { id: 'culture', en: 'Culture', hi: 'संस्कृति' },
@@ -287,6 +293,8 @@ const items = [
 { id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
 { id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
 { id: 'wall', en: 'Pahadi Wall', hi: 'पहाड़ी वॉल' },
+{ id: 'roz', en: 'Daily quiz', hi: 'रोज़ का पहाड़' },
+{ id: 'gaon', en: 'Village map', hi: 'अपना गाँव' },
 { id: 'history', en: 'History', hi: 'इतिहास' },
 { id: 'news', en: 'News', hi: 'समाचार' },
 { id: 'involved', en: 'Get involved', hi: 'जुड़िए' }

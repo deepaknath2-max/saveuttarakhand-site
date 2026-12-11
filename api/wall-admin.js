@@ -3,7 +3,7 @@ import { del } from '@vercel/blob';
 import { aiReady } from './_ai.js';
 import { r2Key, r2Delete } from './_r2.js';
 import { adminOk, adminWant } from './_yaad.js';
-import { dbReady, redis, one, pairs, K, idOk, json, body } from './_wall.js';
+import { dbReady, redis, one, pairs, K, idOk, json, body, liveCmds, offCmds } from './_wall.js';
 
 const off = () => json({ error: 'off', db: dbReady(), key: !!process.env.YAAD_ADMIN_KEY }, 503);
 
@@ -35,7 +35,7 @@ export async function GET(request) {
 
 async function dropPost(id) {
   const p = pairs(await one(['HGETALL', K.post(id)]));
-  await redis([['DEL', K.post(id), K.likes(id), K.comments(id), K.reports(id)], ['ZREM', K.NEW, id], ['ZREM', K.TOP, id], ['ZREM', K.PEND, id]]);
+  await redis([['DEL', K.post(id), K.likes(id), K.comments(id), K.reports(id)], ['ZREM', K.NEW, id], ['ZREM', K.TOP, id], ['ZREM', K.PEND, id]].concat(offCmds(p)));
   await delPhoto(p.media);
 }
 
@@ -49,7 +49,7 @@ export async function POST(request) {
     const p = pairs(await one(['HGETALL', K.post(b.id)]));
     if (!p.id) return json({ error: 'gone' }, 404);
     if (a === 'approve') {
-      await redis([['HSET', K.post(b.id), 'st', 'live', 'why', 'approved by admin'], ['ZREM', K.PEND, b.id], ['ZADD', K.NEW, p.at, b.id], ['ZADD', K.TOP, p.likes || 0, b.id], ['DEL', K.reports(b.id)]]);
+      await redis([['HSET', K.post(b.id), 'st', 'live', 'why', 'approved by admin'], ['ZREM', K.PEND, b.id], ['ZADD', K.NEW, p.at, b.id], ['ZADD', K.TOP, p.likes || 0, b.id], ['DEL', K.reports(b.id)]].concat(liveCmds(p)));
     } else await dropPost(b.id);
     return json({ ok: true });
   }

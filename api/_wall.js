@@ -16,7 +16,7 @@ export const HIDE_AFTER_REPORTS = 3;
 export const AUTO_PER_HOUR = 40;
 
 // Per IP, per hour.
-export const LIMITS = { post: 6, comment: 30, like: 200, report: 20 };
+export const LIMITS = { post: 6, comment: 30, like: 200, report: 20, pin: 6 };
 
 const env = (a, b) => String(process.env[a] || process.env[b] || '').trim().replace(/\/+$/, '');
 const URL_ = () => env('KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL');
@@ -45,7 +45,31 @@ export const K = {
   comments: (id) => 'w:c:' + id,
   reports: (id) => 'w:r:' + id,
   pendC: (cid) => 'w:cp:' + cid,
-  NEW: 'w:new', TOP: 'w:top', PEND: 'w:pend', CPEND: 'w:cpend'
+  NEW: 'w:new', TOP: 'w:top', PEND: 'w:pend', CPEND: 'w:cpend',
+  tag: (t) => 'w:t:' + t,
+  contest: (wk) => 'w:ct:' + wk
+};
+
+// Day and week numbers by Indian time; weeks start on Monday. The photo contest runs one theme a week.
+const IST = 19800000;
+export const dayNo = (t = Date.now()) => Math.floor((t + IST) / 86400000);
+export const weekNo = (d) => Math.floor((d + 3) / 7);
+export const THEMES = 12;
+
+// Kinds a post can have besides an ordinary post: a grandparents' story or folk song, or a photo for this week's contest.
+export const TAGS = ['kahani', 'contest'];
+// Redis commands that put a post into its kind's list when it goes live, and take it out again.
+export const liveCmds = (p) => {
+  const c = [];
+  if (p.tag === 'kahani') c.push(['ZADD', K.tag('kahani'), p.at, p.id]);
+  if (p.tag === 'contest' && p.wk) c.push(['ZADD', K.contest(p.wk), p.likes || 0, p.id], ['EXPIRE', K.contest(p.wk), 120 * 86400]);
+  return c;
+};
+export const offCmds = (p) => {
+  const c = [];
+  if (p.tag === 'kahani') c.push(['ZREM', K.tag('kahani'), p.id]);
+  if (p.tag === 'contest' && p.wk) c.push(['ZREM', K.contest(p.wk), p.id]);
+  return c;
 };
 
 export const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max) : '');
@@ -91,7 +115,7 @@ export async function mediaOk(link) {
 // What visitors may see of a post.
 export const publicPost = (p) => ({
   id: p.id, at: Number(p.at), name: p.name || '', d: Number(p.d), place: p.place || '', text: p.text,
-  media: p.media || '', mk: p.media ? (p.mk || 'img') : '', likes: Number(p.likes || 0), cc: Number(p.cc || 0)
+  media: p.media || '', mk: p.media ? (p.mk || 'img') : '', likes: Number(p.likes || 0), cc: Number(p.cc || 0), tag: p.tag || ''
 });
 
 export const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -114,6 +138,7 @@ Reply "approve" only when ALL of these are true:
 - It does not name or describe a private person in a negative, embarrassing or private way (illness, crime, debts, relationships), and has no one's phone number, address or ID.
 - It is not spam, random letters, a test message ("test", "asdf", "hello"), or unrelated to Uttarakhand.
 - Talking about a real local problem (a broken road, water shortage, migration, forest fire) is fine when it is calm and names no private person.
+- It may be a grandparent's story, a folk tale, a folk song or a memory, told in the post or in an attached recording. That is welcome.
 - A video or audio clip may be attached; you cannot see or hear it, so judge only the words. A person checks every clip.
 - If a photo is attached: it is a real, decent photo that fits (landscape, village, house, people, family, festival, food, animals, nature). No nudity, gore, weapons, hateful symbols, screenshots, documents, ID cards, ads, posters, memes or text-heavy images, and no photo of a child shown in an unsafe or private way.
 
