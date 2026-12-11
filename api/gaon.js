@@ -7,7 +7,34 @@ import { G, MAX_PINS, TEXT_MAX, round3, inBox, publicPin, hashVals, redis, one }
 export const maxDuration = 60;
 const HIDE_AFTER = 3;
 
+// ?place=: find a village or town by name, for the map's search box. It asks Photon (komoot's free
+// search over OpenStreetMap data) inside Uttarakhand only, and lets the CDN keep each answer a day,
+// so the same name typed again does not go back to Photon.
+const PHOTON = 'https://photon.komoot.io/api';
+const PBOX = '77.4,28.6,81.2,31.6';
+const s60 = (v) => String(v == null ? '' : v).slice(0, 60);
+async function findPlace(q) {
+  q = String(q || '').normalize('NFC').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (q.length < 3) return json({ ok: false, features: [] }, 400, { 'cache-control': 'no-store' });
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch(PHOTON + '?q=' + encodeURIComponent(q) + '&limit=10&bbox=' + PBOX, { signal: ctl.signal, headers: { 'user-agent': 'saveuttarakhand.org village map', accept: 'application/json' } });
+    if (!r.ok) throw new Error('photon ' + r.status);
+    const j = await r.json();
+    const features = (Array.isArray(j && j.features) ? j.features : []).slice(0, 10).filter((f) => f && f.geometry && f.geometry.type === 'Point' && Array.isArray(f.geometry.coordinates)).map((f) => {
+      const p = f.properties || {};
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [Number(f.geometry.coordinates[0]), Number(f.geometry.coordinates[1])] },
+        properties: { name: s60(p.name), osm_key: s60(p.osm_key), osm_value: s60(p.osm_value), county: s60(p.county), city: s60(p.city), district: s60(p.district), state: s60(p.state), countrycode: s60(p.countrycode) } };
+    });
+    return json({ ok: true, features }, 200, { 'cache-control': 'public, s-maxage=86400, stale-while-revalidate=604800' });
+  } catch (e) {
+    return json({ ok: false, features: [] }, 502, { 'cache-control': 'no-store' });
+  } finally { clearTimeout(tm); }
+}
+
 export async function GET(request) {
+  const place = request ? new URL(request.url).searchParams.get('place') : null;
+  if (place !== null) return findPlace(place);
   if (!dbReady()) return json({ on: false, pins: [] }, 200, { 'cache-control': 'public, s-maxage=300' });
   // ?count=1: just the number of villages on the map, for the home page.
   const countOnly = request && new URL(request.url).searchParams.get('count') === '1';
