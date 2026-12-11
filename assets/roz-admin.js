@@ -7,7 +7,7 @@
   try { key = localStorage.getItem(KEY) || ''; } catch (e) { key = ''; }
   function say(t, good) { var m = $('msg'); m.textContent = t; m.className = 'msg' + (good ? ' good' : ''); }
   function call(method, data) {
-    return fetch('/api/roz-admin', { method: method, headers: { 'content-type': 'application/json', 'x-yaad-key': encodeURIComponent(key.trim()) }, body: data ? JSON.stringify(data) : undefined, cache: 'no-store' })
+    return fetch('/api/extra-admin?k=roz', { method: method, headers: { 'content-type': 'application/json', 'x-yaad-key': encodeURIComponent(key.trim()) }, body: data ? JSON.stringify(data) : undefined, cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }

@@ -30,13 +30,13 @@
         if (j._status !== 200) { num('n-yaad', '–', 's-yaad', 'abhi chalu nahi'); return; }
         num('n-yaad', (j.pending || []).length, 's-yaad', 'manzoori ke liye · ' + ((j.wall || []).length) + ' wall par');
       }),
-      get('/api/roz-admin').then(function (j) {
+      get('/api/extra-admin?k=roz').then(function (j) {
         if (j._status === 401) return 'key';
         if (j._status !== 200) { num('n-roz', '–', 's-roz', 'abhi chalu nahi'); return; }
         var a = (j.suggestions || []).length, b = (j.says || []).length;
         num('n-roz', a + b, 's-roz', a + ' shabd, ' + b + ' aawaz manzoori ke liye · ' + (j.board || []).length + ' khiladi is hafte');
       }),
-      get('/api/gaon-admin').then(function (j) {
+      get('/api/extra-admin?k=gaon').then(function (j) {
         if (j._status === 401) return 'key';
         if (j._status !== 200) { num('n-gaon', '–', 's-gaon', 'abhi chalu nahi'); return; }
         num('n-gaon', (j.pending || []).length, 's-gaon', 'manzoori ke liye · ' + (j.total || 0) + ' naksha par');
