@@ -4,8 +4,11 @@
 import { aiReady, aiCheck } from './_ai.js';
 import {
   dbReady, redis, one, pairs, K, DIST, PAGE, TEXT_MAX, COMMENT_MAX, HIDE_AFTER_REPORTS,
-  clean, newId, idOk, devOk, allowed, photoOk, publicPost, json, body, POST_RULES, COMMENT_RULES, autoOk
+  clean, newId, idOk, devOk, allowed, mediaOk, publicPost, json, body, POST_RULES, COMMENT_RULES, autoOk
 } from './_wall.js';
+
+// The AI check can take up to 25 seconds; give the function room so a slow check never cuts a post off.
+export const maxDuration = 60;
 
 const off = () => json({ on: false, items: [] }, 200, { 'cache-control': 'public, s-maxage=300' });
 
@@ -52,18 +55,19 @@ async function newPost(request, b) {
   const name = clean(b.name, 28), place = clean(b.place, 40), text = clean(b.text, TEXT_MAX);
   const d = Number(b.d);
   if (!text || text.length < 2 || !Number.isInteger(d) || d < 0 || d >= DIST.length) return json({ error: 'bad' }, 400);
-  let media = '';
-  if (b.media) { media = await photoOk(b.media); if (!media) return json({ error: 'media' }, 400); }
+  let media = '', mk = '';
+  if (b.media) { const m = await mediaOk(b.media); if (!m) return json({ error: 'media' }, 400); media = m.url; mk = m.kind; }
   const id = newId(), at = Date.now();
-  const rec = { name, village: place || DIST[d], text, kind: media ? 'img' : '', media };
-  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nPost: ${text}\nPhoto attached: ${media ? 'yes (shown)' : 'no'}`);
-  let live = v.decision === 'approve' && (await autoOk());
-  const why = live ? 'AI approved' : (v.decision === 'approve' ? 'AI said fine, but too many auto-approvals this hour' : 'AI held it: ' + (v.reason || 'unsure'));
-  const fields = ['id', id, 'at', at, 'name', name, 'place', place, 'd', d, 'text', text, 'media', media, 'likes', 0, 'cc', 0, 'st', live ? 'live' : 'pend', 'why', why];
-  const cmds = [['HSET', K.post(id)].concat(fields)];
-  if (live) cmds.push(['ZADD', K.NEW, at, id], ['ZADD', K.TOP, 0, id]);
-  else cmds.push(['ZADD', K.PEND, at, id]);
-  await redis(cmds);
+  const rec = { name, village: place || DIST[d], text, kind: mk, media };
+  const attached = mk === 'img' ? 'a photo (shown)' : mk === 'video' ? 'a video clip (not shown)' : mk === 'audio' ? 'an audio clip (not shown)' : 'nothing';
+  // Saved first as waiting for approval, so the post is never lost if the AI check is slow or fails.
+  const fields = ['id', id, 'at', at, 'name', name, 'place', place, 'd', d, 'text', text, 'media', media, 'mk', mk, 'likes', 0, 'cc', 0, 'st', 'pend', 'why', 'AI check did not finish'];
+  await redis([['HSET', K.post(id)].concat(fields), ['ZADD', K.PEND, at, id]]);
+  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nPost: ${text}\nAttached: ${attached}`);
+  const live = v.decision === 'approve' && (await autoOk());
+  const why = live ? 'AI approved' : (v.decision === 'approve' ? 'AI said fine, but too many auto-approvals this hour' : (v.reason === 'video' || v.reason === 'audio' ? 'A person checks every ' + v.reason + ' clip' : 'AI held it: ' + (v.reason || 'unsure')));
+  if (live) await redis([['HSET', K.post(id), 'st', 'live', 'why', why], ['ZREM', K.PEND, id], ['ZADD', K.NEW, at, id], ['ZADD', K.TOP, 0, id]]);
+  else await redis([['HSET', K.post(id), 'why', why]]);
   return json({ ok: true, id, live });
 }
 

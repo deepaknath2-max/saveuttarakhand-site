@@ -4,4 +4,5 @@ Disallow: /api/
 Disallow: /yaadein-admin.html
 Disallow: /wall-admin.html
 Disallow: /volunteer-admin.html
+Disallow: /admin.html
 Sitemap: https://saveuttarakhand.org/sitemap.xml

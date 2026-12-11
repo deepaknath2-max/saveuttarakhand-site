@@ -5,7 +5,7 @@
 import { head } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 import { r2Ready, r2Key, r2Head } from './_r2.js';
-import { PHOTO_MAX } from './_yaad.js';
+import { PHOTO_MAX, VIDEO_MAX, AUDIO_MAX } from './_yaad.js';
 
 export const WALL_MEDIA = 'wall/media/';
 export const DIST = ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'];
@@ -66,27 +66,32 @@ export async function allowed(request, kind) {
   return n <= LIMITS[kind];
 }
 
-// Checks that a photo link points to a photo this site's upload step stored under wall/media/.
-export async function photoOk(link) {
+// Checks that a link points to a photo, video or audio file this site's upload step stored under wall/media/.
+// Returns { url, kind } with kind 'img', 'video' or 'audio', or null.
+export async function mediaOk(link) {
   let u;
-  try { u = new URL(String(link)); } catch (e) { return ''; }
+  try { u = new URL(String(link)); } catch (e) { return null; }
   const key = r2Key(u.href);
   let h = null;
   if (key) {
-    if (!r2Ready() || !key.startsWith(WALL_MEDIA)) return '';
+    if (!r2Ready() || !key.startsWith(WALL_MEDIA)) return null;
     try { h = await r2Head(key); } catch (e) { h = null; }
   } else {
-    if (u.protocol !== 'https:' || !u.hostname.endsWith('.public.blob.vercel-storage.com') || !u.pathname.startsWith('/' + WALL_MEDIA) || u.search || u.hash) return '';
+    if (u.protocol !== 'https:' || !u.hostname.endsWith('.public.blob.vercel-storage.com') || !u.pathname.startsWith('/' + WALL_MEDIA) || u.search || u.hash) return null;
     try { h = await head(u.href); } catch (e) { h = null; }
   }
-  if (!h || !String(h.contentType || '').startsWith('image/') || h.size > PHOTO_MAX) return '';
-  return u.href;
+  if (!h) return null;
+  const type = String(h.contentType || ''), size = Number(h.size || 0);
+  const kind = type.startsWith('image/') ? 'img' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'audio' : '';
+  const max = kind === 'img' ? PHOTO_MAX : kind === 'video' ? VIDEO_MAX : AUDIO_MAX;
+  if (!kind || !(size > 0) || size > max) return null;
+  return { url: u.href, kind };
 }
 
 // What visitors may see of a post.
 export const publicPost = (p) => ({
   id: p.id, at: Number(p.at), name: p.name || '', d: Number(p.d), place: p.place || '', text: p.text,
-  media: p.media || '', likes: Number(p.likes || 0), cc: Number(p.cc || 0)
+  media: p.media || '', mk: p.media ? (p.mk || 'img') : '', likes: Number(p.likes || 0), cc: Number(p.cc || 0)
 });
 
 export const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -109,6 +114,7 @@ Reply "approve" only when ALL of these are true:
 - It does not name or describe a private person in a negative, embarrassing or private way (illness, crime, debts, relationships), and has no one's phone number, address or ID.
 - It is not spam, random letters, a test message ("test", "asdf", "hello"), or unrelated to Uttarakhand.
 - Talking about a real local problem (a broken road, water shortage, migration, forest fire) is fine when it is calm and names no private person.
+- A video or audio clip may be attached; you cannot see or hear it, so judge only the words. A person checks every clip.
 - If a photo is attached: it is a real, decent photo that fits (landscape, village, house, people, family, festival, food, animals, nature). No nudity, gore, weapons, hateful symbols, screenshots, documents, ID cards, ads, posters, memes or text-heavy images, and no photo of a child shown in an unsafe or private way.
 
 If anything is unclear or borderline, reply "hold". A person will look at every "hold".

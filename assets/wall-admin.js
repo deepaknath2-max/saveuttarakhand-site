@@ -27,7 +27,13 @@
   }
   function postCard(p, list) {
     var c = el('article', 'card');
-    if (p.media) { var i = el('img'); i.src = p.media; i.alt = 'Photo sent with this post'; c.appendChild(i); }
+    if (p.media) {
+      var k = p.mk || 'img', i;
+      if (k === 'video') { i = el('video'); i.controls = true; i.preload = 'metadata'; i.style.width = '100%'; }
+      else if (k === 'audio') { i = el('audio'); i.controls = true; i.preload = 'metadata'; i.style.width = '100%'; }
+      else { i = el('img'); i.alt = 'Photo sent with this post'; }
+      i.src = p.media; c.appendChild(i);
+    }
     c.appendChild(el('p', 'place', (p.place ? p.place + ', ' : '') + (DIST[Number(p.d)] || '')));
     c.appendChild(el('p', '', p.text));
     c.appendChild(el('p', 'who', (p.name || 'No name') + ' · ' + new Date(Number(p.at)).toLocaleString('en-IN') + ' · ' + (p.likes || 0) + ' likes · ' + (p.cc || 0) + ' comments'));

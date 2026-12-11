@@ -3,6 +3,9 @@
 import { head, put } from '@vercel/blob';
 import { json, ready, readWall, writeWall, publicItem, body, PENDING, MEDIA, PHOTO_MAX, VIDEO_MAX } from './_yaad.js';
 import { aiReady, aiCheck, AUTO_PER_HOUR } from './_ai.js';
+
+// The AI check can take up to 20 seconds; give the function room for it.
+export const maxDuration = 60;
 import { r2Ready, r2Key, r2Head, r2Delete } from './_r2.js';
 
 const DIST = ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'];

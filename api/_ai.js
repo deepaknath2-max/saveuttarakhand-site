@@ -10,7 +10,7 @@ export const aiReady = () => !!(String(process.env.CF_ACCOUNT_ID || '').trim() &
 // Plain rules first, no AI needed: links, phone numbers, e-mail addresses and handles always wait for a person.
 export function preCheck(rec) {
   const t = [rec.name, rec.village, rec.text].join(' ');
-  if (rec.kind === 'video') return 'video';
+  if (rec.kind === 'video' || rec.kind === 'audio') return rec.kind;
   if (/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|org|net|co|io|xyz|me|info|link|ly|app|site|online|shop)\b)/i.test(t)) return 'link';
   if (/[@＠][a-z0-9_.]{2,}/i.test(t)) return 'handle or e-mail';
   if ((t.replace(/[^0-9०-९]/g, '').length) >= 7) return 'phone or long number';
@@ -51,7 +51,7 @@ export async function aiCheck(rec, district, opts = {}) {
   const text = opts.text || `Name: ${rec.name || '(none)'}\nVillage or place: ${rec.village}\nDistrict: ${district}\nMemory: ${rec.text}\nPhoto attached: ${rec.kind === 'img' ? 'yes (shown)' : 'no'}`;
   const content = [{ type: 'text', text }];
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), opts.timeout || 25000);
+  const timer = setTimeout(() => ctl.abort(), opts.timeout || 20000);
   try {
     if (rec.kind === 'img' && rec.media) {
       const r = await f(rec.media, { signal: ctl.signal });

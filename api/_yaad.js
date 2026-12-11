@@ -13,6 +13,9 @@ export const PHOTO_MAX = 4 * 1024 * 1024;
 export const VIDEO_MAX = 20 * 1024 * 1024;
 export const PHOTO_EXT = ['jpg', 'jpeg', 'png', 'webp'];
 export const VIDEO_EXT = ['mp4', 'webm', 'mov', 'm4v'];
+// Audio is only for the post wall (wall/media/).
+export const AUDIO_MAX = 10 * 1024 * 1024;
+export const AUDIO_EXT = ['mp3', 'm4a', 'aac', 'ogg', 'oga', 'opus', 'wav', 'weba'];
 
 export const ready = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 
