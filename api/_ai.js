@@ -42,12 +42,13 @@ export function parseVerdict(s) {
 }
 
 // Returns { decision: 'approve' | 'hold', reason }. Never throws.
+// opts.rules and opts.text let other walls (the post wall) use the same check with their own rules.
 export async function aiCheck(rec, district, opts = {}) {
   const f = opts.fetch || fetch;
   if (!aiReady()) return { decision: 'hold', reason: 'AI not set up' };
   const pre = preCheck(rec);
   if (pre) return { decision: 'hold', reason: pre };
-  const text = `Name: ${rec.name || '(none)'}\nVillage or place: ${rec.village}\nDistrict: ${district}\nMemory: ${rec.text}\nPhoto attached: ${rec.kind === 'img' ? 'yes (shown)' : 'no'}`;
+  const text = opts.text || `Name: ${rec.name || '(none)'}\nVillage or place: ${rec.village}\nDistrict: ${district}\nMemory: ${rec.text}\nPhoto attached: ${rec.kind === 'img' ? 'yes (shown)' : 'no'}`;
   const content = [{ type: 'text', text }];
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), opts.timeout || 25000);
@@ -63,7 +64,7 @@ export async function aiCheck(rec, district, opts = {}) {
     const r = await f(url, {
       method: 'POST', signal: ctl.signal,
       headers: { authorization: 'Bearer ' + String(process.env.CF_AI_TOKEN).trim(), 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 80, messages: [{ role: 'system', content: RULES }, { role: 'user', content }] })
+      body: JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 80, messages: [{ role: 'system', content: opts.rules || RULES }, { role: 'user', content }] })
     });
     if (!r.ok) {
       const res = { decision: 'hold', reason: 'AI error ' + r.status };

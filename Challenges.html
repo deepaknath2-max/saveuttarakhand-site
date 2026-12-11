@@ -163,6 +163,9 @@ body{margin:0;background:#FAF5EC}
 <a href="Festivals.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Daily Status</a>
 
 
+<a href="Wall.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">Pahadi Wall</a>
+
+
 <a href="History.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">History</a>
 
 
@@ -301,7 +304,7 @@ class Component extends DCLogic {
 renderVals() {
 const cur = this.props.current ?? 'home';
 const hi = this.props.lang === 'hi';
-const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved' };
+const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall' };
 const href = (id, h) => id === 'home' ? (h ? '/' : 'index-en.html') : file[id] + (h ? '-hi' : '') + '.html';
 const items = [
 { id: 'culture', en: 'Culture', hi: 'संस्कृति' },
@@ -309,6 +312,7 @@ const items = [
 { id: 'jobs', en: 'Jobs', hi: 'रोज़गार' },
 { id: 'projects', en: 'Projects', hi: 'परियोजनाएँ' },
 { id: 'festivals', en: 'Daily Status', hi: 'डेली स्टेटस' },
+{ id: 'wall', en: 'Pahadi Wall', hi: 'पहाड़ी वॉल' },
 { id: 'history', en: 'History', hi: 'इतिहास' },
 { id: 'news', en: 'News', hi: 'समाचार' },
 { id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
