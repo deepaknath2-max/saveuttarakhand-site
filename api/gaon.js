@@ -59,7 +59,7 @@ async function addPin(request, b) {
   if (!v || v.length < 2 || !Number.isInteger(d) || d < 0 || d >= DIST.length) return json({ error: 'bad' }, 400);
   if (!(await allowed(request, 'pin'))) return json({ error: 'slow' }, 429);
   let media = '';
-  if (b.media) { const m = await mediaOk(b.media); if (!m || m.kind !== 'img') return json({ error: 'media' }, 400); media = m.url; }
+  if (b.media) { const m = await mediaOk(b.media); if (!m || m.kind !== 'img') { console.error('gaon photo not accepted', String(b.media).slice(0, 80)); return json({ error: 'media' }, 400); } media = m.url; }
   const id = newId(), at = Date.now();
   const pin = { id, at, lat: round3(lat), lng: round3(lng), v, d, name, text, media, why: 'AI check did not finish' };
   // Saved first as waiting, so the pin is never lost if the AI check is slow or fails.
@@ -90,6 +90,6 @@ export async function POST(request) {
   try {
     if (b.act === 'pin') return await addPin(request, b);
     if (b.act === 'report') return await report(request, b);
-  } catch (e) { return json({ error: 'db' }, 500); }
+  } catch (e) { console.error('gaon POST', b && b.act, e && e.message); return json({ error: 'db' }, 500); }
   return json({ error: 'bad' }, 400);
 }
