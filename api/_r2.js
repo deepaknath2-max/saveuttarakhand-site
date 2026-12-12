@@ -38,7 +38,7 @@ export function r2Key(url) {
   try { u = new URL(String(url)); } catch (e) { return ''; }
   if (u.origin !== R2_PUBLIC || u.search || u.hash) return '';
   const key = u.pathname.slice(1);
-  return /^yaad\/media\/m\d{10,14}-[a-z0-9]{6,16}\.[a-z0-9]{2,4}$/.test(key) ? key : '';
+  return /^(yaad|wall)\/media\/m\d{10,14}-[a-z0-9]{6,16}\.[a-z0-9]{2,4}$/.test(key) ? key : '';
 }
 
 // Small JSON files the site keeps for itself (for example the news cache), read and written with the same keys.

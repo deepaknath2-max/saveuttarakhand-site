@@ -36,6 +36,7 @@ export async function POST(request) {
     let u;
     try { u = new URL(String(b.media)); } catch (e) { return json({ error: 'media' }, 400); }
     const key = r2Key(u.href);
+    if (key && !key.startsWith('yaad/media/')) return json({ error: 'media' }, 400);
     let h;
     if (key) {
       if (!r2Ready()) return json({ error: 'media' }, 400);
