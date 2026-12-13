@@ -311,6 +311,9 @@ body{margin:0;background:#FAF5EC}
 
 <a href="Involved-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">जुड़िए</a>
 
+
+<a href="Mission-hi.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #E8E2D8">मिशन</a>
+
 </div>
 <div class="sunav-end" style="display: flex; align-items: center; gap: 12px">
 <div role="group" aria-label="Language / भाषा" style="display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; font-size: 15px">
@@ -643,7 +646,7 @@ class Component extends DCLogic {
 renderVals() {
 const cur = this.props.current ?? 'home';
 const hi = this.props.lang === 'hi';
-const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall', roz: 'Roz', gaon: 'Gaon' };
+const file = { home: 'Main', culture: 'Culture', festivals: 'Festivals', challenges: 'Challenges', jobs: 'Jobs', projects: 'Projects', history: 'History', news: 'News', involved: 'Involved', wall: 'Wall', roz: 'Roz', gaon: 'Gaon', mission: 'Mission' };
 const href = (id, h) => id === 'home' ? (h ? '/' : 'index-en.html') : file[id] + (h ? '-hi' : '') + '.html';
 const items = [
 { id: 'culture', en: 'Culture', hi: 'संस्कृति' },
@@ -656,7 +659,8 @@ const items = [
 { id: 'gaon', en: 'Village map', hi: 'अपना गाँव' },
 { id: 'history', en: 'History', hi: 'इतिहास' },
 { id: 'news', en: 'News', hi: 'समाचार' },
-{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' }
+{ id: 'involved', en: 'Get involved', hi: 'जुड़िए' },
+{ id: 'mission', en: 'Mission', hi: 'मिशन' }
 ];
 return {
 brand: 'Save Uttarakhand',
