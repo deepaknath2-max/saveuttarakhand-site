@@ -1,6 +1,6 @@
 // Lets the site be kept on a phone like an app. Pages always come fresh from the network;
 // a saved copy is used only when the phone is offline. The /api/ answers are never saved.
-const CACHE = 'su-v1';
+const CACHE = 'su-v2';
 const OFFLINE = '/offline.html';
 
 self.addEventListener('install', (e) => {
