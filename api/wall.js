@@ -39,9 +39,9 @@ export async function GET(request) {
     const top = q.get('sort') === 'top';
     const o = Math.max(0, Math.min(2000, parseInt(q.get('o') || '0', 10) || 0));
     const tag = q.get('tag');
-    if (tag === 'kahani' || tag === 'contest') {
+    if (tag === 'kahani' || tag === 'contest' || tag === 'sujhav') {
       const wk = weekNo(dayNo());
-      const key = tag === 'kahani' ? K.tag('kahani') : K.contest(wk);
+      const key = tag === 'contest' ? K.contest(wk) : K.tag(tag);
       const [ids2, prevIds] = await redis([['ZREVRANGE', key, o, o + PAGE - 1], ['ZREVRANGE', K.contest(wk - 1), 0, 2]]);
       const items = await postsByIds(ids2 || []);
       const out = { on: true, ai: aiReady(), items, more: (ids2 || []).length === PAGE, tag };
@@ -77,7 +77,7 @@ async function newPost(request, b) {
   // Saved first as waiting for approval, so the post is never lost if the AI check is slow or fails.
   const fields = ['id', id, 'at', at, 'name', name, 'place', place, 'd', d, 'text', text, 'media', media, 'mk', mk, 'likes', 0, 'cc', 0, 'tag', tag, 'wk', wk, 'st', 'pend', 'why', 'AI check did not finish'];
   await redis([['HSET', K.post(id)].concat(fields), ['ZADD', K.PEND, at, id]]);
-  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nKind: ${tag === 'kahani' ? 'a story or folk song' : tag === 'contest' ? 'a photo for the weekly photo contest' : 'ordinary post'}\nPost: ${text}\nAttached: ${attached}`);
+  const v = await check(rec, POST_RULES, `Name: ${name || '(none)'}\nPlace: ${place || '(none)'}\nDistrict: ${DIST[d]}\nKind: ${tag === 'kahani' ? 'a story or folk song' : tag === 'contest' ? 'a photo for the weekly photo contest' : tag === 'sujhav' ? 'a suggestion for the website or for working together for Uttarakhand' : 'ordinary post'}\nPost: ${text}\nAttached: ${attached}`);
   const live = v.decision === 'approve' && (await autoOk());
   const why = live ? 'AI approved' : (v.decision === 'approve' ? 'AI said fine, but too many auto-approvals this hour' : (v.reason === 'video' || v.reason === 'audio' ? 'A person checks every ' + v.reason + ' clip' : 'AI held it: ' + (v.reason || 'unsure')));
   if (live) await redis([['HSET', K.post(id), 'st', 'live', 'why', why], ['ZREM', K.PEND, id], ['ZADD', K.NEW, at, id], ['ZADD', K.TOP, 0, id]].concat(liveCmds({ id, at, tag, wk, likes: 0 })));

@@ -56,18 +56,20 @@ export const dayNo = (t = Date.now()) => Math.floor((t + IST) / 86400000);
 export const weekNo = (d) => Math.floor((d + 3) / 7);
 export const THEMES = 12;
 
-// Kinds a post can have besides an ordinary post: a grandparents' story or folk song, or a photo for this week's contest.
-export const TAGS = ['kahani', 'contest'];
+// Kinds a post can have besides an ordinary post: a grandparents' story or folk song, a photo for this week's contest,
+// or a suggestion for the site or for working together for Uttarakhand.
+export const TAGS = ['kahani', 'contest', 'sujhav'];
+const LISTED = { kahani: 1, sujhav: 1 };
 // Redis commands that put a post into its kind's list when it goes live, and take it out again.
 export const liveCmds = (p) => {
   const c = [];
-  if (p.tag === 'kahani') c.push(['ZADD', K.tag('kahani'), p.at, p.id]);
+  if (LISTED[p.tag]) c.push(['ZADD', K.tag(p.tag), p.at, p.id]);
   if (p.tag === 'contest' && p.wk) c.push(['ZADD', K.contest(p.wk), p.likes || 0, p.id], ['EXPIRE', K.contest(p.wk), 120 * 86400]);
   return c;
 };
 export const offCmds = (p) => {
   const c = [];
-  if (p.tag === 'kahani') c.push(['ZREM', K.tag('kahani'), p.id]);
+  if (LISTED[p.tag]) c.push(['ZREM', K.tag(p.tag), p.id]);
   if (p.tag === 'contest' && p.wk) c.push(['ZREM', K.contest(p.wk), p.id]);
   return c;
 };
@@ -139,6 +141,7 @@ Reply "approve" only when ALL of these are true:
 - It is not spam, random letters, a test message ("test", "asdf", "hello"), or unrelated to Uttarakhand.
 - Talking about a real local problem (a broken road, water shortage, migration, forest fire) is fine when it is calm and names no private person.
 - It may be a grandparent's story, a folk tale, a folk song or a memory, told in the post or in an attached recording. That is welcome.
+- It may be a suggestion or idea for the Save Uttarakhand website (a new section, a feature, something to fix) or for how people can work together for Uttarakhand. That is welcome too.
 - A video or audio clip may be attached; you cannot see or hear it, so judge only the words. A person checks every clip.
 - If a photo is attached: it is a real, decent photo that fits (landscape, village, house, people, family, festival, food, animals, nature). No nudity, gore, weapons, hateful symbols, screenshots, documents, ID cards, ads, posters, memes or text-heavy images, and no photo of a child shown in an unsafe or private way.
 
