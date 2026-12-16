@@ -26,9 +26,9 @@ export async function GET(request) {
   const g = gate(request); if (g) return g;
   const list = await all();
   if (new URL(request.url).searchParams.has('csv')) {
-    const head = ['Date', 'Name', 'Phone / WhatsApp', 'Email', 'District', 'How they want to help', 'Page language'];
+    const head = ['Date', 'Signed up as', 'Name', 'Phone / WhatsApp', 'Email', 'District', 'How they want to help', 'Page language'];
     const lines = [head.map(cell).join(',')].concat(list.map((v) => [
-      new Date(v.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }), v.name, v.phone, v.email, v.district, v.help, v.lang === 'en' ? 'English' : 'Hindi'
+      new Date(v.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }), v.role === 'rep' ? 'District representative' : 'Volunteer', v.name, v.phone, v.email, v.district, v.help, v.lang === 'en' ? 'English' : 'Hindi'
     ].map(cell).join(',')));
     return new Response('﻿' + lines.join('\r\n') + '\r\n', {
       headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="volunteers.csv"', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }
@@ -41,6 +41,6 @@ export async function POST(request) {
   const g = gate(request); if (g) return g;
   const b = await body(request, 2000);
   if (!b || b.action !== 'delete' || !idOk(b.id)) return json({ error: 'bad' }, 400);
-  await redis([['DEL', VOL.item(b.id)], ['ZREM', VOL.LIST, b.id]]);
+  await redis([['DEL', VOL.item(b.id)], ['ZREM', VOL.LIST, b.id], ['ZREM', VOL.REPS, b.id]]);
   return json({ ok: true });
 }

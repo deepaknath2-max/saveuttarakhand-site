@@ -16,7 +16,7 @@
   function card(v) {
     var c = el('article', 'card');
     c.appendChild(el('p', 'name', v.name));
-    c.appendChild(el('p', 'who', (v.district || 'District not given') + ' · ' + new Date(Number(v.at)).toLocaleString('en-IN') + (v.lang === 'en' ? ' · English page' : '')));
+    c.appendChild(el('p', 'who', (v.role === 'rep' ? 'DISTRICT REPRESENTATIVE · ' : 'Volunteer · ') + (v.district || 'District not given') + ' · ' + new Date(Number(v.at)).toLocaleString('en-IN') + (v.lang === 'en' ? ' · English page' : '')));
     var ct = el('p', 'contact');
     if (v.phone) {
       ct.appendChild(link('tel:' + v.phone.replace(/[^+0-9]/g, ''), v.phone));
@@ -38,9 +38,9 @@
     return c;
   }
   function show() {
-    var d = $('dist').value;
-    var list = d ? items.filter(function (v) { return v.district === d; }) : items;
-    $('list-h').textContent = 'Volunteers (' + list.length + (d ? ' in ' + d : '') + ')';
+    var d = $('dist').value, rl = $('role').value;
+    var list = items.filter(function (v) { return (!d || v.district === d) && (!rl || (rl === 'rep') === (v.role === 'rep')); });
+    $('list-h').textContent = (rl === 'rep' ? 'District representatives' : rl === 'vol' ? 'Volunteers' : 'Everyone') + ' (' + list.length + (d ? ' in ' + d : '') + ')';
     var box = $('list'); box.textContent = '';
     if (!list.length) box.appendChild(el('p', 'muted', 'Abhi koi naam nahi hai.'));
     list.forEach(function (v) { box.appendChild(card(v)); });
@@ -56,6 +56,7 @@
   }
   DIST.forEach(function (d) { var o = el('option', '', d); o.value = d; $('dist').appendChild(o); });
   $('dist').onchange = show;
+  $('role').onchange = show;
   $('csv').onclick = function () {
     var btn = $('csv'); btn.disabled = true;
     fetch('/api/volunteer-admin?csv=1', { headers: hdrs() }).then(function (r) {

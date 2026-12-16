@@ -27,7 +27,7 @@ input,select{font:inherit;padding:10px 12px;border:1px solid #B9A88F;border-radi
 <body>
 <main>
 <h1>Volunteer list</h1>
-<p class="muted">"स्वयंसेवक बनें" form bharne wale sab log yahan aate hain. Ye list sirf password se khulti hai.</p>
+<p class="muted">"स्वयंसेवक बनें" aur "ज़िला प्रतिनिधि" form bharne wale sab log yahan aate hain. Ye list sirf password se khulti hai.</p>
 <form id="login" class="card">
 <label for="key">Admin password</label>
 <input id="key" type="password" autocomplete="current-password" required>
@@ -39,6 +39,8 @@ input,select{font:inherit;padding:10px 12px;border:1px solid #B9A88F;border-radi
 <div class="row"><button type="button" class="ok" id="csv">Download Excel (CSV)</button><button type="button" id="reload">Refresh</button><button type="button" id="logout">Forget password on this phone</button></div>
 <label for="dist">District</label>
 <select id="dist"><option value="">All districts</option></select>
+<label for="role">Signed up as</label>
+<select id="role"><option value="">Everyone</option><option value="vol">Volunteers</option><option value="rep">District representatives</option></select>
 <h2 id="list-h">Volunteers</h2>
 <div id="list"></div>
 </section>
