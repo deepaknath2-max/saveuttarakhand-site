@@ -1395,6 +1395,14 @@ rd.onerror = () => this.setState({ shareMsg: t.photoFail });
 rd.readAsDataURL(file);
 } catch (e) { this.setState({ shareMsg: t.photoFail }); }
 }
+mark(video) {
+try {
+let key;
+if (video) { if (!this.videoBlob) return; this.markedV = this.markedV || new WeakSet(); if (this.markedV.has(this.videoBlob)) return; this.markedV.add(this.videoBlob); }
+else { const c = this.canvas; if (!c) return; key = (this.fileName || '') + ':' + c.width + 'x' + c.height + ':' + c.toDataURL('image/jpeg', 0.3).length; this.markedP = this.markedP || new Set(); if (this.markedP.has(key)) return; this.markedP.add(key); }
+fetch('/api/volunteer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: video ? 'svideo' : 'sphoto' }), keepalive: true }).catch(() => {});
+} catch (e) {}
+}
 async download(video) {
 const t = T[LANG];
 let name, blob = null;
@@ -1405,6 +1413,7 @@ name = this.fileName || 'pahadi-status.jpg';
 try { blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92)); } catch (e) { blob = null; }
 }
 if (!blob) { this.setState({ shareMsg: t.dlNo }); return; }
+this.mark(video);
 let dl = null;
 try { if (this.dlP) dl = await Promise.race([this.dlP, new Promise((r) => setTimeout(() => r(null), 4000))]); } catch (e) { dl = null; }
 if (dl && dl.save) {
@@ -1433,6 +1442,7 @@ file = new File([blob], 'pahadi-status.jpg', { type: 'image/jpeg' });
 }
 if (navigator.canShare && navigator.canShare({ files: [file] })) {
 await navigator.share({ files: [file] });
+this.mark(video);
 this.setState({ shareMsg: t.shareDone });
 } else { this.setState({ shareMsg: fail }); }
 } catch (err) { if (!(err && err.name === 'AbortError')) this.setState({ shareMsg: fail }); }

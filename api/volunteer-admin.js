@@ -1,7 +1,7 @@
 // Volunteer list for the site's team. Every call needs the same YAAD_ADMIN_KEY password as the other admin pages.
 import { adminOk, adminWant } from './_yaad.js';
 import { dbReady, redis, idOk, json, body } from './_wall.js';
-import { VOL } from './volunteer.js';
+import { VOL, EVENTS } from './volunteer.js';
 
 const off = () => json({ error: 'off', db: dbReady(), key: !!process.env.YAAD_ADMIN_KEY }, 503);
 
@@ -34,7 +34,9 @@ export async function GET(request) {
       headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="volunteers.csv"', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }
     });
   }
-  return json({ items: list });
+  const [b, q, ph, vi] = await redis([['GET', VOL.BADGES], ['GET', EVENTS.quiz], ['GET', EVENTS.sphoto], ['GET', EVENTS.svideo]]);
+  const stats = { badges: Number(b) || 0, quiz: Number(q) || 0, sphoto: Number(ph) || 0, svideo: Number(vi) || 0, since: '2026-12-16' };
+  return json({ items: list, stats });
 }
 
 export async function POST(request) {
