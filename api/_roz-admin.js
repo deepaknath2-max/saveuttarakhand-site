@@ -32,7 +32,11 @@ export async function GET(request) {
   for (let i = 0; i + 1 < (pRows || []).length; i += 2) { devs.push(pRows[i]); pts[pRows[i]] = Number(pRows[i + 1]); }
   const ps = await players(devs);
   const board = ps.map((p, i) => ({ dev: devs[i], name: p.name || '', d: p.d === undefined ? -1 : Number(p.d), pts: pts[devs[i]], streak: streakNow(p, d), hidden: p.hidden === '1' }));
-  return json({ suggestions: sRows.map(parse).filter(Boolean), says: yRows.map(parse).filter(Boolean), board, extraWords: Number(extra || 0) });
+  // Daily question counts for today and the last 7 days (counting started 16 Dec 2026).
+  const days = [0, 1, 2, 3, 4, 5, 6].map((k) => d - k);
+  const cs = await redis(days.flatMap((x) => [['GET', R.cPlay(x)], ['GET', R.cDone(x)], ['GET', R.cBack(x)]]));
+  const daily = days.map((x, k) => ({ day: x, play: Number(cs[k * 3]) || 0, done: Number(cs[k * 3 + 1]) || 0, back: Number(cs[k * 3 + 2]) || 0 }));
+  return json({ suggestions: sRows.map(parse).filter(Boolean), says: yRows.map(parse).filter(Boolean), board, extraWords: Number(extra || 0), daily });
 }
 
 export async function POST(request) {

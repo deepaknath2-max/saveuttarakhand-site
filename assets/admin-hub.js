@@ -35,6 +35,11 @@
         if (j._status !== 200) { num('n-roz', '–', 's-roz', 'abhi chalu nahi'); return; }
         var a = (j.suggestions || []).length, b = (j.says || []).length;
         num('n-roz', a + b, 's-roz', a + ' shabd, ' + b + ' aawaz manzoori ke liye · ' + (j.board || []).length + ' khiladi is hafte');
+        var dl = j.daily || [], t0 = dl[0] || {}, wk = 0;
+        dl.forEach(function (x) { wk += Number(x.play) || 0; });
+        [['n-dplay', t0.play], ['n-ddone', t0.done], ['n-dback', t0.back], ['n-dweek', dl.length ? wk : undefined]].forEach(function (p) {
+          var el = $(p[0]); if (el) el.textContent = typeof p[1] === 'number' ? p[1].toLocaleString('en-IN') : '–';
+        });
       }),
       get('/api/extra-admin?k=gaon').then(function (j) {
         if (j._status === 401) return 'key';

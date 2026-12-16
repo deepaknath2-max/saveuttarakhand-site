@@ -58,8 +58,10 @@ async function answer(b) {
   const L = lg(b.lang), d = dayNo(), wk = weekNo(d);
   const idx = todayQs(d), qi = idx[i];
   const key = R.qz(d, dev);
-  const [, , all] = await redis([['HSETNX', key, i, pick], ['EXPIRE', key, 3 * 86400], ['HGETALL', key]]);
+  const [isNew, , all] = await redis([['HSETNX', key, i, pick], ['EXPIRE', key, 3 * 86400], ['HGETALL', key]]);
   const ans = pairs(all);
+  let got = 0; for (let k = 0; k < PER_DAY; k++) if (ans[k] !== undefined) got++;
+  if (Number(isNew) === 1 && got === 1) await redis([['INCR', R.cPlay(d)], ['EXPIRE', R.cPlay(d), 120 * 86400]]);
   const mine = Number(ans[i]);
   const out = { ok: true, pick: mine, a: QUIZ_BANK[qi].a, ex: QUIZ_BANK[qi][L][2] };
   let n = 0; for (let k = 0; k < PER_DAY; k++) if (ans[k] !== undefined) n++;
@@ -77,7 +79,8 @@ async function answer(b) {
   if (nameOk(name)) set.push('name', name);
   const dOk = Number.isInteger(dist) && dist >= 0 && dist < DIST.length;
   if (dOk) set.push('d', dist);
-  const cmds = [set, ['EXPIRE', R.pl(dev), 120 * 86400]];
+  const cmds = [set, ['EXPIRE', R.pl(dev), 120 * 86400], ['INCR', R.cDone(d)], ['EXPIRE', R.cDone(d), 120 * 86400]];
+  if (streak >= 2) cmds.push(['INCR', R.cBack(d)], ['EXPIRE', R.cBack(d), 120 * 86400]);
   // A full score gets a bonus point; a streak of a week or more gets one more.
   const pts = score + (score === PER_DAY ? 1 : 0) + (streak >= 7 ? 1 : 0);
   if (pts > 0) {

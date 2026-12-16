@@ -14,7 +14,10 @@ export const R = {
   qz: (d, dev) => 'r:qz:' + d + ':' + dev,
   pl: (dev) => 'r:pl:' + dev,
   lbd: (wk) => 'r:lbd:' + wk,
-  lbp: (wk) => 'r:lbp:' + wk
+  lbp: (wk) => 'r:lbp:' + wk,
+  // Plain daily counts for the admin page (started 16 Dec 2026): phones that answered today's first
+  // question, finished all five, and came back on a streak of 2 days or more. No names are kept here.
+  cPlay: (d) => 'r:c:play:' + d, cDone: (d) => 'r:c:done:' + d, cBack: (d) => 'r:c:back:' + d
 };
 
 // Per network address, per hour.
