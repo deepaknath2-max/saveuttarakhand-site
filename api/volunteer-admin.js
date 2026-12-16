@@ -34,8 +34,8 @@ export async function GET(request) {
       headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="volunteers.csv"', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }
     });
   }
-  const [b, q, ph, vi] = await redis([['GET', VOL.BADGES], ['GET', EVENTS.quiz], ['GET', EVENTS.sphoto], ['GET', EVENTS.svideo]]);
-  const stats = { badges: Number(b) || 0, quiz: Number(q) || 0, sphoto: Number(ph) || 0, svideo: Number(vi) || 0, since: '2026-12-16' };
+  const [b, q, ph, vi, ap, ao] = await redis([['GET', VOL.BADGES], ['GET', EVENTS.quiz], ['GET', EVENTS.sphoto], ['GET', EVENTS.svideo], ['GET', EVENTS.app], ['GET', EVENTS.appopen]]);
+  const stats = { badges: Number(b) || 0, quiz: Number(q) || 0, sphoto: Number(ph) || 0, svideo: Number(vi) || 0, app: Number(ap) || 0, appopen: Number(ao) || 0, since: '2026-12-16' };
   return json({ items: list, stats });
 }
 

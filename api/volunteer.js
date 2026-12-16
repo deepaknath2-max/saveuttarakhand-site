@@ -7,7 +7,7 @@ const PER_HOUR = 5;
 const BADGES_PER_HOUR = 6;
 // Plain counts of things people make on the site, for the admin page only. Counting started on 16 Dec 2026;
 // nothing before that was recorded. Only the event itself is counted: no name, no photo, no IP is kept.
-export const EVENTS = { quiz: 'c:quiz', sphoto: 'c:sphoto', svideo: 'c:svideo' };
+export const EVENTS = { quiz: 'c:quiz', sphoto: 'c:sphoto', svideo: 'c:svideo', app: 'c:app', appopen: 'c:appopen' };
 const EVENTS_PER_HOUR = 20;
 
 const phoneOk = (v) => /^[+0-9 ()-]{7,20}$/.test(v) && (v.match(/[0-9]/g) || []).length >= 7;

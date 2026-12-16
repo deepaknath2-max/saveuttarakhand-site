@@ -51,7 +51,7 @@
         if (j._status !== 200) { num('n-vol', '–', 's-vol', 'abhi chalu nahi'); return; }
         num('n-vol', (j.items || []).length, 's-vol', 'kul naam');
         var st = j.stats || {};
-        ['badge:badges', 'quiz:quiz', 'sphoto:sphoto', 'svideo:svideo'].forEach(function (p) {
+        ['badge:badges', 'quiz:quiz', 'sphoto:sphoto', 'svideo:svideo', 'app:app', 'appopen:appopen'].forEach(function (p) {
           var a = p.split(':'), el = $('n-' + a[0]);
           if (el) el.textContent = typeof st[a[1]] === 'number' ? st[a[1]].toLocaleString('en-IN') : '–';
         });
