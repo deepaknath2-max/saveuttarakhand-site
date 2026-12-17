@@ -78,7 +78,8 @@ export function cleanTitle(t) {
   return s;
 }
 
-const absolute = (href, base) => { try { return new URL(decode(href).trim(), base).href; } catch (e) { return ''; } };
+// Some notice pages write a stray quote into the link (href="x.pdf&quot;"); trim quotes and backslashes off both ends.
+const absolute = (href, base) => { try { return new URL(decode(href).trim().replace(/^[\s"'\\]+|[\s"'\\]+$/g, ''), base).href; } catch (e) { return ''; } };
 
 // Rows of a notice table: each <tr> with a date and a link to an official page or PDF.
 export function tableRows(html, base, src) {
@@ -118,6 +119,9 @@ async function readSource(key) {
 
 const JOBWORDS = /भर्ती|रिक्त पद|नौकरी|वैकेंसी|आवेदन|नियुक्ति पत्र|यूकेएसएसएससी|लोक सेवा आयोग|चयन आयोग|चयन बोर्ड|recruitment|vacanc|naukri|bharti|sarkari-naukri|jobs?\b/i;
 const NOT_JOB = /फर्जी|ठगी|धोखाधड़ी|गिरफ्तार|घोटाला|पेपर लीक|नकल|fraud|scam|arrest/i;
+// "भर्ती" also means admitted to hospital. A story about hospitals or accidents counts only if it also has a clear job word.
+const HOSPITAL = /अस्पताल|एम्स|aiims|इलाज|उपचार|घायल|बीमार|मरीज|नवजात|हादसा|दुर्घटना|मौत|शव|hospital|injured|admitted/i;
+const STRONG_JOB = /रिक्त पद|नौकरी|वैकेंसी|चयन आयोग|लोक सेवा आयोग|चयन बोर्ड|नियुक्ति|recruitment|vacanc|naukri/i;
 
 async function readNews(url) {
   const r = await get(url, 9000, 'application/rss+xml, application/xml, text/xml');
@@ -130,6 +134,7 @@ async function readNews(url) {
     const title = tag(m[1], 'title');
     const desc = tag(m[1], 'description');
     if (!JOBWORDS.test(title + ' ' + link) || NOT_JOB.test(title)) continue;
+    if (HOSPITAL.test(title + ' ' + link) && !STRONG_JOB.test(title)) continue;
     const p = /(\d{1,2}) ([A-Za-z]{3}) (\d{4})/.exec(tag(m[1], 'pubDate'));
     const day = p && MON[p[2].toLowerCase()] ? p[3] + '-' + MON[p[2].toLowerCase()] + '-' + p[1].padStart(2, '0') : '';
     if (!day) continue;
