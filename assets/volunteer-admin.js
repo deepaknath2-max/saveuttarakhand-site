@@ -26,7 +26,24 @@
     if (v.email) ct.appendChild(link('mailto:' + v.email, v.email));
     c.appendChild(ct);
     if (v.help) c.appendChild(el('p', 'help', v.help));
-    var row = el('div', 'row'); var b = el('button', '', 'Delete'); b.type = 'button';
+    var sh = v.show || 'no';
+    var pubTxt = { on: 'Website par naam: dikh raha hai', wait: 'Website par naam: inhone haan kaha, aapki manzoori ka intezaar', off: 'Website par naam: inhone haan kaha tha, aapne chhupaya hai', no: 'Website par naam: inhone anumati nahi di (nahi dikhega)' }[sh] || '';
+    c.appendChild(el('p', 'pub pub-' + sh, pubTxt));
+    var row = el('div', 'row');
+    var sb = el('button', sh === 'on' ? '' : 'ok', sh === 'on' ? 'Website se hatayein' : 'Website par dikhayein'); sb.type = 'button';
+    sb.onclick = function () {
+      var on = sh !== 'on', asked = false;
+      if (on && !v.pub) {
+        if (!window.confirm(v.name + ' ne form mein naam dikhane ki anumati nahi di thi. Kya aapne unse pooch liya hai aur unhone haan kaha hai? Sirf tabhi OK dabayein.')) return;
+        asked = true;
+      }
+      sb.disabled = true;
+      call('POST', { action: 'show', id: v.id, on: on, asked: asked }).then(function (j) {
+        if (j.ok) { load().then(function () { say(on ? 'Naam website ki suchi mein jud gaya (1-2 minute mein dikhega).' : 'Naam website se hata diya (1-2 minute mein hat jayega).', true); }); } else { sb.disabled = false; say('Ye nahi ho paya. Refresh karke dobara try karein.'); }
+      }, function () { sb.disabled = false; say('Internet nahi mila. Dobara try karein.'); });
+    };
+    row.appendChild(sb);
+    var b = el('button', '', 'Delete'); b.type = 'button';
     b.onclick = function () {
       if (!window.confirm(v.name + ' ki entry hamesha ke liye delete kar dein?')) return;
       b.disabled = true;
@@ -38,8 +55,8 @@
     return c;
   }
   function show() {
-    var d = $('dist').value, rl = $('role').value;
-    var list = items.filter(function (v) { return (!d || v.district === d) && (!rl || (rl === 'rep') === (v.role === 'rep')); });
+    var d = $('dist').value, rl = $('role').value, pf = $('pubf').value;
+    var list = items.filter(function (v) { var sh = v.show || 'no'; return (!d || v.district === d) && (!rl || (rl === 'rep') === (v.role === 'rep')) && (!pf || sh === pf || (pf === 'no' && sh === 'off')); });
     $('list-h').textContent = (rl === 'rep' ? 'District representatives' : rl === 'vol' ? 'Volunteers' : 'Everyone') + ' (' + list.length + (d ? ' in ' + d : '') + ')';
     var box = $('list'); box.textContent = '';
     if (!list.length) box.appendChild(el('p', 'muted', 'Abhi koi naam nahi hai.'));
@@ -57,6 +74,7 @@
   DIST.forEach(function (d) { var o = el('option', '', d); o.value = d; $('dist').appendChild(o); });
   $('dist').onchange = show;
   $('role').onchange = show;
+  $('pubf').onchange = show;
   $('csv').onclick = function () {
     var btn = $('csv'); btn.disabled = true;
     fetch('/api/volunteer-admin?csv=1', { headers: hdrs() }).then(function (r) {

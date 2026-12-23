@@ -21,6 +21,7 @@ button.ok{background:#2F6B3A;border-color:#2F6B3A;color:#fff}button.go{backgroun
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E3A73B;outline-offset:2px}
 label{font-weight:700;display:block;margin-top:14px}
 input,select{font:inherit;padding:10px 12px;border:1px solid #B9A88F;border-radius:8px;width:100%;max-width:340px;box-sizing:border-box;background:#fff}
+.pub{font-size:14px;font-weight:700;margin-top:8px}.pub-on{color:#2F6B3A}.pub-wait{color:#9A5B00}.pub-off,.pub-no{color:#62574C}
 .msg{font-weight:700;color:#9C2F1F}.good{color:#2F6B3A}
 </style>
 </head>
@@ -41,6 +42,8 @@ input,select{font:inherit;padding:10px 12px;border:1px solid #B9A88F;border-radi
 <select id="dist"><option value="">All districts</option></select>
 <label for="role">Signed up as</label>
 <select id="role"><option value="">Everyone</option><option value="vol">Volunteers</option><option value="rep">District representatives</option></select>
+<label for="pubf">Website par naam</label>
+<select id="pubf"><option value="">Sab</option><option value="wait">Manzoori ka intezaar</option><option value="on">Dikh rahe hain</option><option value="no">Anumati nahi di</option></select>
 <h2 id="list-h">Volunteers</h2>
 <div id="list"></div>
 </section>
