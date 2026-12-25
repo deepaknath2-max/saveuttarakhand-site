@@ -28,19 +28,54 @@ export async function allowedRoz(request, kind) {
   return n <= LIMITS[kind];
 }
 
-// The same five questions for everyone on a given day. The bank is shuffled once per cycle,
-// so no question comes back until the whole bank has been asked.
+// The same five questions for everyone on a given day.
 function rng(seed) {
   let s = (seed >>> 0) || 1;
   return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
-export function todayQs(d) {
-  const per = Math.floor(QUIZ.length / PER_DAY);
+function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Until 25 Dec 2026 the bank had 63 questions and was reshuffled every 12 days, so daily players
+// started seeing old questions again after 12 days. Kept only so the answers given on those days still score right.
+function oldQs(d) {
+  const N = 63, per = Math.floor(N / PER_DAY);
   const cyc = Math.floor(d / per), slot = d % per;
-  const r = rng(cyc * 2654435761 + 7);
-  const a = QUIZ.map((x, i) => i);
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  const a = shuffle(Array.from({ length: N }, (x, i) => i), rng(cyc * 2654435761 + 7));
   return a.slice(slot * PER_DAY, slot * PER_DAY + PER_DAY);
+}
+
+// From 26 Dec 2026 (day START) the questions run as one long line through the whole bank, five a day,
+// with no question left out. Nothing comes back until every question has been asked once.
+// The first round asks the questions added on 25 Dec (from NEW_FROM on) first, then the older ones.
+// Each later round is a fresh shuffle, and its first questions are never ones from the end of the
+// round before, so a question can't come back within a few days.
+// When adding questions later: append them to the bank, then set START to the next day and NEW_FROM
+// to the old bank size here, so the line starts again with the new questions first.
+const START = 20813, NEW_FROM = 63, GAP = 80;
+const rounds = [];
+function round(c) {
+  if (rounds[c]) return rounds[c];
+  const N = QUIZ.length, all = Array.from({ length: N }, (x, i) => i);
+  let a;
+  if (c === 0) {
+    a = shuffle(all.slice(NEW_FROM), rng(911)).concat(shuffle(all.slice(0, NEW_FROM), rng(912)));
+  } else {
+    a = shuffle(all, rng(c * 2654435761 + 13));
+    const recent = new Set(round(c - 1).slice(-GAP));
+    for (let i = 0; i < GAP; i++) {
+      if (!recent.has(a[i])) continue;
+      let j = GAP; while (j < N && recent.has(a[j])) j++;
+      if (j < N) [a[i], a[j]] = [a[j], a[i]];
+    }
+  }
+  rounds[c] = a;
+  return a;
+}
+export function todayQs(d) {
+  if (d < START) return oldQs(d);
+  const N = QUIZ.length, p0 = (d - START) * PER_DAY, out = [];
+  for (let k = 0; k < PER_DAY; k++) { const p = p0 + k; out.push(round(Math.floor(p / N))[p % N]); }
+  return out;
 }
 export const QUIZ_BANK = QUIZ;
 
