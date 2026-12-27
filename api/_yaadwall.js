@@ -6,11 +6,16 @@ import { dbReady, redis, pairs, K, idOk, offCmds } from './_wall.js';
 
 export const SEEN = 'w:yaadids'; // memory ids already brought over (kept after removal, so a removed post stays removed)
 export const postId = (memId) => 'y' + memId;
+// Test memories that should never be on the Pahadi Wall (the site builder's own test upload).
+const SKIP = new Set(['mxdbk6qe-66fz7z']);
 
 // Adds the given memory-wall items that are not on the Pahadi Wall yet. Returns how many were added.
 export async function yaadToWall(items) {
   if (!dbReady()) return 0;
-  const list = (items || []).filter((m) => m && typeof m.id === 'string' && idOk(postId(m.id)) && m.text);
+  for (const m of items || []) {
+    if (m && SKIP.has(m.id) && Number((await redis([['EXISTS', K.post(postId(m.id))]]))[0])) await yaadOffWall(m.id);
+  }
+  const list = (items || []).filter((m) => m && typeof m.id === 'string' && !SKIP.has(m.id) && idOk(postId(m.id)) && m.text);
   if (!list.length) return 0;
   const seen = await redis(list.map((m) => ['SISMEMBER', SEEN, m.id]));
   const add = list.filter((m, i) => !Number(seen[i]));
