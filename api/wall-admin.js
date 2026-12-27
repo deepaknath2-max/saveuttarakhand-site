@@ -36,7 +36,8 @@ export async function GET(request) {
 async function dropPost(id) {
   const p = pairs(await one(['HGETALL', K.post(id)]));
   await redis([['DEL', K.post(id), K.likes(id), K.comments(id), K.reports(id)], ['ZREM', K.NEW, id], ['ZREM', K.TOP, id], ['ZREM', K.PEND, id]].concat(offCmds(p)));
-  await delPhoto(p.media);
+  // A memory's photo also belongs to the memory wall on the home page, so it stays.
+  if (p.tag !== 'yaad') await delPhoto(p.media);
 }
 
 export async function POST(request) {

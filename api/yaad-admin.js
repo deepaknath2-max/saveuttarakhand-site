@@ -2,6 +2,7 @@
 import { list, del } from '@vercel/blob';
 import { aiReady } from './_ai.js';
 import { r2Key, r2Delete } from './_r2.js';
+import { yaadToWall, yaadOffWall } from './_yaadwall.js';
 
 // Removes stored files: R2 links from R2, everything else from Vercel Blob.
 async function delFiles(urls) {
@@ -52,6 +53,7 @@ export async function POST(request) {
       const items = [publicItem(p)].concat(wall.items.filter((x) => x.id !== id));
       await writeWall(items);
       await del(path);
+      try { await yaadToWall([publicItem(p)]); } catch (e) { /* the next wall visit adds it */ }
     } else {
       await delFiles(p.media ? [path, p.media] : [path]);
     }
@@ -62,6 +64,7 @@ export async function POST(request) {
     const it = wall.items.find((x) => x.id === id);
     if (!it) return json({ error: 'gone' }, 404);
     await writeWall(wall.items.filter((x) => x.id !== id));
+    try { await yaadOffWall(id); } catch (e) { /* removable on the Pahadi Wall approval page */ }
     if (it.media) await delFiles([it.media]);
     return json({ ok: true });
   }

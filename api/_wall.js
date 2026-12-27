@@ -59,7 +59,8 @@ export const THEMES = 12;
 // Kinds a post can have besides an ordinary post: a grandparents' story or folk song, a photo for this week's contest,
 // or a suggestion for the site or for working together for Uttarakhand.
 export const TAGS = ['kahani', 'contest', 'sujhav'];
-const LISTED = { kahani: 1, sujhav: 1 };
+// "yaad" posts come from the memory wall on the home page; visitors can't post with that tag here.
+const LISTED = { kahani: 1, sujhav: 1, yaad: 1 };
 // Redis commands that put a post into its kind's list when it goes live, and take it out again.
 export const liveCmds = (p) => {
   const c = [];

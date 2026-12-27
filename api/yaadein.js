@@ -7,6 +7,7 @@ import { aiReady, aiCheck, AUTO_PER_HOUR } from './_ai.js';
 // The AI check can take up to 20 seconds; give the function room for it.
 export const maxDuration = 60;
 import { r2Ready, r2Key, r2Head, r2Delete } from './_r2.js';
+import { yaadToWall } from './_yaadwall.js';
 
 const DIST = ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'];
 
@@ -16,6 +17,8 @@ export async function GET() {
   if (!ready()) return json({ on: false, items: [] }, 200, { 'cache-control': 'public, s-maxage=300' });
   try {
     const w = await readWall(false);
+    // Brings any memory that is not on the Pahadi Wall yet over to it (older ones too). Never blocks the list.
+    try { await yaadToWall(w.items); } catch (e) { /* tried again on the next visit */ }
     return json({ on: true, items: w.items }, 200, { 'cache-control': 'public, s-maxage=120, stale-while-revalidate=600' });
   } catch (e) {
     return json({ on: true, items: [] }, 200, { 'cache-control': 'public, s-maxage=30' });
@@ -66,6 +69,7 @@ export async function POST(request) {
         const lastHour = wall.items.filter((x) => x.ai && Date.now() - x.at < 3600000).length;
         if (lastHour < AUTO_PER_HOUR) {
           await writeWall([Object.assign(publicItem(rec), { ai: 1 })].concat(wall.items.filter((x) => x.id !== id)));
+          try { await yaadToWall([publicItem(rec)]); } catch (e) { /* the next wall visit adds it */ }
           return json({ ok: true, id, live: true });
         }
         rec.aiWhy = 'AI said fine, but over ' + AUTO_PER_HOUR + ' auto-approvals this hour';

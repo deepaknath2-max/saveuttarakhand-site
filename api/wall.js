@@ -39,7 +39,7 @@ export async function GET(request) {
     const top = q.get('sort') === 'top';
     const o = Math.max(0, Math.min(2000, parseInt(q.get('o') || '0', 10) || 0));
     const tag = q.get('tag');
-    if (tag === 'kahani' || tag === 'contest' || tag === 'sujhav') {
+    if (tag === 'kahani' || tag === 'contest' || tag === 'sujhav' || tag === 'yaad') {
       const wk = weekNo(dayNo());
       const key = tag === 'contest' ? K.contest(wk) : K.tag(tag);
       const [ids2, prevIds] = await redis([['ZREVRANGE', key, o, o + PAGE - 1], ['ZREVRANGE', K.contest(wk - 1), 0, 2]]);
